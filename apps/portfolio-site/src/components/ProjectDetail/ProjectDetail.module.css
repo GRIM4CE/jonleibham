@@ -2,7 +2,6 @@
   padding-top: 14px;
 }
 
-/* ── Nav row ──────────────────────────────────────────────────────────────*/
 .nav {
   display: flex;
   align-items: center;
@@ -20,7 +19,6 @@
   color: var(--text-tertiary);
 }
 
-/* ── Title block ──────────────────────────────────────────────────────────*/
 .head {
   padding: 18px var(--gutter) 0;
 }
@@ -55,9 +53,6 @@
   text-wrap: pretty;
 }
 
-/* ── Hero well ────────────────────────────────────────────────────────────
-   Pinned with flex:none so it never gives up its height to the rest of the
-   column. Awaiting a real screenshot per project. */
 .hero {
   flex: none;
   height: 186px;
@@ -66,7 +61,6 @@
   background: var(--surface);
 }
 
-/* ── Fact strip ───────────────────────────────────────────────────────────*/
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -101,7 +95,6 @@
   color: var(--success);
 }
 
-/* ── Body ─────────────────────────────────────────────────────────────────*/
 .body {
   padding: 18px var(--gutter) 0;
 }
@@ -130,7 +123,6 @@
   margin-top: 14px;
 }
 
-/* ── Actions ──────────────────────────────────────────────────────────────*/
 .actions {
   margin-top: auto;
   display: flex;
@@ -138,7 +130,6 @@
   padding: 22px var(--gutter);
 }
 
-/* Shown where a build is private and has neither a live site nor a repo. */
 .privateNote {
   font-size: 12.5px;
   font-weight: 500;
@@ -146,10 +137,6 @@
   color: var(--text-tertiary);
 }
 
-/* ── Desktop ───────────────────────────────────────────────────────────────
- * No structural change: the same column, one step larger, with the hero image
- * inline where it already was.
- */
 @media (min-width: 768px) {
   .nav {
     padding-inline: 0;
@@ -235,12 +222,6 @@
   }
 }
 
-/*
- * Same story as the Home actions: two `block` buttons splitting a 390px phone
- * is right, and splitting a 760px column is a pair of banners. From 480 they
- * size to their labels. The class is doubled to outweigh Button's own
- * `block` rule, which is otherwise an even specificity match.
- */
 @media (min-width: 480px) {
   .actions.actions > * {
     width: auto;

@@ -32,10 +32,6 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
           <Icon name="arrowLeft" size={18} />
         </Button>
         <span className={styles.counter}>{counter}</span>
-        {/*
-         * Sharing a project means sharing its URL, and the page has no script to
-         * call navigator.share, so this is a link to the project's own address.
-         */}
         <Button
           as="a"
           href={`#p-${project.id}`}
@@ -53,11 +49,6 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
         <p className={styles.standfirst}>{project.standfirst}</p>
       </div>
 
-      {/*
-       * The hero well. Fixed height and flex:none — with no intrinsic content it
-       * is the one child that would otherwise absorb the screen's overflow and
-       * silently compress.
-       */}
       <div className={styles.hero} aria-hidden="true" />
 
       <dl className={styles.facts}>

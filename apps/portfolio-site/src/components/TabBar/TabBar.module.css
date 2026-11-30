@@ -1,14 +1,6 @@
-/*
- * The raised bar the whole app sits on. No fill behind the active tab, no pill
- * and no indicator rule — color alone carries the state.
- *
- * The foot belongs to the rail; below 768 it is not rendered at all, which
- * also keeps it out of the accessibility tree.
- */
 .tabs {
   flex: none;
   display: grid;
-  /* Five cells: the four screens plus the outbound Storybook link. */
   grid-template-columns: repeat(5, 1fr);
   padding: 12px 12px max(26px, env(safe-area-inset-bottom));
   background: var(--ground-raised);
@@ -19,7 +11,6 @@
   display: none;
 }
 
-/* The five anchors are the grid's cells, so the wrapper has to disappear. */
 .destinations {
   display: contents;
 }
@@ -30,7 +21,6 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  /* Keeps every tab at the 44px minimum target even though the icon is 22. */
   min-height: 44px;
   color: var(--text-tertiary);
 }
@@ -43,14 +33,6 @@
   text-transform: uppercase;
 }
 
-/* ── Rail ──────────────────────────────────────────────────────────────────
- * From 768 the bar stands up as a full-height column on the left. `order`
- * rather than a DOM change: the nav stays last in source order, as it was on
- * mobile, so nothing about the reading order shifts with the viewport.
- *
- * At this step it is icon-only at 72px wide — the labels and the contact block
- * come back at 1024, where there is room for them.
- */
 @media (min-width: 768px) {
   .tabs {
     order: -1;
@@ -94,8 +76,6 @@
     height: 19px;
   }
 
-  /* Icon-only until the rail is wide enough to carry text. The label is still
-     in the document for the tooltip and for assistive tech. */
   .label {
     position: absolute;
     width: 1px;
@@ -116,7 +96,6 @@
     padding: 0 12px;
   }
 
-  /* Restores the label the 72px rail suppressed. */
   .label {
     position: static;
     width: auto;
@@ -130,8 +109,6 @@
     text-transform: none;
   }
 
-  /* Pinned to the bottom edge: contact is reachable from every screen, which
-     is the whole reason the rail earns its width. */
   .foot {
     display: flex;
     flex-direction: column;
@@ -140,8 +117,6 @@
     padding-top: 30px;
   }
 
-  /* Spacing only — the pill's own look is AvailabilityPill's. The rail is
-     roomier than Home's brand row. */
   .availability {
     gap: 9px;
     padding: 9px 13px;
@@ -152,7 +127,6 @@
     gap: 7px;
   }
 
-  /* The rail's own 40px step, between the design system's sm and md. */
   .contactAction {
     height: 40px;
     font-size: 12px;

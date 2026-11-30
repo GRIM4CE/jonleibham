@@ -1,8 +1,3 @@
-/*
- * Tech chips. Mono, pill, flat fill — the color says what the technology is
- * (cloud, data, everything else), so the fills are named by category rather
- * than driven by the generic tone scale.
- */
 .tag {
   display: inline-flex;
   align-items: center;

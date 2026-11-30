@@ -8,15 +8,7 @@ interface Destination {
   icon: IconName
 }
 
-/**
- * Contact is deliberately not a tab. It lives as the secondary action on Home
- * and the primary action on About — and, from 768 up, in the rail's foot,
- * which is what finally makes it reachable from every screen.
- */
 const destinations: Destination[] = [
-  // The id stays `home`: it is the screen's element id, the URL hash and the
-  // key every `:target` rule in App.module.css is written against. Only the
-  // label the visitor reads says Overview.
   { id: 'home', label: 'Overview', icon: 'home' },
   { id: 'work', label: 'Work', icon: 'layoutGrid' },
   { id: 'career', label: 'Career', icon: 'briefcase' },
@@ -43,8 +35,6 @@ const destinations: Destination[] = [
 export function TabBar() {
   return (
     <nav className={styles.tabs} aria-label="Primary">
-      {/* `display: contents` on mobile, so the four anchors stay the tab bar's
-          own grid cells; a real flex column once it becomes the rail. */}
       <div className={styles.destinations}>
         {destinations.map((destination) => (
           <a
@@ -59,11 +49,6 @@ export function TabBar() {
           </a>
         ))}
 
-        {/* Not a screen — the design system's own Storybook, on its own
-            domain. It rides with the destinations rather than sitting in the
-            rail's foot, which is where the other outbound links live: the foot
-            only exists from 1024 up, and this has to be reachable from the
-            phone tab bar too. No `data-tab`, so it never reads as active. */}
         <a
           className={styles.tab}
           href={profile.links.storybook}
@@ -76,7 +61,6 @@ export function TabBar() {
         </a>
       </div>
 
-      {/* Rail only, pinned to the bottom edge. */}
       <div className={styles.foot}>
         <AvailabilityPill className={styles.availability}>{profile.availability}</AvailabilityPill>
         <div className={styles.contact}>

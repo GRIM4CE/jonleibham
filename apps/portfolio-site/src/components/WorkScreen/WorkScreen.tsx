@@ -117,15 +117,7 @@ export function WorkScreen() {
 
   return (
     <section id="work" data-screen="work" className={styles.screen} aria-label="Selected work">
-      {/*
-       * Everything here reacts to the checked radio in this group. The filter
-       * scope has to wrap both the chips and the rows for the `:has()` rules to
-       * see the selection — which is why the heading sits inside it too: the
-       * desktop design sets the chips beside the heading, and `.topRow` can
-       * only pair them if both are already in scope.
-       */}
       <div className={styles.filterScope}>
-        {/* `display: contents` on mobile, a flex row from 768 up. */}
         <div className={styles.topRow}>
           <div className={styles.header}>
             <h2 className={styles.heading}>Selected work</h2>
@@ -146,12 +138,6 @@ export function WorkScreen() {
         </div>
 
         <div className={styles.counterScope}>
-          {/*
-           * Column headings for the desktop index, hidden below 768 where the
-           * row is a stack rather than four columns. Decorative: the rows are
-           * a list of links, not a table, so there is nothing for these to
-           * label and announcing them would only add noise.
-           */}
           <div className={styles.columnHeads} aria-hidden="true">
             <span className={styles.columnHead}>No.</span>
             <span className={styles.columnHead}>Project</span>

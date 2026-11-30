@@ -4,12 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- SEO Meta Tags -->
     <meta name="description" content="Jon Leibham - Senior Software Engineer specializing in frontend development, design systems, and monorepos. Building seamless user experiences at scale." />
     <link rel="canonical" href="https://jonleibham.com/" />
     <meta name="author" content="Jon Leibham" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jon Leibham" />
     <meta property="og:locale" content="en_US" />
@@ -21,7 +19,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Jon Leibham, Senior Software Engineer" />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://jonleibham.com/" />
     <meta name="twitter:title" content="Jon Leibham | Senior Software Engineer" />
@@ -38,14 +35,9 @@
     <meta name="theme-color" content="#1a0f16" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- A plain stylesheet link: the media="print" + onload swap this used to
-         use is an inline event handler, which the deployed CSP (script-src
-         'self') blocks — so the font never actually loaded for anyone with
-         JavaScript enabled. -->
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <title>Jon Leibham | Senior Software Engineer</title>
 
-    <!-- Structured data: Person -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -72,10 +64,6 @@
     </script>
   </head>
   <body>
-    <!-- Filled in with prerendered markup at build time; see
-         scripts/prerender.mjs. The script below mounts the app in `npm run
-         dev` and, in a production build, only exists so Vite collects the CSS
-         — the prerender step removes it from the shipped page. -->
     <div id="root"></div>
     <script type="module" src="/src/entry-client.tsx"></script>
   </body>

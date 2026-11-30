@@ -13,7 +13,6 @@ function moduleStylesheets(dir: string): string[] {
   })
 }
 
-/** Every component source here — stories and tests excluded. */
 function componentSources(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
     const full = path.join(dir, entry)
@@ -24,13 +23,6 @@ function componentSources(dir: string): string[] {
   })
 }
 
-/**
- * The build scopes ids as well as class names, so `#home` in a CSS Module
- * compiles to `#Name-module_home_4GdE4` and matches nothing in the rendered
- * markup — no build error, no styling. The app has the same guard in
- * `App.test.ts`; its directory walk cannot see this package, so the rule needs
- * enforcing on both sides of the workspace boundary.
- */
 describe('css modules', () => {
   it.each(moduleStylesheets(srcDir).map((file) => [path.relative(srcDir, file), file]))(
     '%s uses no id selectors',
@@ -44,16 +36,6 @@ describe('css modules', () => {
   )
 })
 
-/**
- * The portfolio prerenders to static HTML with no client bundle, and
- * `scripts/prerender.mjs` fails its build if a script tag, an inline handler or
- * a style attribute survives. That guard only covers the app — nothing
- * otherwise stops this package growing a hook and breaking its consumer at
- * build time, which is exactly when a shared library is least able to afford it.
- *
- * Interactivity here is CSS: `Tabs` renders a hidden radio group and consumers
- * reveal content with `:has(input[value='…']:checked)`.
- */
 describe('the package stays static', () => {
   const files = componentSources(srcDir).map((file) => [path.relative(srcDir, file), file] as const)
   const HOOKS = ['useState', 'useEffect', 'useRef', 'useReducer', 'useCallback', 'useMemo']

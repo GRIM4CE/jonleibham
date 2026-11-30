@@ -1,6 +1,3 @@
-/* App-level globals. The design tokens these reference live in the
-   design-system package — components need them to render standalone,
-   which is why Storybook imports that file directly. */
 @import '@jonleibham/design-system/tokens.css';
 
 body {
@@ -11,12 +8,10 @@ body {
 }
 
 
-/* Metadata, numbers, years, stacks and labels. Never body copy. */
 .mono {
   font-family: var(--font-mono);
 }
 
-/* Visible only to screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -29,7 +24,6 @@ body {
   border: 0;
 }
 
-/* Skip link: hidden until focused by keyboard */
 .skip-link {
   position: absolute;
   left: 0.5rem;

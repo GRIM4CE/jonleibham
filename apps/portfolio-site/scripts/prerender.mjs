@@ -1,15 +1,3 @@
-/**
- * Turns the built SPA shell into a static page.
- *
- * Runs after both Vite passes:
- *   1. `vite build`                    → dist/index.html + hashed CSS/assets
- *   2. `vite build --ssr entry-server` → dist-ssr/entry-server.js
- *
- * It renders the app to markup, injects it into the shell, removes the module
- * script and the now-orphaned JS chunks, and asserts the result really is
- * script-free and inline-style-free — the two things the deployed
- * Content-Security-Policy refuses to run.
- */
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,16 +16,12 @@ if (!html.includes(ROOT_MARKER)) {
 }
 html = html.replace(ROOT_MARKER, `<div id="root">${render()}</div>`)
 
-// Drop the module script and remember what it pointed at, so we can delete the
-// chunk itself rather than leaving an unreachable bundle in the artifact.
 const removed = []
 html = html.replace(/\s*<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g, (_match, src) => {
   removed.push(src)
   return ''
 })
 
-// Vite emits built JS only under dist/assets, so this can't reach a hand-placed
-// script in public/.
 const assetsDir = path.join(dist, 'assets')
 const orphanedJs = (await readdir(assetsDir).catch(() => [])).filter((file) =>
   /\.(js|js\.map)$/.test(file),
@@ -54,11 +38,6 @@ console.log(
     `${removed.length} script tag(s) and ${orphanedJs.length} JS chunk(s) removed`,
 )
 
-/**
- * The CSP sets `script-src 'self'` and `style-src 'self'` with no
- * `'unsafe-inline'`, so an inline handler or a `style` attribute silently does
- * nothing in production. Fail the build instead of shipping that.
- */
 function assertStatic(output) {
   const problems = []
 

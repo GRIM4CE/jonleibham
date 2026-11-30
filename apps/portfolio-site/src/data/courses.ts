@@ -1,19 +1,6 @@
-/**
- * The courses shown on the Career screen, newest first.
- *
- * Hand-picked, not scraped. The master.dev profile lists every course ever
- * opened along with how far each one got, and most of that is noise on a
- * portfolio — so what appears here is a decision, and so is the order. Adding
- * or dropping a course is a data edit and nothing more.
- *
- * No progress and no dates on purpose: the profile exposes no per-course
- * dates, and a percentage reads as "unfinished" rather than "still learning".
- */
-
 export interface Course {
   title: string
   instructor: string
-  /** The course's own page on master.dev. */
   url: string
 }
 

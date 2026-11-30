@@ -16,7 +16,8 @@
     "measure:design": "npm run measure:design -w @jonleibham/design-system",
     "test": "npm run test --workspaces --if-present",
     "typecheck:dev": "npm run typecheck:dev --workspaces --if-present",
-    "lint": "eslint ."
+    "lint": "eslint . && npm run lint:comments",
+    "lint:comments": "node scripts/check-comments.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -10,12 +10,6 @@ const workCss = readFileSync(
   'utf8',
 )
 
-/**
- * The Work screen filters with CSS, not JavaScript: a radio group plus one
- * `:has()` rule per chip. Nothing links the chip list to those rules at build
- * time, so a chip added here without a rule there would simply do nothing when
- * clicked. These tests are that link.
- */
 describe('work filters', () => {
   it('uses the radio group name the stylesheet keys off', () => {
     expect(workCss).toContain(`input[name='${WORK_FILTER_GROUP}']`)
@@ -51,10 +45,6 @@ describe('work data', () => {
     expect(projects.some((project) => project.categories.includes('utility'))).toBe(false)
   })
 
-  /**
-   * Each non-"All" chip must match something, or it filters the index down to
-   * an empty screen.
-   */
   it.each(['product', 'utility', 'ai'] as const)('has at least one %s item', (category) => {
     expect(allWork.some((item) => item.categories.includes(category))).toBe(true)
   })

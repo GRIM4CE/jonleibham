@@ -8,7 +8,6 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
 
-    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -16,7 +15,6 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -25,8 +23,5 @@
     "noUncheckedSideEffectImports": true
   },
   "include": ["src"],
-  // Stories and tests are dev-only (they import @storybook/* and vitest, which
-  // are not installed in the Amplify production build). They're typechecked via
-  // tsconfig.dev.json (`npm run typecheck:dev`), not by the prod build.
   "exclude": ["src/**/*.stories.tsx", "src/**/*.test.ts", "src/**/*.test.tsx"]
 }

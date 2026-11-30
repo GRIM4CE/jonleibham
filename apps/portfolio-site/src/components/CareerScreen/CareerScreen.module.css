@@ -2,7 +2,6 @@
   padding-top: 16px;
 }
 
-/* ── Header ───────────────────────────────────────────────────────────────*/
 .header {
   display: flex;
   align-items: flex-start;
@@ -28,7 +27,6 @@
   color: var(--text-tertiary);
 }
 
-/* ── Timeline ─────────────────────────────────────────────────────────────*/
 .timeline {
   list-style: none;
   margin: 0;
@@ -64,12 +62,10 @@
   border: 2px solid var(--text-secondary);
 }
 
-/* The last entry closes the timeline: a fainter dot and no line below it. */
 .dotLast {
   border-color: rgba(184, 184, 209, 0.5);
 }
 
-/* Flat, not a fade — this design has no gradients. */
 .line {
   display: block;
   width: 2px;
@@ -101,7 +97,6 @@
   letter-spacing: -0.03em;
 }
 
-/* The freelance years are context, not a headline role. */
 .companyMuted {
   font-size: 17px;
   font-weight: 800;
@@ -156,13 +151,10 @@
   text-wrap: pretty;
 }
 
-/* ── Education ────────────────────────────────────────────────────────────*/
 .education {
   display: flex;
   align-items: center;
   gap: 14px;
-  /* Mobile-only: the desktop rule resets margin entirely. The courses card
-     sits 12px beneath and carries the gap to the tab bar. */
   margin: 22px var(--gutter) 12px;
   padding: 16px 18px;
   border-radius: var(--radius-card-sm);
@@ -196,10 +188,6 @@
   color: var(--text-secondary);
 }
 
-/* ── Courses ──────────────────────────────────────────────────────────────
- * A second tinted card under the degree on mobile; the right half of the
- * shared foot card on desktop.
- */
 .courses {
   display: flex;
   flex-direction: column;
@@ -228,8 +216,6 @@
   gap: 10px;
 }
 
-/* Stacked on mobile: the longest title fills the line on its own, so putting
-   the instructor beside only the short ones would make the list ragged. */
 .course {
   display: flex;
   flex-direction: column;
@@ -268,8 +254,6 @@
   text-underline-offset: 3px;
 }
 
-/* The date gutter is a desktop device; on mobile the years read off the mono
-   line under the company. */
 .dates {
   display: none;
 }
@@ -278,16 +262,6 @@
   display: contents;
 }
 
-/* ── Desktop ───────────────────────────────────────────────────────────────
- * The one structural change is the gutter: dates leave the entry body for a
- * 132px column of their own on the far left, ahead of the rail. The dot and
- * line treatment is untouched.
- *
- * Two labels move rather than disappear. The gutter and the right-aligned
- * badge say the same thing, so only one can be visible — but the copy that
- * loses is hidden the accessible way, not with `display: none`, so a screen
- * reader still hears the role, the years and the tenure at every width.
- */
 @media (min-width: 768px) {
   .screen {
     --col-cap: 860px;
@@ -349,7 +323,6 @@
     color: var(--text-tertiary);
   }
 
-  /* Superseded by the gutter, kept for assistive tech. */
   .badge,
   .badgeNow,
   .roleDates {
@@ -403,9 +376,6 @@
     padding-bottom: 30px;
   }
 
-  /* The tinted card, pinned to the bottom: the degree on the left, the
-     courses across a rule on the right. The card styling lives here rather
-     than on either child because they share it. */
   .foot {
     display: flex;
     align-items: center;
@@ -470,10 +440,6 @@
 
 }
 
-/* Only from 1280 is the foot wide enough to hold every instructor beside its
-   title on one line. Below that the rail (or the viewport) squeezes the
-   column, long titles wrap and their instructors wrap with them, so the list
-   stays stacked until all four fit. */
 @media (min-width: 1280px) {
   .course {
     flex-direction: row;

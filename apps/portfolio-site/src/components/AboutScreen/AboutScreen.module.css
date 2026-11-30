@@ -2,7 +2,6 @@
   padding-top: 20px;
 }
 
-/* ── Portrait row ─────────────────────────────────────────────────────────*/
 .portraitRow {
   display: flex;
   align-items: flex-start;
@@ -50,7 +49,6 @@
   color: var(--text-tertiary);
 }
 
-/* ── Bio ──────────────────────────────────────────────────────────────────*/
 .bio {
   padding: 24px var(--gutter) 0;
 }
@@ -70,7 +68,6 @@
   text-wrap: pretty;
 }
 
-/* ── Stack ────────────────────────────────────────────────────────────────*/
 .stack {
   padding: 24px var(--gutter) 12px;
 }
@@ -85,11 +82,6 @@
   color: var(--text-tertiary);
 }
 
-/*
- * Every panel occupies the same cell, so the well takes the height of the
- * tallest group and a tab change shifts nothing below it. Frontend and Quality
- * run to two rows of chips; the other three are one, which was a 32px jump.
- */
 .panels {
   display: grid;
 }
@@ -101,17 +93,9 @@
   align-content: flex-start;
   gap: 7px;
   margin-top: 15px;
-  /* Not `display: none` — a panel out of flow contributes no height, which
-     would put the shift straight back. `visibility` keeps the box and still
-     takes it out of the accessibility tree, so only the open group is read. */
   visibility: hidden;
 }
 
-/*
- * One rule per group: CSS cannot compare the checked radio's value against a
- * panel's `data-stack`, so the pairing is written out. Keep in step with
- * `stackGroups` in src/data/stack.ts.
- */
 .stack:has(input[name='stack-tab'][value='Frontend']:checked) .panel[data-stack='Frontend'],
 .stack:has(input[name='stack-tab'][value='Systems']:checked) .panel[data-stack='Systems'],
 .stack:has(input[name='stack-tab'][value='Quality']:checked) .panel[data-stack='Quality'],
@@ -120,13 +104,11 @@
   visibility: visible;
 }
 
-/* ── Foot ─────────────────────────────────────────────────────────────────*/
 .foot {
   margin-top: auto;
   padding: 0 var(--gutter) 22px;
 }
 
-/* Placement only — the label/text shape is LabeledNote's. */
 .offClock {
   padding: 15px 0;
   border-top: 1px solid rgba(184, 184, 209, 0.16);
@@ -137,16 +119,10 @@
   gap: 9px;
 }
 
-/* The email action takes the room the two circular marks leave. */
 .email {
   flex: 1;
 }
 
-/* ── Desktop ───────────────────────────────────────────────────────────────
- * Portrait beside the heading at the top of the column, then bio, stack and
- * contact running the full column beneath it — the same stack order as mobile,
- * only wider.
- */
 @media (min-width: 768px) {
   .portraitRow {
     align-items: flex-end;
@@ -191,7 +167,6 @@
   .bioBody {
     font-size: 17px;
     line-height: 1.6;
-    /* Body measure. Never the full pane width. */
     max-width: 62ch;
   }
 
@@ -231,19 +206,11 @@
     padding-top: 20px;
   }
 
-  /* Sized to its label rather than stretched: the row no longer has two
-     circular marks holding the other end. */
   .email {
     flex: none;
   }
 }
 
-/*
- * From 1024 the rail's foot appears and carries Email / LinkedIn / GitHub on
- * every screen, so this row would be a second copy of the same three links —
- * Email included, which is why the whole row goes rather than just the marks.
- * Below that the rail is icon-only and has no foot, so they stay.
- */
 @media (min-width: 1024px) {
   .actions {
     display: none;

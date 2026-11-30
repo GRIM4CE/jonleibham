@@ -2,11 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { courses } from './courses'
 import { profile } from './profile'
 
-/**
- * The list is edited by hand, so the mistakes worth catching are the
- * hand-editing ones: a pasted link to the wrong site, a duplicate, or a list
- * that has grown past what the Career foot was laid out for.
- */
 describe('courses', () => {
   it('has something to show, and no more than the card holds', () => {
     expect(courses.length).toBeGreaterThan(0)

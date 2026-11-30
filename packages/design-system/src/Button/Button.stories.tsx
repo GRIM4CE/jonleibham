@@ -3,11 +3,6 @@ import { Button } from './Button'
 import { Icon } from '../Icon'
 import { tones } from '../tokens'
 
-/*
- * react-docgen cannot resolve descriptions or defaults through `ButtonProps`,
- * which is a union — `as="a"` and `as="button"` carry different HTML attributes.
- * So these argTypes are the prop table. Keep them in step with `Button.tsx`.
- */
 const meta = {
   title: 'Components/Button',
   component: Button,

@@ -1,55 +1,14 @@
-# Two deployable apps on one repo.
-#
-# Amplify reads this file from the repository root and it overrides console
-# build settings for every app pointed at the repo — which is exactly why each
-# app needs an entry here rather than its own file. Set each Amplify app to
-# "monorepo" and give it the matching appRoot.
-#
-# packages/design-system is deliberately absent: it is a shared library, not a
-# deployable, and both apps below compile it from source.
 version: 1
 applications:
-  # ── The portfolio ────────────────────────────────────────────────────────
   - appRoot: apps/portfolio-site
     frontend:
       buildPath: '/'
       phases:
         preBuild:
           commands:
-            # Reuse the Node 24.x already baked into the Amplify build image
-            # (see .nvmrc); only fall back to a download if the image lacks it.
             - nvm use 2>/dev/null || nvm install
             - node -v && npm -v
-            # buildPath '/' runs install and build from the repo root, which is
-            # where npm workspaces and the single lockfile live. Amplify's
-            # documented mechanism for this — no cd needed.
-            #
-            # The lockfile is deleted before installing. That is deliberate,
-            # and it is the workaround npm itself prints.
-            #
-            # npm's optional-dependency bug (npm/cli#4828) means `npm ci` on
-            # this builder does not install linux-x64 native bindings that the
-            # lockfile *does* list, with the correct os and cpu. Verified: a
-            # local `npm ci --dry-run --os=linux --cpu=x64` resolves them, and
-            # the builder still skipped them from a freshly cleaned tree —
-            # first @oxc-resolver, then @oxc-parser once the first was patched
-            # around. Pinning each missing binding by hand is whack-a-mole.
-            #
-            # The cost is that CI installs are not lockfile-reproducible. The
-            # lockfile still governs local development, where `npm ci` works.
-            #
-            # The old single-package spec used --omit=dev. It is dropped here
-            # rather than carried over: a root install now resolves three
-            # workspaces at once, and the flag's exact effect on workspace
-            # linking has not been verified on the builder. Worth revisiting as
-            # an optimisation once both apps deploy green.
-            # Amplify restores an environment cache before this phase runs, and a
-            # partially-populated node_modules is what npm's optional-dependency
-            # bug (npm/cli#4828) feeds on. Start from nothing.
             - rm -rf node_modules package-lock.json
-            # NODE_ENV is forced off production for the install. If the Amplify
-            # app has NODE_ENV=production set, npm omits devDependencies — and
-            # the build tooling lives there.
             - NODE_ENV=development npm install --no-audit --no-fund
         build:
           commands:
@@ -58,9 +17,6 @@ applications:
         baseDirectory: apps/portfolio-site/dist
         files:
           - '**/*'
-      # No node_modules cache: `npm ci` deletes the directory before
-      # installing, so caching it buys nothing and a stale tree is what broke
-      # deployment 3. The npm HTTP cache still makes installs fast.
       customHeaders:
         - pattern: '**/*'
           headers:
@@ -72,9 +28,6 @@ applications:
               value: strict-origin-when-cross-origin
             - key: Strict-Transport-Security
               value: 'max-age=63072000; includeSubDomains; preload'
-            # The site prerenders to zero JavaScript, so this can stay strict.
-            # scripts/prerender.mjs fails the build if a script tag or an
-            # inline style attribute survives.
             - key: Content-Security-Policy
               value: "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
             - key: Permissions-Policy
@@ -84,7 +37,6 @@ applications:
             - key: Cache-Control
               value: 'public, max-age=31536000, immutable'
 
-  # ── Storybook ────────────────────────────────────────────────────────────
   - appRoot: apps/storybook
     frontend:
       buildPath: '/'
@@ -102,15 +54,9 @@ applications:
         baseDirectory: apps/storybook/storybook-static
         files:
           - '**/*'
-      # No node_modules cache: `npm ci` deletes the directory before
-      # installing, so caching it buys nothing and a stale tree is what broke
-      # deployment 3. The npm HTTP cache still makes installs fast.
       customHeaders:
         - pattern: '**/*'
           headers:
-            # SAMEORIGIN, not DENY. iframe.html IS Storybook's preview canvas —
-            # every story renders inside a same-origin iframe, and DENY leaves
-            # the whole canvas blank.
             - key: X-Frame-Options
               value: SAMEORIGIN
             - key: X-Content-Type-Options
@@ -119,16 +65,6 @@ applications:
               value: strict-origin-when-cross-origin
             - key: Strict-Transport-Security
               value: 'max-age=63072000; includeSubDomains; preload'
-            # Far looser than the portfolio's, and every relaxation was checked
-            # against a real build-storybook output:
-            #   'unsafe-inline' — index.html has 3 inline <script> blocks and
-            #                     iframe.html has 5
-            #   'unsafe-eval'   — sb-manager/globals-runtime.js and the syntax
-            #                     highlighter chunk both call eval()
-            #   worker-src blob: — the same bundles construct new Worker
-            #   frame-src/frame-ancestors 'self' — the preview iframe
-            # The zero-JS CSP above is a property of the portfolio, not of this
-            # repository.
             - key: Content-Security-Policy
               value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
             - key: Permissions-Policy

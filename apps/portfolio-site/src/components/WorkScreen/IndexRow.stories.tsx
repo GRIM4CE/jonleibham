@@ -3,11 +3,6 @@ import { IndexRow } from './WorkScreen'
 import { findWork, projects, type Project } from '../../data/projects'
 import styles from './WorkScreen.module.css'
 
-/**
- * The number is drawn by a CSS counter that `.counterScope` resets and each row
- * increments — so a row rendered outside that scope has no number at all. Every
- * story here supplies the same two wrappers the screen does.
- */
 function InIndex({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.counterScope}>

@@ -1,6 +1,3 @@
-/* The shape all three call sites share at mobile widths. Everything that
-   positions the block — margins, padding, borders — and every override above
-   768 stays with the screen that needs it. */
 .note {
   display: flex;
   align-items: center;

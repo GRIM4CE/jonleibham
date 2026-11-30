@@ -1,0 +1,27 @@
+# Architecture decision records
+
+Code in this repository carries no comments. A decision that the code cannot
+show on its own — why this approach over the obvious one, a constraint from
+outside the code, a trap that tidying would spring — is recorded here instead.
+
+Each record is short: Context, Decision, Consequences, and a **Code** list
+naming the files the decision governs, so it can be found from the code side
+with a search for the file name.
+
+To change a decision, add a new record that supersedes the old one and mark the
+old one `Superseded by NNNN`. Do not rewrite history in place.
+
+| No. | Decision |
+| --- | --- |
+| [0001](0001-static-prerender-zero-javascript.md) | Prerender to static HTML and ship no JavaScript |
+| [0002](0002-target-routing-and-data-attribute-hooks.md) | Route with `:target`; hook across modules with data attributes |
+| [0003](0003-css-only-state.md) | Hold interactive state in radios, checkboxes and counters |
+| [0004](0004-tone-classes-instead-of-inline-styles.md) | Tone classes instead of inline styles |
+| [0005](0005-design-system-package.md) | Design-system package boundaries and component conventions |
+| [0006](0006-claude-design-card-bundle.md) | The Claude Design card bundle |
+| [0007](0007-amplify-deployment.md) | Amplify deployment: installs, caching and headers |
+| [0008](0008-storybook-hosting.md) | Storybook hosting, theming and story conventions |
+| [0009](0009-responsive-layout.md) | Responsive layout: one nav, one grid, three desktop steps |
+| [0010](0010-content-and-visual-conventions.md) | Content and visual conventions |
+| [0011](0011-tooling-configuration.md) | Tooling configuration: lint, typecheck and test splits |
+| [0012](0012-no-comments-in-code.md) | No comments in code |

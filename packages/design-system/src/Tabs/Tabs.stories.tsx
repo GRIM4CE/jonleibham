@@ -94,14 +94,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/*
- * Every story below needs its own `name`: autodocs renders them all on one page,
- * and two bars sharing a name share a radio group. The one unavoidable overlap is
- * the first story, which the docs page draws twice — once in the Primary block and
- * once in its own section. Those two copies do share a group, so they move
- * together. Same story, same args, so it reads as consistent rather than broken.
- */
-
 /** The About stack selector: a hairline with the active tab's rule flush to it. */
 export const Underline: Story = {
   args: {

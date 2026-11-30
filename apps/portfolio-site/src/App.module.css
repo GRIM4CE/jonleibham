@@ -1,18 +1,3 @@
-/*
- * The app shell and its routing.
- *
- * The site ships no JavaScript, so "navigation" is `:target`: every screen is
- * in the document at once, hidden by default, and revealed when the URL hash
- * names it. That buys real URLs, working back/forward and deep links — none of
- * which a radio group would give — at the cost of one larger HTML file.
- *
- * Screens are matched on `data-screen`, not on a class or an id. CSS Modules
- * rewrites class names per file, so a class could not reach markup owned by
- * another module — and this pipeline scopes *ids* too, which silently turns a
- * `#home` rule into one that matches nothing. Data attributes are the one
- * selector the transform leaves alone, which is also why the tab bar is matched
- * on `data-tab`. The ids stay in the markup for `:target` and the URL.
- */
 .app {
   display: flex;
   flex-direction: column;
@@ -21,20 +6,6 @@
   overflow: hidden;
 }
 
-/*
- * The scroll container. Every screen is designed to fit 844px; anything taller
- * (a small device, a long project body) scrolls here, which is what keeps the
- * tab bar from ever scrolling away.
- *
- * `position: relative` is load-bearing. The screens hide their radios and
- * checkboxes — the machinery that stands in for state — with `position:
- * absolute`, and an absolute box is clipped by its containing block, not by
- * whatever happens to be scrolling above it. With no positioned ancestor those
- * inputs are laid out against the page itself, so the document stretches down
- * to reach an input's static position far inside the un-scrolled content and
- * the whole shell scrolls away beneath the tab bar. Making the scroller the
- * containing block puts them back where they flow.
- */
 .viewport {
   position: relative;
   flex: 1;
@@ -56,7 +27,6 @@
   animation: screenIn var(--screen-fade) ease-out;
 }
 
-/* Home is the landing screen, so it shows whenever no screen is targeted. */
 .app:not(:has(section:target)) [data-screen='home'] {
   display: flex;
   animation: screenIn var(--screen-fade) ease-out;
@@ -71,10 +41,6 @@
   }
 }
 
-/*
- * Active tab. Detail screens are pushed onto the Work stack, so they keep Work
- * lit rather than lighting nothing.
- */
 .app:not(:has(section:target)) [data-tab='home'],
 .app:has([data-screen='home']:target) [data-tab='home'],
 .app:has([data-screen='work']:target) [data-tab='work'],
@@ -84,12 +50,6 @@
   color: var(--accent);
 }
 
-/* ── Desktop ───────────────────────────────────────────────────────────────
- * The shell turns on its side: the bar that was pinned to the bottom becomes a
- * rail pinned to the left. The nav still comes last in source order — it is
- * TabBar.module.css that pulls it to the front visually with `order`, so the
- * document a screen reader walks is unchanged from mobile.
- */
 @media (min-width: 768px) {
   .app {
     flex-direction: row;
@@ -99,27 +59,12 @@
     min-width: 0;
   }
 
-  /*
-   * The pane. Screens position their own content with `var(--gutter)`, so
-   * zeroing it here moves the horizontal inset out to the pane in one move
-   * rather than overriding a padding rule in all five modules.
-   *
-   * The cap goes on the section itself rather than an inner wrapper: the
-   * ground behind it is the same color, so a narrow section and a wide section
-   * holding a narrow column are indistinguishable — and this way no screen
-   * needs an extra element. `--col-cap` is set per screen.
-   */
   .viewport > section {
     --gutter: 0px;
     padding: var(--pane-pad-block-start) var(--pane-pad-inline) var(--pane-pad-block-end);
     max-width: calc(var(--col-cap) + var(--pane-pad-inline) * 2);
   }
 
-  /*
-   * In the rail a tab is a row with room behind it, so the active one takes a
-   * tinted fill as well as the accent color. Same selector list as above —
-   * split out only because the fill has nowhere to sit on the bottom bar.
-   */
   .app:not(:has(section:target)) [data-tab='home'],
   .app:has([data-screen='home']:target) [data-tab='home'],
   .app:has([data-screen='work']:target) [data-tab='work'],

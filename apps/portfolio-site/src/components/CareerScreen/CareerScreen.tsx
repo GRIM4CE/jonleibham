@@ -18,13 +18,6 @@ import styles from './CareerScreen.module.css'
 export function CareerEntry({ role, isLast }: { role: Role; isLast: boolean }) {
   return (
     <li className={styles.entry}>
-      {/*
-       * The desktop gutter. Hidden below 768, where the same dates read off the
-       * mono line under the company instead.
-       *
-       * Roles that carry a tenure badge put their range on top and the tenure
-       * beneath; Freelance has only the range, in `badge`.
-       */}
       <span className={styles.dates} aria-hidden="true">
         <span className={role.current ? styles.datesRangeCurrent : styles.datesRange}>
           {role.dates || role.badge}
@@ -53,7 +46,6 @@ export function CareerEntry({ role, isLast }: { role: Role; isLast: boolean }) {
         {role.title && (
           <p className={styles.role}>
             {role.title}
-            {/* Folded away on desktop, where the gutter has the years. */}
             <span className={styles.roleDates}> · {role.dates}</span>
           </p>
         )}
@@ -161,11 +153,6 @@ export function CareerScreen() {
         ))}
       </ol>
 
-      {/*
-       * The degree and what came after it. From 768 up the two share one
-       * tinted card split by a rule, which is why the card styling is on this
-       * wrapper rather than on either child; below that each is its own card.
-       */}
       <div className={styles.foot}>
         <EducationCard />
         <CoursesCard />

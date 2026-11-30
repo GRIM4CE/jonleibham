@@ -1,16 +1,3 @@
-/**
- * Reports how tall each design card's content actually is at its declared
- * width, so the `viewport` in `src/entry-design.tsx` can be sized to the
- * content rather than guessed.
- *
- * A card that declares far more height than it uses renders as a mostly-empty
- * box in the Design System pane — the `thin` condition the upload path counts.
- * Every card was over-declared on the first pass, one of them by nearly 2x.
- *
- * Run `npm run build:design -w @jonleibham/design-system` first, then
- * `npm run measure:design -w @jonleibham/design-system`.
- * Reads the cards straight off disk over file://, so it needs no server.
- */
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,9 +16,6 @@ for (const card of cards) {
   })
   await page.goto(`file://${path.join(bundle, card.path)}`, { waitUntil: 'load' })
 
-  // The wrapper is `min-height: 100vh`, so measuring it would just report the
-  // viewport back. The content's real extent is its last child's bottom edge
-  // plus the wrapper's bottom padding.
   const needed = await page.evaluate(() => {
     const el = document.querySelector('.dsc-body')
     const pad = parseFloat(getComputedStyle(el).paddingBottom)

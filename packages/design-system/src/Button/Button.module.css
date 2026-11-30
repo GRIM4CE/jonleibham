@@ -1,11 +1,3 @@
-/*
- * Dossier buttons: pills at every size, flat fills, no shadows and no
- * gradients. Separation in this design comes from hairlines and the raised tab
- * bar, so a button never lifts off the ground on hover — it changes color.
- *
- * Colors come from the tone classes in tones.module.css (`--ds-accent`,
- * `--ds-text`), never an inline style: the deployed CSP drops style attributes.
- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -26,21 +18,10 @@
   flex: none;
 }
 
-/* Full-bleed action, as used in the Home and detail action stacks. */
 .block {
   width: 100%;
 }
 
-/* ── Sizes ─────────────────────────────────────────────────────────────────
-   32 / 38 / 44 / 52, in even steps. Each still maps to a real placement — sm
-   is the Career "Résumé" pill, md the About actions, lg the detail actions and
-   xl the two Home actions — but they are now distinguishable from each other.
-   The previous scale ran 30 / 50 / 52 / 56, so the top three were effectively
-   one size.
-
-   lg is the component's default and lands on 44px deliberately: that is the
-   minimum hit target this design system holds itself to. sm sits under it and
-   is reserved for the secondary Résumé pill. */
 .size-sm {
   height: 32px;
   padding: 0 14px;
@@ -75,7 +56,6 @@
   line-height: 1;
 }
 
-/* ── Variants ─────────────────────────────────────────────────────────────*/
 .variant-solid {
   background: var(--ds-accent);
   color: var(--ds-text);
@@ -107,10 +87,6 @@
   background: var(--hover-wash);
 }
 
-/*
- * Circular icon button — the detail screen's back and share controls at 38px,
- * the About screen's social marks at 50px.
- */
 .variant-icon {
   background: transparent;
   color: var(--text-primary);
@@ -124,8 +100,6 @@
   color: var(--accent);
 }
 
-/* Circular, so each one is a square at its size's height — same 32/38/44/52
-   scale as the text buttons rather than a separate pair of sizes. */
 .variant-icon.size-sm {
   width: 32px;
   height: 32px;
@@ -136,8 +110,6 @@
   height: 38px;
 }
 
-/* lg and xl carry the heavier outline: these are the standalone social marks,
-   not controls sitting inside a nav row. */
 .variant-icon.size-lg {
   width: 44px;
   height: 44px;
@@ -159,7 +131,6 @@
   background: var(--hover-wash);
 }
 
-/* Touch feedback: the hover values plus a slight press, per the spec. */
 .btn:active {
   transform: scale(0.98);
 }

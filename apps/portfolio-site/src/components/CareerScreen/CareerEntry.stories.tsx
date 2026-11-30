@@ -3,7 +3,6 @@ import { CareerEntry } from './CareerScreen'
 import { roles } from '../../data/career'
 import styles from './CareerScreen.module.css'
 
-/** The rail only reads as a timeline inside the `<ol>` that spaces it. */
 function InTimeline({ children }: { children: React.ReactNode }) {
   return <ol className={styles.timeline}>{children}</ol>
 }

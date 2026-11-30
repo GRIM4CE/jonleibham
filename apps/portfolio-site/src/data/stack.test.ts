@@ -10,11 +10,6 @@ const aboutCss = readFileSync(
   'utf8',
 )
 
-/**
- * The About screen's stack selector pairs a radio value with a panel's
- * `data-stack` attribute in CSS. Renaming a group here without updating that
- * stylesheet would leave the tab selectable but its panel permanently hidden.
- */
 describe('stack groups', () => {
   it('uses the radio group name the stylesheet keys off', () => {
     expect(aboutCss).toContain(`input[name='${STACK_GROUP}']`)

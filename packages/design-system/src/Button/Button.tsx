@@ -41,8 +41,6 @@ export function Button(props: ButtonProps) {
     textTone = 'midnightViolet',
     block = false,
     children,
-    // Pulled out of `rest` deliberately: spreading it would overwrite the
-    // component's own classes instead of adding to them.
     className: extraClassName = '',
     ...rest
   } = props as BaseProps & Record<string, unknown> & { className?: string }

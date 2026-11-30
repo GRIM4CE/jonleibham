@@ -1,9 +1,5 @@
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-// Pulls the design tokens into the library build's stylesheet. Consumers get
-// them through the `./tokens.css` export instead; nothing else in this package
-// imports the file, so without this line the exported cards render with
-// fallback fonts and no colors.
 import './tokens.css'
 import {
   AvailabilityPill,
@@ -19,23 +15,11 @@ import {
 } from './index'
 import { Section } from './designCardChrome'
 
-/**
- * A card in the Claude Design pane.
- *
- * Everything the pane displays comes from the `@dsCard` marker that
- * `scripts/build-design-bundle.mjs` writes on line 1 of each file — the app
- * compiles `_ds_manifest.json` from those markers, so a field missing here is
- * a field missing in the pane.
- */
 export interface DesignCard {
-  /** Written to design-bundle/cards/<slug>.html. Must be unique. */
   slug: string
-  /** Component directory name, or the foundation's name. */
   name: string
-  /** Section label in the Design System pane. */
   group: string
   subtitle?: string
-  /** Serialized into the marker as a `WxH` string. */
   viewport: { width: number; height?: number }
   render: () => ReactElement
 }
@@ -193,8 +177,6 @@ export const cards: DesignCard[] = [
     subtitle: 'The full inlined Lucide set plus three brand marks',
     viewport: { width: 720, height: 150 },
     render: () => (
-      // Straight from `iconNames` rather than a list copied here — a card that
-      // silently omits a glyph is worse than no card.
       <Section label="All icons">
         {iconNames.map((name) => (
           <Icon key={name} name={name} size={24} />
@@ -204,7 +186,6 @@ export const cards: DesignCard[] = [
   },
 ]
 
-/** Called by scripts/build-design-bundle.mjs. */
 export function renderCard(card: DesignCard): string {
   return renderToStaticMarkup(card.render())
 }

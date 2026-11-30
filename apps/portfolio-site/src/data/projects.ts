@@ -1,35 +1,11 @@
-/**
- * The Work index. Order here is the order on screen; the displayed index
- * ("01", "02"…) is derived at render time so filtering always renumbers
- * sequentially rather than leaving gaps.
- *
- * Seven projects are curated for the index — the strongest and most recent —
- * with the five utilities behind the collapse at the bottom of the screen.
- * To promote or demote something, move it between the two arrays; nothing
- * else needs to change.
- */
-
 export type ProjectCategory = 'product' | 'utility' | 'ai'
 
-/**
- * Radio group name for the Work filter. WorkScreen.module.css keys its
- * `:has()` rules off this, so the two have to agree.
- */
 export const WORK_FILTER_GROUP = 'work-filter'
 
-/**
- * Filter chips, in order. Each one needs a matching rule in
- * WorkScreen.module.css — CSS cannot compare an input's value against a row's
- * `data-cat`, so the mapping is written out there by hand.
- */
 export const filters = ['All', 'Products', 'Utilities', 'AI'] as const
 
 export type Filter = (typeof filters)[number]
 
-/**
- * Row accents. Gold marks the single featured project; the other two rotate so
- * adjacent rows never share a spine color. No other colors are introduced.
- */
 export type Accent = 'gold' | 'green' | 'grape'
 
 export interface ProjectLinks {
@@ -40,20 +16,13 @@ export interface ProjectLinks {
 export interface Project {
   id: string
   title: string
-  /** Right-aligned on the index row. */
   year: string
-  /** "Shipped" in the detail fact strip. */
   shipped: string
   role: string
-  /** One or two lines on the index row. */
   blurb: string
-  /** Sits under the title on the detail screen. */
   standfirst: string
-  /** The "What I built" paragraph. */
   body: string
-  /** Mono line on the index row, rendered uppercase. */
   stackLine: string[]
-  /** Chips on the detail screen. */
   stack: string[]
   categories: ProjectCategory[]
   accent: Accent
@@ -162,7 +131,6 @@ export const projects: Project[] = [
   },
 ]
 
-/** Behind the collapse at the bottom of the Work screen, and under the Utilities chip. */
 export const utilities: Project[] = [
   {
     id: 'transcribe',
@@ -241,24 +209,18 @@ export const utilities: Project[] = [
   },
 ]
 
-/** Every item that has a detail screen, projects first. */
 export const allWork: Project[] = [...projects, ...utilities]
 
 export function findWork(id: string): Project | undefined {
   return allWork.find((item) => item.id === id)
 }
 
-/**
- * The fact strip's third column. Live sites read green; everything else is
- * stated plainly rather than dressed up.
- */
 export function statusOf(project: Project): { label: string; live: boolean } {
   if (project.links.live) return { label: 'Live', live: true }
   if (project.links.source) return { label: 'Source', live: false }
   return { label: 'Private', live: false }
 }
 
-/** "PRODUCT" / "UTILITY" / "AI" pill above the detail title. */
 export function categoryLabel(project: Project): string {
   if (project.categories.includes('utility')) return 'Utility'
   if (project.categories.includes('ai')) return 'AI'

@@ -2,7 +2,6 @@
   padding-top: 18px;
 }
 
-/* ── Header ───────────────────────────────────────────────────────────────*/
 .header {
   padding-inline: var(--gutter);
 }
@@ -23,19 +22,12 @@
   color: var(--text-tertiary);
 }
 
-/* ── Filtering ────────────────────────────────────────────────────────────
- * The chips are a radio group (see Tabs.tsx) and this scope wraps both them
- * and the rows, so `:has()` can read the selection and hide what does not
- * match. No JavaScript is involved.
- */
 .filterScope {
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-/* Heading and chips stack on mobile and pair up on desktop; `contents` keeps
-   them in the scope's own column until then. */
 .topRow {
   display: contents;
 }
@@ -44,11 +36,6 @@
   padding: 20px var(--gutter) 0;
 }
 
-/*
- * One counter for both lists, so the utilities continue the projects' numbering
- * when they are expanded. Rows hidden by a filter generate no box and so do not
- * increment — which is exactly the renumbering the spec asks for.
- */
 .counterScope {
   counter-reset: row;
   display: flex;
@@ -68,14 +55,6 @@
   counter-increment: row;
 }
 
-/*
- * One grid serves both designs. Mobile runs three rows — title beside the
- * year, then the blurb, then the stack line — with the spine spanning all of
- * them. Desktop respans the same cells into four columns. Every cell has to be
- * a direct child for that to work, so `.content` and `.head` are
- * `display: contents`: they group the markup for reading order and contribute
- * nothing to the layout.
- */
 .row {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -98,10 +77,6 @@
   background: var(--row-hover);
 }
 
-/*
- * The featured project. A flat tint, not a gradient — there are no gradients
- * anywhere in this design.
- */
 .featured {
   background: var(--featured-tint);
 }
@@ -110,9 +85,6 @@
   background: var(--featured-tint-hover);
 }
 
-/* ── Row accents ──────────────────────────────────────────────────────────
-   Gold marks the featured project; the other two alternate so no two adjacent
-   spines share a color. */
 .accent-gold {
   --row-index: var(--accent);
   --row-spine: var(--accent);
@@ -144,7 +116,6 @@
   color: var(--row-index);
 }
 
-/* The number itself, drawn from the counter rather than the markup. */
 .index::before {
   content: counter(row, decimal-leading-zero);
 }
@@ -157,7 +128,6 @@
   background: var(--row-spine);
 }
 
-/* Title and year share a baseline across two grid columns. */
 .rowTitle {
   grid-area: title;
   align-self: baseline;
@@ -187,8 +157,6 @@
   text-wrap: pretty;
 }
 
-/* The mobile stack: one mono line. Its desktop counterpart is `.stackChips`,
-   and exactly one of the two is ever rendered. */
 .stackLine {
   grid-area: stack;
   min-width: 0;
@@ -205,12 +173,10 @@
   display: none;
 }
 
-/* Column headings belong to the desktop index only. */
 .columnHeads {
   display: none;
 }
 
-/* ── Utilities collapse ───────────────────────────────────────────────────*/
 .collapse {
   margin: auto var(--gutter) 0;
   padding: 16px 0 22px;
@@ -253,7 +219,6 @@
   outline-offset: 2px;
 }
 
-/* The two-line preview shown while the collapse is shut. */
 .summary {
   display: flex;
   flex-direction: column;
@@ -276,7 +241,6 @@
   transition: transform 0.22s ease-out;
 }
 
-/* Expanded: the preview gives way to full index rows, chevron rotates. */
 .utilityRows {
   display: none;
 }
@@ -294,17 +258,10 @@
   transform: rotate(90deg);
 }
 
-/* Rows inside the collapse sit flush with the screen's gutter. */
 .utilityRows .row {
   margin-inline: calc(var(--gutter) * -1);
 }
 
-/* ── Filter rules ─────────────────────────────────────────────────────────
- * CSS cannot compare an input's value to a row's `data-cat`, so each chip
- * needs its own rule. Keep in step with `filters` in src/data/projects.ts.
- */
-
-/* Products: the seven projects, no utilities and no collapse. */
 .filterScope:has(input[name='work-filter'][value='Products']:checked) .rowItem:not([data-cat~='product']) {
   display: none;
 }
@@ -313,7 +270,6 @@
   display: none;
 }
 
-/* Utilities: the collapse contents become the index, and its chrome goes away. */
 .filterScope:has(input[name='work-filter'][value='Utilities']:checked) .rows {
   display: none;
 }
@@ -332,10 +288,6 @@
   padding-top: 0;
 }
 
-/*
- * AI spans both lists — three projects and one utility — so the collapse is
- * forced open and filtered rather than hidden.
- */
 .filterScope:has(input[name='work-filter'][value='AI']:checked) .rowItem:not([data-cat~='ai']) {
   display: none;
 }
@@ -354,15 +306,6 @@
   padding-top: 0;
 }
 
-/* ── Desktop ───────────────────────────────────────────────────────────────
- * The index is the one screen whose structure genuinely changes: the stack
- * leaves the mono line for chips in a column of their own, and the year moves
- * off the title's baseline into a right-aligned column. Everything else is the
- * mobile screen at a larger measure.
- *
- * This screen is capped wider than the others because it is the only one that
- * needs the width — four columns do not fit in 760.
- */
 @media (min-width: 768px) {
   .screen {
     --col-cap: 960px;
@@ -399,9 +342,6 @@
     margin-top: 32px;
   }
 
-  /* The same four tracks as the rows below, so the labels sit over their
-     columns. The rule under it is the only line between head and first row,
-     which is why rows switch from a top border to a bottom one. */
   .columnHeads {
     display: grid;
     grid-template-columns: 44px 1fr 300px 64px;
@@ -434,8 +374,6 @@
     border-bottom: 1px solid var(--hairline-soft);
   }
 
-  /* Just the number here — the spine bar is a mobile device for holding the
-     row together when the columns are stacked. */
   .spine {
     align-items: flex-start;
     padding-left: 14px;
@@ -501,16 +439,6 @@
   }
 }
 
-/*
- * 768–1023: the rail still eats 72px and the pane is capped at 960, but four
- * columns plus a 300px stack column crowd the title out. The stack column is
- * the one the handoff drops here.
- *
- * Dropping the *column* is not the same as dropping the stack. The chips go
- * and the mono line comes back in their place, under the blurb exactly as on
- * mobile — otherwise this band would be the only width at which the page never
- * says what anything is built with.
- */
 @media (min-width: 768px) and (max-width: 1023px) {
   .columnHeads,
   .row {
@@ -537,14 +465,6 @@
   }
 }
 
-/*
- * 1024–1279: the stack column is back but the rail has taken 248px and the
- * pane has not yet reached its 960 cap, so the four tracks are competing for
- * around 680px. At the drawn 300px the stack leaves the project title barely
- * 200px and every blurb breaks over three lines. Narrowing the two fixed
- * columns hands that width back to the title, which is the column that has to
- * be readable.
- */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .columnHeads,
   .row {

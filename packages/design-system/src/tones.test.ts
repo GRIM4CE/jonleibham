@@ -12,11 +12,6 @@ const css = readFileSync(
 
 const slots: ToneSlot[] = ['accent', 'accent2', 'bg', 'text', 'hover']
 
-/**
- * `toneClass()` looks classes up by string, so a missing rule fails silently:
- * the component renders `class="undefined"` and simply has no color. The
- * stylesheet has to cover the full cross product.
- */
 describe('tones.module.css', () => {
   it.each(slots)('defines every tone for the %s slot', (slot) => {
     const missing = tones.filter((tone) => !css.includes(`.${slot}-${tone} {`))

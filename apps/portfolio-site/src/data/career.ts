@@ -1,18 +1,10 @@
-/**
- * Employment history and education. Two proof points per role, never more —
- * the screen is meant to be scanned, not read.
- */
-
 export interface Role {
   company: string
   title: string
-  /** Rendered after the title in the mono meta line. */
   dates: string
-  /** Right-aligned badge: "NOW" for the current role, tenure otherwise. */
   badge: string
   current?: boolean
   proofPoints: string[]
-  /** The last entry drops to tertiary text and gets no rail line. */
   muted?: boolean
 }
 

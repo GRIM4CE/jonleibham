@@ -6,15 +6,10 @@ import { cards } from './entry-design'
 
 const srcDir = path.dirname(fileURLToPath(import.meta.url))
 
-/** Every component directory in this package, by name. */
 function componentDirs(): string[] {
   return readdirSync(srcDir).filter((entry) => statSync(path.join(srcDir, entry)).isDirectory())
 }
 
-/**
- * A component with no card is invisible in Claude Design, and nothing else
- * fails — the bundle just silently ships one card fewer. This is the guard.
- */
 describe('design cards', () => {
   it.each(componentDirs())('has a card for %s', (name) => {
     expect(cards.map((card) => card.name)).toContain(name)
@@ -29,11 +24,6 @@ describe('design cards', () => {
     expect(cards.filter((card) => !card.group)).toEqual([])
   })
 
-  /**
-   * The `@dsCard` marker is an HTML comment holding quoted attributes, and the
-   * app compiles `_ds_manifest.json` straight from it. A `"` or a `--` in a
-   * subtitle would break that parse — and subtitles are prose.
-   */
   it('keeps comment-breaking characters out of the marker attributes', () => {
     const bad = cards.filter((card) =>
       [card.group, card.name, card.subtitle ?? ''].some(

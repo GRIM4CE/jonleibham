@@ -80,7 +80,6 @@ export function Tabs({
   )
 }
 
-/** Turns an item value into an id-safe token. Only used for input/label pairing. */
 function slugify(value: string): string {
   return value
     .toLowerCase()
