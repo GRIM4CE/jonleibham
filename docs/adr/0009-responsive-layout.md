@@ -150,9 +150,6 @@ module the bundler emitted last.
 
 ### Detail
 
-- The hero well is `flex: none` with a fixed height: with no intrinsic content
-  it is the one child that would otherwise absorb the screen's overflow and
-  silently compress.
 - Desktop makes no structural change: the same column one step larger.
 
 ## Consequences

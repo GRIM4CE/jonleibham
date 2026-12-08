@@ -53,14 +53,6 @@
   text-wrap: pretty;
 }
 
-.hero {
-  flex: none;
-  height: 186px;
-  margin: 18px var(--gutter) 0;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-}
-
 .facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -120,7 +112,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .actions {
@@ -167,11 +161,6 @@
     font-size: 18px;
     line-height: 1.5;
     max-width: 48ch;
-  }
-
-  .hero {
-    height: 212px;
-    margin: 22px 0 0;
   }
 
   .facts {

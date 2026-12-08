@@ -1,9 +1,15 @@
-import { AvailabilityPill, Button, Icon, LabeledNote } from '@jonleibham/design-system'
+import {
+  AvailabilityPill,
+  Button,
+  Icon,
+  LabeledNote,
+  Tag,
+  tagVariantFor,
+} from '@jonleibham/design-system'
+import { building } from '../../data/building'
 import { metrics, profile } from '../../data/profile'
-import { projects } from '../../data/projects'
+import { ContributionGraph } from '../ContributionGraph'
 import styles from './HomeScreen.module.css'
-
-const latest = projects.find((project) => project.featured) ?? projects[0]
 
 /**
  * Who Jon is, three numbers that prove it, and two ways to act — the twenty
@@ -30,7 +36,7 @@ export function HomeScreen() {
       <ul className={styles.employers}>
         {profile.employers.map((employer, index) => (
           <li key={employer} className={styles.employer}>
-            {index > 0 && <i className={styles.separator} aria-hidden="true" />}
+            {index > 0 && <span className={styles.separator} aria-hidden="true" />}
             {employer}
           </li>
         ))}
@@ -58,17 +64,40 @@ export function HomeScreen() {
         </Button>
       </div>
 
-      <a className={styles.latest} href={`#p-${latest.id}`}>
-        <span className={styles.latestMeta}>
-          <span className={styles.latestLabel}>Latest</span>
-          <span className={styles.latestDate}>{latest.shipped}</span>
-        </span>
-        <span className={styles.latestBody}>
-          <span className={styles.latestTitle}>{latest.title}</span>
-          <span className={styles.latestBlurb}>{latest.blurb}</span>
-        </span>
-        <Icon name="chevronRight" size={18} className={styles.latestChevron} />
-      </a>
+      <div className={styles.building}>
+        <h2 className={styles.buildingLabel}>Currently building</h2>
+        <ul className={styles.builds}>
+          {building.map((build) => (
+            <li key={build.title} className={styles.build}>
+              <h3 className={styles.buildTitle}>{build.title}</h3>
+              <p className={styles.buildSummary}>{build.summary}</p>
+              <ul className={styles.buildStack} aria-label={`${build.title} tech stack`}>
+                {build.stack.map((tech) => (
+                  <li key={tech}>
+                    <Tag variant={tagVariantFor(tech)} size="sm">
+                      {tech}
+                    </Tag>
+                  </li>
+                ))}
+              </ul>
+              {build.source && (
+                <a
+                  className={styles.buildSource}
+                  href={build.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="github" size={14} />
+                  Source on GitHub
+                  <span className="sr-only"> for {build.title} (opens in a new tab)</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ContributionGraph className={styles.activity} />
 
       <LabeledNote label="Now" className={styles.now}>
         {profile.now}

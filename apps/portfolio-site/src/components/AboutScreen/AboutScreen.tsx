@@ -49,13 +49,18 @@ export function AboutScreen() {
         />
         <div className={styles.panels}>
           {stackGroups.map((group) => (
-            <div key={group.name} className={styles.panel} data-stack={group.name}>
+            <ul
+              key={group.name}
+              className={styles.panel}
+              data-stack={group.name}
+              aria-label={`${group.name} stack`}
+            >
               {group.items.map((item) => (
-                <Tag key={item} size="md">
-                  {item}
-                </Tag>
+                <li key={item}>
+                  <Tag size="md">{item}</Tag>
+                </li>
               ))}
-            </div>
+            </ul>
           ))}
         </div>
       </div>

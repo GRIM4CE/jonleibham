@@ -35,7 +35,7 @@ export function IndexRow({ project }: { project: Project }) {
       <a className={className} href={`#p-${project.id}`}>
         <span className={styles.spine} aria-hidden="true">
           <span className={styles.index} />
-          <i className={styles.bar} />
+          <span className={styles.bar} />
         </span>
         <div className={styles.content}>
           <div className={styles.head}>

@@ -20,9 +20,8 @@ const meta = {
           'pixels, so a 17px copy directly above only said it twice — the row is left to',
           'the availability pill, which has nowhere else to sit below 1024.',
           '',
-          'The latest-project card reads `projects.find(p => p.featured)` rather than',
-          'naming a project, so promoting a different one in the data moves this card',
-          'with it — and moves what the Work index puts first, together.',
+          'Currently building is its own list in `data/building.ts`, separate from',
+          '`projects.ts`: these are unshipped, so they have no detail screen to link to.',
         ].join('\n'),
       },
     },
@@ -39,7 +38,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Availability, hero, the three metrics, both actions and the latest card. */
+/** Availability, hero, the metrics, both actions and what is being built now. */
 export const Default: Story = {}
 
 export const Desktop: Story = {

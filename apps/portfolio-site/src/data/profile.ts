@@ -8,8 +8,8 @@ export const profile = {
   locationShort: 'Milwaukee, WI',
   availability: 'Open to roles',
   positioning:
-    '10+ years of frontend engineering at national consumer scale. I like turning complicated systems into simple ones.',
-  now: 'Frontend architecture at Songfinch. AI-native side projects on my own hardware.',
+    'Over 10 years of engineering at national consumer scale. I like turning complicated systems into simple ones.',
+  now: 'Looking for my next senior engineering role. Building AI-native side projects on my own hardware.',
   offClock: 'Woodworking, synth building, cooking, my wife and son.',
   bio: [
     "Greenfield builds, legacy rebuilds, startups, national platforms. I build the monorepos and design systems that hold teams together, and I'm often the one prototyping an idea with product before anyone knows what the answer is.",

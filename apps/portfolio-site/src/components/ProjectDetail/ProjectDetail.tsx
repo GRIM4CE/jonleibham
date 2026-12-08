@@ -49,8 +49,6 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
         <p className={styles.standfirst}>{project.standfirst}</p>
       </div>
 
-      <div className={styles.hero} aria-hidden="true" />
-
       <dl className={styles.facts}>
         <div className={styles.fact}>
           <dt className={styles.factLabel}>Role</dt>
@@ -71,13 +69,15 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
       <div className={styles.body}>
         <h2 className={styles.bodyLabel}>What I built</h2>
         <p className={styles.bodyText}>{project.body}</p>
-        <div className={styles.chips}>
+        <ul className={styles.chips} aria-label="Tech stack">
           {project.stack.map((tech) => (
-            <Tag key={tech} variant={tagVariantFor(tech)} size="sm">
-              {tech}
-            </Tag>
+            <li key={tech}>
+              <Tag variant={tagVariantFor(tech)} size="sm">
+                {tech}
+              </Tag>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className={styles.actions}>

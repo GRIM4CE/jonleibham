@@ -35,31 +35,34 @@ const destinations: Destination[] = [
 export function TabBar() {
   return (
     <nav className={styles.tabs} aria-label="Primary">
-      <div className={styles.destinations}>
+      <ul className={styles.destinations}>
         {destinations.map((destination) => (
-          <a
-            key={destination.id}
-            className={styles.tab}
-            href={`#${destination.id}`}
-            data-tab={destination.id}
-            aria-current={destination.id === 'home' ? 'page' : undefined}
-          >
-            <Icon name={destination.icon} size={22} className={styles.icon} />
-            <span className={styles.label}>{destination.label}</span>
-          </a>
+          <li key={destination.id}>
+            <a
+              className={styles.tab}
+              href={`#${destination.id}`}
+              data-tab={destination.id}
+              aria-current={destination.id === 'home' ? 'page' : undefined}
+            >
+              <Icon name={destination.icon} size={22} className={styles.icon} />
+              <span className={styles.label}>{destination.label}</span>
+            </a>
+          </li>
         ))}
 
-        <a
-          className={styles.tab}
-          href={profile.links.storybook}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Storybook (opens in a new tab)"
-        >
-          <Icon name="storybook" size={20} className={styles.icon} />
-          <span className={styles.label}>Storybook</span>
-        </a>
-      </div>
+        <li>
+          <a
+            className={styles.tab}
+            href={profile.links.storybook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Storybook (opens in a new tab)"
+          >
+            <Icon name="storybook" size={20} className={styles.icon} />
+            <span className={styles.label}>Storybook</span>
+          </a>
+        </li>
+      </ul>
 
       <div className={styles.foot}>
         <AvailabilityPill className={styles.availability}>{profile.availability}</AvailabilityPill>

@@ -17,7 +17,7 @@ export interface AvailabilityPillProps {
 export function AvailabilityPill({ children, className = '' }: AvailabilityPillProps) {
   return (
     <span className={[styles.pill, className].filter(Boolean).join(' ')}>
-      <i className={styles.dot} aria-hidden="true" />
+      <span className={styles.dot} aria-hidden="true" />
       <span className={styles.label}>{children}</span>
     </span>
   )

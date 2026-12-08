@@ -26,7 +26,7 @@ export function CareerEntry({ role, isLast }: { role: Role; isLast: boolean }) {
       </span>
 
       <span className={styles.rail} aria-hidden="true">
-        <i
+        <span
           className={[
             styles.dot,
             role.current ? styles.dotCurrent : styles.dotPast,
@@ -35,7 +35,9 @@ export function CareerEntry({ role, isLast }: { role: Role; isLast: boolean }) {
             .filter(Boolean)
             .join(' ')}
         />
-        {!isLast && <i className={`${styles.line} ${role.current ? styles.lineCurrent : ''}`} />}
+        {!isLast && (
+          <span className={`${styles.line} ${role.current ? styles.lineCurrent : ''}`} />
+        )}
       </span>
 
       <div className={styles.entryBody}>
