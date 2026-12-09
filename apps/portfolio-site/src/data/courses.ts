@@ -6,6 +6,11 @@ export interface Course {
 
 export const courses: Course[] = [
   {
+    title: 'The Agentic Engineering Playbook',
+    instructor: 'Steve Kinney',
+    url: 'https://master.dev/workshops/ai-playbook/',
+  },
+  {
     title: 'Practical AI Agent Workflows',
     instructor: 'Sabrina Goldfarb',
     url: 'https://master.dev/courses/ai-agent-workflows/',
@@ -19,10 +24,5 @@ export const courses: Course[] = [
     title: 'Applied AI Engineering Fundamentals',
     instructor: 'Scott Moss',
     url: 'https://master.dev/courses/ai-engineering/',
-  },
-  {
-    title: 'Claude Code',
-    instructor: 'Lydia Hallie',
-    url: 'https://master.dev/courses/claude-code/',
   },
 ]

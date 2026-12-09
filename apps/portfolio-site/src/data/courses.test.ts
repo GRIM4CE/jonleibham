@@ -8,8 +8,8 @@ describe('courses', () => {
     expect(courses.length).toBeLessThanOrEqual(4)
   })
 
-  it.each(courses)('$title links to its master.dev course page', ({ url }) => {
-    expect(url).toMatch(/^https:\/\/master\.dev\/courses\/[a-z0-9-]+\/$/)
+  it.each(courses)('$title links to its master.dev course or workshop page', ({ url }) => {
+    expect(url).toMatch(/^https:\/\/master\.dev\/(courses|workshops)\/[a-z0-9-]+\/$/)
   })
 
   it.each(courses)('$title names its instructor', ({ title, instructor }) => {
