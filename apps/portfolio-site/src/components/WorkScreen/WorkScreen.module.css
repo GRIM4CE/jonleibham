@@ -71,6 +71,7 @@
 
 .row {
   display: grid;
+  scroll-margin-bottom: 16px;
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
     'spine title year'
@@ -522,5 +523,48 @@
   .row {
     grid-template-columns: 40px 1fr 220px 56px;
     column-gap: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  @supports (container-type: scroll-state) {
+    .stickyHeads {
+      position: sticky;
+      top: 14px;
+      z-index: 3;
+      container-type: scroll-state;
+    }
+
+    .row {
+      scroll-margin-top: 56px;
+    }
+
+    @container scroll-state(stuck: top) {
+      .columnHeads {
+        margin: -14px calc(var(--pane-pad-inline) * -1) 0;
+        padding: 14px var(--pane-pad-inline) 12px;
+        background: rgb(from var(--ground) r g b / 86%);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 0 100vmax rgb(from var(--ground) r g b / 86%);
+        border-image: linear-gradient(var(--hairline), var(--hairline)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax 0 0;
+        clip-path: inset(0 -100vmax 0 0);
+      }
+
+      .columnHead {
+        color: var(--text-secondary);
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .columnHeads {
+    transition:
+      background-color 0.25s,
+      backdrop-filter 0.25s;
+  }
+
+  .columnHead {
+    transition: color 0.25s;
   }
 }

@@ -138,11 +138,13 @@ export function WorkScreen() {
         </div>
 
         <div className={styles.counterScope}>
-          <div className={styles.columnHeads} aria-hidden="true">
-            <span className={styles.columnHead}>No.</span>
-            <span className={styles.columnHead}>Project</span>
-            <span className={styles.columnHead}>Stack</span>
-            <span className={styles.columnHead}>Year</span>
+          <div className={styles.stickyHeads}>
+            <div className={styles.columnHeads} aria-hidden="true">
+              <span className={styles.columnHead}>No.</span>
+              <span className={styles.columnHead}>Project</span>
+              <span className={styles.columnHead}>Stack</span>
+              <span className={styles.columnHead}>Year</span>
+            </div>
           </div>
 
           <ul className={styles.rows}>
