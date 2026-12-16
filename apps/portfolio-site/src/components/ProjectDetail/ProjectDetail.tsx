@@ -84,6 +84,7 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
         {project.links.live && (
           <Button as="a" href={project.links.live} size="lg" block target="_blank" rel="noopener noreferrer">
             Live site
+            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
           </Button>
         )}
         {project.links.source && (
@@ -97,6 +98,7 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
             rel="noopener noreferrer"
           >
             Source
+            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
           </Button>
         )}
         {!project.links.live && !project.links.source && (

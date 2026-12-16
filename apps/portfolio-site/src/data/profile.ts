@@ -10,10 +10,10 @@ export const profile = {
   positioning:
     'Over 10 years of engineering at national consumer scale. I like turning complicated systems into simple ones.',
   now: 'Looking for my next senior engineering role. Building AI-native side projects on my own hardware.',
-  offClock: 'Woodworking, synth building, cooking, my wife and son.',
+  offClock: 'Woodworking, synth building, cooking, my wife and sons.',
   bio: [
-    "Greenfield builds, legacy rebuilds, startups, national platforms. I build the monorepos and design systems that hold teams together, and I'm often the one prototyping an idea with product before anyone knows what the answer is.",
-    "I've owned the component library and the pipeline that ships it, I work with designers to turn a file into a system that holds up, and I push on API contracts until they are fast and shaped for the front end. I work AI-natively, with Claude Code in the loop daily, which puts my time into the decisions instead of the typing.",
+    "Greenfield builds, legacy rebuilds, startups, national platforms. I build the monorepos and design systems that hold teams together, and I’m often the one prototyping an idea with product before anyone knows what the answer is.",
+    "I’ve owned the component library and the pipeline that ships it, I work with designers to turn a file into a system that holds up, and I push on API contracts until they are fast and shaped for the front end. I work AI-natively, with Claude Code in the loop daily, which puts my time into the decisions instead of the typing.",
   ],
   employers: ['Songfinch', 'RE/MAX', '20+ clients'],
   portrait: {

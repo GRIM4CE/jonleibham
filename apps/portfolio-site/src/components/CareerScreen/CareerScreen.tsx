@@ -81,8 +81,8 @@ export function EducationCard() {
 
 /**
  * What came after the degree: a short, hand-picked list of recent courses,
- * each linking to its page on master.dev, and one link out to the full
- * profile. Fixed content from `data/courses.ts`, so it takes no props.
+ * each linking to its page on master.dev. Fixed content from
+ * `data/courses.ts`, so it takes no props.
  *
  * Title and instructor only. No progress and no dates — see the note in the
  * data file for why.
@@ -107,16 +107,6 @@ export function CoursesCard() {
           </li>
         ))}
       </ul>
-      <a
-        className={styles.coursesLink}
-        href={profile.links.masterdev}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        All courses on master.dev
-        <span className="sr-only"> (opens in a new tab)</span>
-        <Icon name="arrowUpRight" size={12} />
-      </a>
     </div>
   )
 }

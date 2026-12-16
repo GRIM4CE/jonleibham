@@ -55,6 +55,20 @@
   counter-increment: row;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .rowItem {
+    transition:
+      opacity 0.45s ease,
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc((sibling-index() - 1) * 45ms);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+}
+
 .row {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -306,6 +320,42 @@
   padding-top: 0;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .filterScope {
+    interpolate-size: allow-keywords;
+  }
+
+  .utilityRows {
+    overflow: clip;
+    transition:
+      height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.4s allow-discrete;
+
+    @starting-style {
+      height: 0;
+    }
+  }
+
+  .collapse:not(:has(.toggle:checked)) .utilityRows {
+    height: 0;
+  }
+
+  .filterScope:has(input[name='work-filter'][value='Utilities']:checked, input[name='work-filter'][value='AI']:checked)
+    .utilityRows {
+    height: auto;
+  }
+
+  .summary {
+    transition:
+      opacity 0.3s ease,
+      display 0.3s allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
 @media (min-width: 768px) {
   .screen {
     --col-cap: 960px;
@@ -313,9 +363,10 @@
 
   .topRow {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 40px;
+    gap: 20px 40px;
   }
 
   .header {
@@ -406,6 +457,7 @@
     grid-area: stack;
     display: flex;
     flex-wrap: wrap;
+    flex-wrap: balance;
     align-content: flex-start;
     gap: 6px;
     min-width: 0;

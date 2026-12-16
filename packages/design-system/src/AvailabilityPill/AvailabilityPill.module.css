@@ -8,6 +8,51 @@
   border-radius: var(--radius-pill);
 }
 
+@property --glow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@keyframes breathe {
+  50% {
+    --glow: 0.15;
+  }
+}
+
+@media (hover: hover) {
+  .pill {
+    position: relative;
+  }
+
+  .pill::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1px solid rgb(from var(--success) r g b / var(--glow));
+    border-radius: inherit;
+    box-shadow: 0 0 12px 1px rgb(from var(--success) r g b / calc(var(--glow) * 0.35));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+
+  .pill:hover::after {
+    opacity: 1;
+    transition-duration: 1s;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pill::after {
+    animation: breathe 2.8s ease-in-out infinite paused;
+  }
+
+  .pill:hover::after {
+    animation-play-state: running;
+  }
+}
+
 .dot {
   display: block;
   flex: none;

@@ -185,6 +185,7 @@
 .buildStack {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 6px;
   margin: 12px 0 0;
   padding: 0;
@@ -273,7 +274,6 @@
 
   .metrics {
     margin: 0;
-    max-width: 540px;
   }
 
   .metric {

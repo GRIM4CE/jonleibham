@@ -35,7 +35,33 @@
   text-transform: uppercase;
 }
 
+@supports (anchor-name: --a) {
+  .tabs {
+    position: relative;
+  }
+
+  .tabs::after {
+    content: '';
+    position: absolute;
+    position-anchor: --active-tab-label;
+    top: calc(anchor(bottom) + 4px);
+    left: anchor(left);
+    width: anchor-size(width);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    pointer-events: none;
+    transition:
+      left 0.38s cubic-bezier(0.3, 1.3, 0.5, 1),
+      width 0.38s cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+}
+
 @media (min-width: 768px) {
+  .tabs::after {
+    content: none;
+  }
+
   .tabs {
     order: -1;
     width: var(--rail-width);
@@ -69,7 +95,7 @@
 
   .tab:hover {
     color: var(--text-primary);
-    background: rgba(255, 255, 251, 0.05);
+    background: rgb(from var(--color-porcelain) r g b / 5%);
   }
 
   .icon {
@@ -126,7 +152,7 @@
 
   .contact {
     display: flex;
-    gap: 7px;
+    gap: 6px;
   }
 
   .contactAction {
@@ -136,6 +162,8 @@
 
   .contact > .contactAction:first-child {
     flex: 1;
+    min-width: 0;
+    padding-inline: 10px;
   }
 
   .contact > .contactAction:not(:first-child) {

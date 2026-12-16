@@ -63,18 +63,18 @@
 }
 
 .dotLast {
-  border-color: rgba(184, 184, 209, 0.5);
+  border-color: rgb(from var(--color-pale-slate) r g b / 50%);
 }
 
 .line {
   display: block;
   width: 2px;
   flex: 1;
-  background: rgba(184, 184, 209, 0.22);
+  background: rgb(from var(--color-pale-slate) r g b / 22%);
 }
 
 .lineCurrent {
-  background: rgba(255, 193, 69, 0.35);
+  background: rgb(from var(--color-sunflower-gold) r g b / 35%);
 }
 
 .entryBody {
@@ -236,20 +236,7 @@
   color: var(--text-secondary);
 }
 
-.coursesLink {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  color: var(--accent);
-}
-
-.courseTitle:hover,
-.coursesLink:hover {
+.courseTitle:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -376,6 +363,9 @@
     padding-bottom: 30px;
   }
 
+}
+
+@media (min-width: 1024px) {
   .foot {
     display: flex;
     align-items: center;
@@ -433,11 +423,9 @@
     font-size: 14px;
   }
 
-  .courseInstructor,
-  .coursesLink {
+  .courseInstructor {
     font-size: 10px;
   }
-
 }
 
 @media (min-width: 1280px) {
@@ -446,5 +434,25 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .education,
+  .courses {
+    border-radius: 28px;
+    corner-shape: squircle;
+  }
+
+  @media (min-width: 1024px) {
+    .education,
+    .courses {
+      border-radius: 0;
+    }
+
+    .foot {
+      border-radius: 36px;
+      corner-shape: squircle;
+    }
   }
 }

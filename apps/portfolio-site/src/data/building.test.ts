@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { building } from './building'
 
 describe('building', () => {
-  it('has something to show, and no more than the row holds', () => {
+  it('has something to show, and no more than the grid holds', () => {
     expect(building.length).toBeGreaterThan(0)
-    expect(building.length).toBeLessThanOrEqual(2)
+    expect(building.length).toBeLessThanOrEqual(4)
   })
 
   it.each(building)('$title describes itself and names its stack', ({ title, summary, stack }) => {

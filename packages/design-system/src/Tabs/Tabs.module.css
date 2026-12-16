@@ -79,10 +79,49 @@
   font-weight: 800;
 }
 
+@supports (anchor-name: --a) {
+  .variant-chips {
+    position: relative;
+    anchor-scope: --checked-chip;
+  }
+
+  .variant-chips .tab {
+    position: relative;
+    z-index: 1;
+  }
+
+  .variant-chips .input:checked + .tab {
+    anchor-name: --checked-chip;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .variant-chips::after {
+    content: '';
+    position: absolute;
+    position-anchor: --checked-chip;
+    top: anchor(top);
+    left: anchor(left);
+    width: anchor-size(width);
+    height: anchor-size(height);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    transition:
+      left 0.52s cubic-bezier(0.3, 1.25, 0.5, 1),
+      width 0.52s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+
 .variant-underline {
   gap: 16px;
   padding-bottom: 11px;
-  border-bottom: 1px solid rgba(184, 184, 209, 0.16);
+  border-bottom: 1px solid rgb(from var(--color-pale-slate) r g b / 16%);
+}
+
+@media (max-width: 359px) {
+  .variant-underline {
+    gap: 9px;
+  }
 }
 
 .variant-underline .tab {

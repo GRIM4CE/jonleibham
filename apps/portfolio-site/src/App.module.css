@@ -41,6 +41,22 @@
   }
 }
 
+@keyframes blockIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@supports (order: sibling-index()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .viewport > section > * {
+      animation: blockIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+      animation-delay: calc((sibling-index() - 1) * 70ms);
+    }
+  }
+}
+
 .app:not(:has(section:target)) [data-tab='home'],
 .app:has([data-screen='home']:target) [data-tab='home'],
 .app:has([data-screen='work']:target) [data-tab='work'],
@@ -48,6 +64,15 @@
 .app:has([data-screen='career']:target) [data-tab='career'],
 .app:has([data-screen='about']:target) [data-tab='about'] {
   color: var(--accent);
+}
+
+.app:not(:has(section:target)) [data-tab='home'] > span,
+.app:has([data-screen='home']:target) [data-tab='home'] > span,
+.app:has([data-screen='work']:target) [data-tab='work'] > span,
+.app:has(section[data-detail]:target) [data-tab='work'] > span,
+.app:has([data-screen='career']:target) [data-tab='career'] > span,
+.app:has([data-screen='about']:target) [data-tab='about'] > span {
+  anchor-name: --active-tab-label;
 }
 
 @media (min-width: 768px) {

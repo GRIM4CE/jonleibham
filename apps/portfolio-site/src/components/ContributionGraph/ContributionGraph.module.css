@@ -60,6 +60,24 @@
   fill: var(--accent);
 }
 
+@keyframes cellIn {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+@supports (order: sibling-index()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .calendar rect {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cellIn 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+      animation-delay: calc(300ms + sibling-index() * 2.2ms);
+    }
+  }
+}
+
 .summary {
   margin-top: 12px;
   font-family: var(--font-mono);

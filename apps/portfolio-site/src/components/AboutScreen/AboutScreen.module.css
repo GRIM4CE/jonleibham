@@ -90,6 +90,7 @@
   grid-area: 1 / 1;
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   align-content: flex-start;
   gap: 7px;
   margin: 15px 0 0;
@@ -112,8 +113,8 @@
 }
 
 .offClock {
-  padding: 15px 0;
-  border-top: 1px solid rgba(184, 184, 209, 0.16);
+  padding: 15px 0 24px;
+  border-top: 1px solid rgb(from var(--color-pale-slate) r g b / 16%);
 }
 
 .actions {
@@ -216,5 +217,18 @@
 @media (min-width: 1024px) {
   .actions {
     display: none;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .portrait {
+    border-radius: 24px;
+    corner-shape: squircle;
+  }
+
+  @media (min-width: 768px) {
+    .portrait {
+      border-radius: 36px;
+    }
   }
 }

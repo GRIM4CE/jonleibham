@@ -10,8 +10,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'A short list of recent courses, with one link out to the full master.dev',
-          'profile.',
+          'A short list of recent courses, each linking to its page on master.dev.',
           '',
           'Takes no props. The list is hand-picked in `data/courses.ts` — the profile',
           'itself lists everything ever opened — so the order and the cut are both',

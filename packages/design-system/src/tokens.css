@@ -29,26 +29,26 @@
   --text-tertiary: #8989b2;
 
   --tint: #5b5f97;
-  --tint-fill: rgba(91, 95, 151, 0.3);
-  --tint-fill-strong: rgba(91, 95, 151, 0.24);
+  --tint-fill: rgb(from var(--color-dusty-grape) r g b / 30%);
+  --tint-fill-strong: rgb(from var(--color-dusty-grape) r g b / 24%);
   --tint-deep: #787bae;
 
   --success: #46c093;
-  --success-line: rgba(50, 147, 111, 0.45);
-  --success-fill: rgba(50, 147, 111, 0.14);
+  --success-line: rgb(from var(--color-sea-green) r g b / 45%);
+  --success-fill: rgb(from var(--color-sea-green) r g b / 14%);
 
-  --hairline: rgba(184, 184, 209, 0.18);
-  --hairline-soft: rgba(184, 184, 209, 0.14);
-  --border-outline: rgba(184, 184, 209, 0.34);
-  --border-muted: rgba(184, 184, 209, 0.28);
+  --hairline: rgb(from var(--color-pale-slate) r g b / 18%);
+  --hairline-soft: rgb(from var(--color-pale-slate) r g b / 14%);
+  --border-outline: rgb(from var(--color-pale-slate) r g b / 34%);
+  --border-muted: rgb(from var(--color-pale-slate) r g b / 28%);
 
-  --hover-wash: rgba(255, 255, 251, 0.06);
-  --row-hover: rgba(255, 255, 251, 0.04);
-  --featured-tint: rgba(255, 193, 69, 0.07);
-  --featured-tint-hover: rgba(255, 193, 69, 0.12);
+  --hover-wash: rgb(from var(--color-porcelain) r g b / 6%);
+  --row-hover: rgb(from var(--color-porcelain) r g b / 4%);
+  --featured-tint: rgb(from var(--color-sunflower-gold) r g b / 7%);
+  --featured-tint-hover: rgb(from var(--color-sunflower-gold) r g b / 12%);
 
-  --chip-cloud-fill: rgba(255, 193, 69, 0.2);
-  --chip-data-fill: rgba(50, 147, 111, 0.22);
+  --chip-cloud-fill: rgb(from var(--color-sunflower-gold) r g b / 20%);
+  --chip-data-fill: rgb(from var(--color-sea-green) r g b / 22%);
 
   --gutter: 26px;
   --radius-pill: 999px;
@@ -152,7 +152,7 @@ button {
 }
 
 ::selection {
-  background: rgba(255, 193, 69, 0.3);
+  background: rgb(from var(--color-sunflower-gold) r g b / 30%);
 }
 
 @media (prefers-reduced-motion: reduce) {

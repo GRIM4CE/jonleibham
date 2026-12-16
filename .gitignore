@@ -27,3 +27,5 @@ design-bundle
 
 *storybook.log
 storybook-static
+
+.loupe/
