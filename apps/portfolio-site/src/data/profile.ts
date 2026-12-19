@@ -35,5 +35,5 @@ export const metrics = [
   { value: '1.7', unit: 'M', label: 'Daily page views — RE/MAX' },
   { value: '80', unit: '%', label: 'Smaller bundle size — RE/MAX' },
   { value: '2', unit: 'x', label: 'Product conversion — Songfinch' },
-  { value: '66', unit: '%', label: 'Higher AOV — Songfinch' },
+  { value: '40', unit: '%+', label: 'Higher AOV — Songfinch' },
 ] as const

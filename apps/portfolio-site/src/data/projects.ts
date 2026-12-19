@@ -39,8 +39,8 @@ export const projects: Project[] = [
     role: 'Solo build',
     blurb: 'React 19 front end, Express 5 on Lambda, Turso for data, S3 uploads behind Cognito auth.',
     standfirst:
-      'A recipe app for two: a colorful grid with search, filtering and serving-size scaling.',
-    body: 'Anyone can browse; only I can edit, from the web app or a bearer-token API. React 19 front end, Express 5 on Lambda, Turso for data, Cognito auth.',
+      'A family recipe app: a colorful grid with search, filtering and serving-size scaling.',
+    body: 'Anyone can browse; people I invite can add recipes, from the web app or a bearer-token API. React 19 front end, Express 5 on Lambda, Turso for data, Cognito auth.',
     stackLine: ['React 19', 'TypeScript', 'Vite', 'AWS'],
     stack: ['React 19', 'TypeScript', 'Express 5', 'AWS Lambda', 'Turso (libSQL)', 'AWS Cognito'],
     categories: ['product'],
