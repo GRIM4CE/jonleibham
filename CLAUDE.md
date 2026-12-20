@@ -43,7 +43,7 @@ Node version 24.12.0 is pinned via Volta.
 
 ## How work moves
 
-Record `docs/adr/0013-ticketed-agent-workflow.md` has the reasoning.
+Records `docs/adr/0013-ticketed-agent-workflow.md` and `docs/adr/0016-shared-workflow-skills.md` have the reasoning. The skills and the `stickler` agent named here are the owner's shared copies, in `~/.claude`; what is particular to this project is under "Shared skills" and "Review" below.
 
 1. **Plan.** Work starts as a ticket in the Portfolio (`POR`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
 2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer.
@@ -69,11 +69,48 @@ This repository is public, and so is everything in its tickets' pull requests. K
 
 ### Notes
 
-Plans, research and lessons go in the project's Obsidian vault, through the owner's global `obsidian-vault` and `log-improvement` skills and this project's own `retrospective` skill. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is.
+Plans, research and lessons go in the project's Obsidian vault, through the owner's shared `obsidian-vault`, `log-improvement` and `retrospective` skills. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is.
 
 That vault is the only one this project may open. Never read, search or change another project's vault; ask the owner to bring over what is needed.
 
-Global skills name no project. A rule starts here, and moves to them only when a second project needs it too and the owner says yes.
+Shared skills name no project. A rule starts here, and moves to them only when a second project needs it too and the owner says yes.
+
+### Shared skills
+
+The shared skills read what differs between projects from this table.
+
+| Row | Here |
+| --- | --- |
+| **Planning skill** | `plan-tickets`, then `deliver-ticket` to build |
+| **Linear team** | Portfolio, key `POR`, and no other |
+| **Audience** | A recruiter, a hiring manager, or an engineer on the interview panel |
+| **New issues** | Through `plan-tickets`, in the `POR` team, once the owner approves them. A hack found in the code is a GitHub issue, as the `delete-comment` skill says |
+| **Work log** | Comments on the ticket, as "The ticket's log" in `deliver-ticket` says |
+| **Pull request base** | `main` |
+| **Branch names** | `por-<number>-<short-name>` |
+| **Install** | `npm ci`, at the root |
+| **Wording only** | A diff that changes nothing but words on the page or in Markdown skips Stickler, unless `docs/content-rules.md` calls for a review |
+| **After a merge** | Confirm the live site shows the change. A ticket that changes nothing there goes straight to Done |
+| **Decisions folder** | `docs/adr/` |
+| **Process files** | `CLAUDE.md`, `docs/adr/`, `docs/content-rules.md`, `.claude/`, `.mcp.json`, `.github/` |
+| **Widths** | Phone 390 by 844, desktop 1440 by 900 |
+| **Seeded server** | `npm run dev`. Every page is static content, so there is nothing to seed and no sign-in |
+| **End-to-end tests** | None, so there is no video walkthrough |
+| **Review folder** | `tmp/reviews/<issue id>/` in the main checkout, which Git ignores |
+| **Review page** | None |
+
+### Review
+
+What the `stickler` agent needs to know here.
+
+- **The ticket's words.** Each "Done when" line is an acceptance criterion. "Not doing" is what is out of scope. "Why" is the reason and is not judged.
+- **Commands.** `npm run lint`, `npm run typecheck:dev`, `npm test` and `npm run build`, for every diff. Add `npm run build-storybook` when a component or story changed.
+- **The built page.** Read `apps/portfolio-site/dist/` after the build for anything the ticket says the site shows.
+- **A changed screen.** Look at screenshots of the built page at both **Widths**, taken with the repository's Playwright.
+- **Extra checks.**
+  - A diff that touches anything this repository says about the owner's work follows `docs/content-rules.md`.
+  - Nothing that "Private details" lists is in the diff.
+- **List, do not judge.** A line that only GitHub, the live site or the owner can show.
 
 ## Architecture
 
