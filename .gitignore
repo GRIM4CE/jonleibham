@@ -29,3 +29,9 @@ design-bundle
 storybook-static
 
 .loupe/
+
+# Local to one machine
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+tmp/
