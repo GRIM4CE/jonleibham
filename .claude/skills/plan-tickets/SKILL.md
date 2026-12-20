@@ -45,3 +45,7 @@ A ticket is ready to build when all of these hold. If one fails, say which, and 
 - A changed screen says what it shows at phone and desktop width.
 - It fits in one pull request.
 - Nothing in it is undecided.
+
+## Public text
+
+Tickets feed a public repository. Keep private details out of them, as "Private details" in `CLAUDE.md` says.

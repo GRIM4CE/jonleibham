@@ -22,9 +22,11 @@ Use the smallest version that still puts a check at each step.
   claim about the owner's work (`docs/content-rules.md`).
 - **Merge.** Only the owner merges. `.claude/settings.json` refuses the plain
   commands for it, which guards against a slip and is not a security boundary.
+- **Show it.** Public work gets a place on the site, or a written reason why not.
 
-Heavier steps, such as a second review of every ticket before the build, are
-left out on purpose. Add one only when its absence has cost something twice.
+Left out on purpose: shared-name contracts, project branches, a second review
+of every ticket before the build, a model that classifies small changes, and
+video walkthroughs. Add one only when its absence has cost something twice.
 
 Notes live in this project's own Obsidian vault, and no other vault is opened
 from here. The skills that read and write it are shared by the owner's projects
@@ -38,8 +40,7 @@ here.
 - GitHub installs with `npm ci`, while Amplify deletes the lockfile first
   ([0007](0007-amplify-deployment.md)), so a green check does not prove the
   deployed install.
-- The shared vault skills and the Loupe plugin are set up on the owner's
-  machine, so a cloud session lacks them.
+- The shared vault skills are missing in a cloud session.
 
 ## Code
 

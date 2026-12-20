@@ -13,7 +13,5 @@ and the README. This is the only place these rules are written.
 ## How they are checked
 
 - A ticket that adds or changes a claim names its source.
-- Wording the owner gives in chat is approved as given. A fix that uses exactly
-  that wording needs no ticket and no review.
-- In a ticket, the `stickler` agent checks any diff that touches a claim against
-  this file. Such a diff is never "Wording only".
+- The `stickler` agent checks any diff that touches a claim against this file.
+  Such a diff is never "Wording only".

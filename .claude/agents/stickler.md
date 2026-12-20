@@ -18,7 +18,7 @@ Change nothing: no edits, commits, pushes or comments. Scratch files go in the w
 
 1. **Read the ticket before the diff.** For each "Done when" line, write down what you would have to see to believe it.
 2. **Read the diff**, `git diff <base>...HEAD`. Uncommitted work does not count; say if there is any.
-3. **Test each line yourself.** Run the commands in "Done means" in `CLAUDE.md`, at the same time where they do not depend on each other. For a changed screen, open the built page with the repository's Playwright and look at screenshots at phone and desktop width.
+3. **Test each line yourself.** Run `npm run lint`, `npm run typecheck:dev`, `npm test` and `npm run build`, at the same time where they do not depend on each other. Read the built page in `apps/portfolio-site/dist/` for anything the ticket says it shows. Run `npm run build-storybook` too when a component or story changed. For a changed screen, look at screenshots of the built page at phone and desktop width, taken with the repository's Playwright.
 4. **Check the edges.**
    - Nothing under "Not doing" was built, and nothing the ticket does not ask for.
    - No test was deleted, skipped or weakened without a reason in the ticket.
