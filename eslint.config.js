@@ -14,6 +14,7 @@ export default defineConfig([globalIgnores([
   '**/design-bundle',
   '**/storybook-static',
   '.claude',
+  '**/tmp',
 ]), {
   files: ['**/*.{ts,tsx}'],
   extends: [

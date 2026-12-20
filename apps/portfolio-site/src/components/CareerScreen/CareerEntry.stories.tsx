@@ -66,7 +66,7 @@ type Story = StoryObj<typeof meta>
 
 /** The current role: solid gold dot, tinted line, NOW badge. */
 export const Current: Story = {
-  args: { role: roles[0], isLast: false },
+  args: { role: { ...roles[0], dates: '2024', badge: 'NOW', current: true }, isLast: false },
 }
 
 /** A past role: hollow dot, plain line, tenure badge. */

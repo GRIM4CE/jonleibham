@@ -25,3 +25,5 @@ old one `Superseded by NNNN`. Do not rewrite history in place.
 | [0010](0010-content-and-visual-conventions.md) | Content and visual conventions |
 | [0011](0011-tooling-configuration.md) | Tooling configuration: lint, typecheck and test splits |
 | [0012](0012-no-comments-in-code.md) | No comments in code |
+| [0013](0013-ticketed-agent-workflow.md) | Small tickets, an independent review and an owner who merges |
+| [0015](0015-dependabot-auto-merge.md) | Merge small Dependabot updates automatically |

@@ -12,12 +12,11 @@ export const roles: Role[] = [
   {
     company: 'Songfinch',
     title: 'Senior Software Engineer',
-    dates: '2024',
-    badge: 'NOW',
-    current: true,
+    dates: '2024 to 2026',
+    badge: '2.5 yrs',
     proofPoints: [
-      'One Storybook design system replacing 4 styling paradigms across 5+ apps, cutting UI integration time 30%.',
-      'Shipped the Vue 3 video feed in the purchase funnel: 1.2M views, conversion 3.5% to 7%, average order value up 66%.',
+      'Built the design system every product rebuild shipped on, replacing a patchwork of competing styles with one Figma-synced library.',
+      'Built the Vue 3 video feed in a purchase flow rebuild that doubled conversion from 3.5% to 7%, and an add-on flow that raised average order value 40%+.',
     ],
   },
   {
