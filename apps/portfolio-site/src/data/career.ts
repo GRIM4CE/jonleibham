@@ -36,7 +36,7 @@ export const roles: Role[] = [
     badge: '2015 to 2018',
     muted: true,
     proofPoints: [
-      'Websites and app frontends for 20+ international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue.',
+      'Websites and app frontends for 20+ U.S. and international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue.',
     ],
   },
 ]
