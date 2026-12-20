@@ -30,6 +30,8 @@ needs one.
   `POR` team, read from `LINEAR_API_KEY` in the environment. The key is never in
   a file here.
 - **One vault.** Each machine's untracked settings refuse the other vaults.
+  They also refuse the owner's account-wide Linear connector, which the key does
+  not limit.
 
 The steps in 0013 do not change: plan, build, check, review, and an owner who
 merges.
