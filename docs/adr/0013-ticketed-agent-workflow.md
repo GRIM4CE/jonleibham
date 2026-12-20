@@ -1,6 +1,6 @@
 # 0013 — Small tickets, an independent review and an owner who merges
 
-Status: Accepted
+Status: Accepted, with the merge rule amended by [0015](0015-dependabot-auto-merge.md)
 Recorded: 2026-12-20
 
 ## Context
