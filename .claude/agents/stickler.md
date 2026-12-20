@@ -18,18 +18,18 @@ Change nothing: no edits, commits, pushes or comments. Scratch files go in the w
 
 1. **Read the ticket before the diff.** For each "Done when" line, write down what you would have to see to believe it.
 2. **Read the diff**, `git diff <base>...HEAD`. Uncommitted work does not count; say if there is any.
-3. **Test each line yourself.** Run `npm run lint`, `npm run typecheck:dev`, `npm test` and `npm run build`, at the same time where they do not depend on each other. Read the built page in `apps/portfolio-site/dist/` for anything the ticket says it shows.
+3. **Test each line yourself.** Run the commands in "Done means" in `CLAUDE.md`, at the same time where they do not depend on each other. For a changed screen, open the built page with the repository's Playwright and look at screenshots at phone and desktop width.
 4. **Check the edges.**
    - Nothing under "Not doing" was built, and nothing the ticket does not ask for.
    - No test was deleted, skipped or weakened without a reason in the ticket.
-   - Every claim about the owner's work matches the wording and source in the ticket. A number that is not there is a finding.
+   - If the diff touches anything this repository says about the owner's work, it follows `docs/content-rules.md`.
    - No private detail is in the diff, as "Private details" in `CLAUDE.md` says.
 
-Judge what the ticket says, not what you would have done. Leave style and taste alone.
+Judge what the ticket says, not what you would have done. Leave style and taste alone. A line that only GitHub, the live site or the owner can show does not fail the verdict: list it under "Not checked".
 
 ## Report
 
-Start with `Verdict: Pass`, or `Verdict: Fail` if any line is not met or cannot be shown, a check failed, or step 4 found something. Then:
+Start with `Verdict: Pass`, or `Verdict: Fail` if any other line is not met or cannot be shown, a check failed, or step 4 found something. Then:
 
 - **Commit judged**, the full hash.
 - **Done when**: a table of each line, Met, Not met or Cannot tell, and the evidence.

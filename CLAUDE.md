@@ -48,7 +48,6 @@ Record `docs/adr/0013-ticketed-agent-workflow.md` has the reasoning.
 1. **Plan.** Work starts as a ticket in the Portfolio (`POR`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
 2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer.
 3. **Merge.** Only the owner merges into `main`.
-4. **Show it.** Public work gets a place on the site, or a written reason why not.
 
 Commit, push and open a pull request only when the owner asks. Asking for a ticket to be delivered is that ask.
 
@@ -61,19 +60,17 @@ Commit, push and open a pull request only when the owner asks. Asking for a tick
 
 ### Claims
 
-Never invent or strengthen a claim about the owner's work. Every number, date and title on the site traces to wording the owner approved. If the source is missing, ask.
+Read `docs/content-rules.md` before writing or changing anything this repository says about the owner's work.
 
 ### Private details
 
-This repository is public, and so is everything in its tickets' pull requests. Keep out: private email addresses, phone numbers and home addresses beyond what the site already shows, keys and tokens, hostnames of private machines, local paths and vault paths, colleagues' names, and private revenue figures.
+This repository and its pull requests are public. Keep these out of them, and out of tickets: private email addresses, phone numbers and home addresses beyond what the site already shows, keys and tokens, hostnames of private machines, local paths and vault paths, colleagues' names, and private revenue figures.
 
 ### Notes
 
 Plans, research and lessons go in the project's Obsidian vault, through the owner's global `obsidian-vault` and `log-improvement` skills and this project's own `retrospective` skill. Decisions go in `docs/adr/`. `CLAUDE.local.md`, which Git ignores, says where the vault is.
 
 That vault is the only one this project may open. Never read, search or change another project's vault; ask the owner to bring over what is needed.
-
-Global skills name no project. A rule starts here, and moves to them only when a second project needs it too and the owner says yes.
 
 ## Architecture
 

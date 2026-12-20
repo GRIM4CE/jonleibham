@@ -10,7 +10,7 @@ Turn one piece of work into tickets small enough to build, check and review in o
 ## Steps
 
 1. **Read first.** The plan note in the project's vault (through `obsidian-vault`), the records in `docs/adr/` that touch the area, and the open tickets in the `POR` team, so nothing is planned twice.
-2. **Ask what is not settled.** Offer a recommended answer. Never fill in a fact about the owner's career, a number or a date: ask for it.
+2. **Ask what is not settled.** Offer a recommended answer.
 3. **Cut the work.** One ticket is one pull request that leaves the site better on its own. Split anything that mixes a content change with a redesign, or needs more than one sitting to review.
 4. **Draft each ticket** in the layout below.
 5. **Show the owner the list**: title, why, and what blocks it. Change it until they approve it.
@@ -33,7 +33,7 @@ What is wrong or missing today. Who this should impress (a recruiter, a hiring m
 
 ## Sources
 
-- Where each claim comes from, the records that apply, and the mock if there is one. Or `none`.
+- The records, mocks and anything else the work rests on. Or `none`.
 ```
 
 ## Ready means
@@ -43,10 +43,5 @@ A ticket is ready to build when all of these hold. If one fails, say which, and 
 - **Why** names a reader and what they take away. "Cleanup" is a reason when it says what gets easier.
 - Every line of **Done when** can be checked. "Looks better" and "works" cannot.
 - A changed screen says what it shows at phone and desktop width.
-- Every claim about the owner's work has a source, and the owner has approved the wording.
-- It fits in one pull request, and everything blocking it is Done.
+- It fits in one pull request.
 - Nothing in it is undecided.
-
-## Public text
-
-Tickets feed a public repository. Keep private details out of them, as "Private details" in `CLAUDE.md` says.
