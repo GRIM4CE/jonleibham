@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# jonleibham.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The source for [jonleibham.com](https://jonleibham.com/), Jon Leibham's portfolio, and for its component library, published as [a Storybook](https://storybook.jonleibham.com/).
 
-Currently, two official plugins are available:
+The site is for recruiters, hiring managers and engineers on an interview panel. It shows the work, and the repository shows how the work is built: static pages, strict checks and a review on every change.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![The portfolio's Overview screen at desktop width](docs/images/home.png)
 
-## React Compiler
+## No JavaScript ships
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React and TypeScript are used only at build time. The deployed site is HTML and CSS, with no script for the browser to run. The tabs, filters and the collapsible list are hidden radio buttons and checkboxes styled with CSS, and each screen is a URL hash shown with `:target`.
 
-## Expanding the ESLint configuration
+`npm run build` runs three passes:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Vite's client build writes the page shell and the stylesheet.
+2. Vite's server build compiles the app for rendering in Node.
+3. [`scripts/prerender.mjs`](apps/portfolio-site/scripts/prerender.mjs) renders every screen to static markup, puts it in the shell, and deletes the script tag and the JavaScript chunk it pointed to.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Then the same script checks the finished page. The build fails if an executable `<script>` tag, an inline `style` attribute or an inline event handler is left. Under the site's Content Security Policy, inline styles and handlers would silently do nothing in production, so the build catches them before they ship. The shared component library has its own test, `modules.test.ts`, that rejects React hooks, event handlers and inline styles in its source.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Why, and what it costs: [0001](docs/adr/0001-static-prerender-zero-javascript.md), [0002](docs/adr/0002-target-routing-and-data-attribute-hooks.md), [0003](docs/adr/0003-css-only-state.md) and [0004](docs/adr/0004-tone-classes-instead-of-inline-styles.md).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Workspaces
+
+An npm-workspaces monorepo, built with React 19, TypeScript and Vite.
+
+| Workspace | What it is | Deployed |
+| --- | --- | --- |
+| [`apps/portfolio-site`](apps/portfolio-site) | The portfolio. Its content is static data in `src/data/`. | AWS Amplify, at jonleibham.com |
+| [`apps/storybook`](apps/storybook) | Hosts the stories. Each story lives beside its component. | AWS Amplify, at storybook.jonleibham.com |
+| [`packages/design-system`](packages/design-system) | The shared component library and design tokens. | No. Both apps compile it from source. |
+
+## Run it
+
+Node 24.12.0 is pinned with [Volta](https://volta.sh/). Install at the root, never inside a workspace: there is one lockfile and one `node_modules`.
+
+```bash
+npm ci
+npx playwright install chromium
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The Storybook tests run in a real Chromium, which the second command downloads.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | The portfolio at localhost:5173 |
+| `npm run storybook` | Storybook, at the local address it prints |
+| `npm run build` | The static portfolio, in `apps/portfolio-site/dist/` |
+| `npm run preview` | Serves that build locally |
+| `npm run build-storybook` | The static Storybook, in `apps/storybook/storybook-static/` |
+| `npm run lint` | ESLint, and the check that no comments are added to code |
+| `npm run typecheck:dev` | Types for the stories and tests, which the production build leaves out |
+| `npm test` | Vitest in every workspace |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## How work moves
+
+Most of this site is written by directing AI agents, with a check at each step.
+
+1. **Plan.** Work starts as a ticket that says who it should impress and how to tell it is done. The owner approves it before it is built.
+2. **Build.** One ticket, one branch, one pull request.
+3. **Check.** Lint, types, tests and builds run locally, then again on GitHub in [`ci.yml`](.github/workflows/ci.yml).
+4. **Review.** A fresh agent judges the change against the ticket without the builder's account of it. Changes to anything the site says about the owner's work follow [the content rules](docs/content-rules.md).
+5. **Merge.** Only the owner merges. Small Dependabot updates are the one exception: GitHub merges them once the checks pass.
+
+The reasoning is in [0013](docs/adr/0013-ticketed-agent-workflow.md), [0015](docs/adr/0015-dependabot-auto-merge.md) and [0016](docs/adr/0016-shared-workflow-skills.md).
+
+## Decisions
+
+Code here carries no comments ([0012](docs/adr/0012-no-comments-in-code.md)). A decision the code cannot show on its own is written down as a decision record instead. [The index](docs/adr/README.md) lists them all.
