@@ -151,12 +151,17 @@ describe('building the resume', () => {
     ])
   })
 
+  it('gives a job bullet with no year its job\'s end year', () => {
+    expect('x-bullets' in kiteCo && kiteCo['x-bullets'][1].year).toBe(2024)
+  })
+
   it('leaves out every private part of a card', () => {
     const text = JSON.stringify(resume)
     expect(text).not.toContain('Private story')
     expect(text).not.toContain('verified')
     expect(text).not.toContain('Hidden')
     expect(text).not.toContain('2001')
+    expect(text).not.toContain('Kite Magazine')
   })
 
   it('adds the earlier role without dates, then projects, education and skills', () => {
@@ -164,7 +169,6 @@ describe('building the resume', () => {
       id: 'kite-press',
       name: 'Kite Press',
       position: 'Designer',
-      description: 'Kite Magazine',
       location: 'Windy, WI',
       'x-oneLine': true,
     })

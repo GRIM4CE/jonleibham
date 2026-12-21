@@ -194,12 +194,11 @@ export function readEducation(text: string) {
 }
 
 export function readEarlier(text: string) {
-  const [position, description, name, ...place] = firstLine(text).split(', ')
+  const [position, , name, ...place] = firstLine(text).split(', ')
   return {
     id: slug(name ?? ''),
     name,
     position,
-    description,
     location: place.join(', '),
     'x-oneLine': true,
   }
@@ -276,10 +275,11 @@ export function readSummaries(
   return summaries
 }
 
-function bullet(card: Card): Bullet {
+function bullet(card: Card, fallbackYear?: number): Bullet {
+  const year = card.year ?? fallbackYear
   return {
     id: card.id,
-    ...(card.year === undefined ? {} : { year: card.year }),
+    ...(year === undefined ? {} : { year }),
     text: card.text,
     technology: card.technology,
     skills: card.skills,
@@ -338,7 +338,7 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
       startDate: job.start,
       endDate: job.end,
       highlights: own.map((card) => plain(card.text)),
-      'x-bullets': own.map(bullet),
+      'x-bullets': own.map((card) => bullet(card, job.end ? Number(job.end.slice(0, 4)) : undefined)),
     }
   })
 
@@ -375,7 +375,6 @@ export const FIELDS: Record<string, string[]> = {
     'id',
     'name',
     'position',
-    'description',
     'location',
     'startDate',
     'endDate',
@@ -442,6 +441,9 @@ export function problems(resume: Resume, currentYear: number): string[] {
     if ((entry.text.match(/\[/g) ?? []).length !== (entry.text.match(/\]/g) ?? []).length) {
       found.push(`${entry.id} has unbalanced brackets`)
     }
+  }
+  for (const entry of bullets) {
+    if (entry.year === undefined) found.push(`${entry.id} has no year, and its job has no end date to fall back on`)
   }
   for (const project of resume.projects) {
     for (const entry of project['x-bullets']) {
