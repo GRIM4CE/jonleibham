@@ -2,7 +2,7 @@
 
 The source for [jonleibham.com](https://jonleibham.com/), Jon Leibham's portfolio, and for its component library, published as [a Storybook](https://storybook.jonleibham.com/).
 
-The site is for recruiters, hiring managers and engineers on an interview panel. It shows the work, and the repository shows how the work is built: static pages, strict checks and a review on every change.
+The site is for recruiters, hiring managers and engineers on an interview panel. It shows the work, and the repository shows how the work is built: static pages, strict checks and an independent review.
 
 ![The portfolio's Overview screen at desktop width](docs/images/home.png)
 
@@ -59,7 +59,7 @@ Most of this site is written by directing AI agents, with a check at each step.
 1. **Plan.** Work starts as a ticket that says who it should impress and how to tell it is done. The owner approves it before it is built.
 2. **Build.** One ticket, one branch, one pull request.
 3. **Check.** Lint, types, tests and builds run locally, then again on GitHub in [`ci.yml`](.github/workflows/ci.yml).
-4. **Review.** A fresh agent judges the change against the ticket without the builder's account of it. Changes to anything the site says about the owner's work follow [the content rules](docs/content-rules.md).
+4. **Review.** A fresh agent judges the change against the ticket without the builder's account of it. A change to wording alone skips this, unless it touches what the site says about the owner's work, which follows [the content rules](docs/content-rules.md).
 5. **Merge.** Only the owner merges. Small Dependabot updates are the one exception: GitHub merges them once the checks pass.
 
 The reasoning is in [0013](docs/adr/0013-ticketed-agent-workflow.md), [0015](docs/adr/0015-dependabot-auto-merge.md) and [0016](docs/adr/0016-shared-workflow-skills.md).
