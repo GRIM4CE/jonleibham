@@ -34,6 +34,7 @@ Run from the repository root; each delegates to a workspace.
 - `npm run test` — Vitest in every workspace
 - `npm run typecheck:dev` — typecheck stories and tests, which the prod build excludes
 - `npm run preview` — preview the portfolio build locally
+- `npm run publish:bullets` — rebuild `public/data/resume.json` from the private bullet bank named by `BULLET_BANK`. Run by hand, never in the build or CI
 
 `npm install` must be run at the **root**. There is one lockfile and one
 `node_modules`; installing inside a workspace produces a second lockfile and an

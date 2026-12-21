@@ -1,0 +1,1320 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "meta": {
+    "canonical": "https://jonleibham.com/data/resume.json",
+    "version": "1.0.0",
+    "lastModified": "2026-12-21"
+  },
+  "basics": {
+    "name": "Jon Leibham",
+    "label": "Senior Software Engineer",
+    "email": "jleibham@gmail.com",
+    "url": "https://jonleibham.com/",
+    "location": {
+      "city": "Milwaukee",
+      "region": "WI",
+      "countryCode": "US"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "GRIM4CE",
+        "url": "https://github.com/GRIM4CE"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "jonleibham",
+        "url": "https://www.linkedin.com/in/jonleibham"
+      }
+    ]
+  },
+  "work": [
+    {
+      "id": "songfinch",
+      "name": "Songfinch",
+      "position": "Senior Software Engineer",
+      "location": "Remote, Chicago",
+      "startDate": "2024-03",
+      "endDate": "2026-11",
+      "highlights": [
+        "Cleaned up the team's Sentry alerts by tracing most of the noise to third-party sources and filtering it out in the browser, cutting frontend error volume 85%.",
+        "Built the frontend in Vue 3 for a swipeable video feed that let customers see and hear artists before choosing, part of a purchase flow rebuild that doubled conversion from 3.5% to 7%.",
+        "Proposed and led moving the purchase flow's state from localStorage to the Rails backend, protecting the song stories customers had written and letting them continue on any device.",
+        "Rebuilt artist search and profiles and optimized the artists page in Vue 3, letting customers browse and compare artists themselves and raising selection-to-order conversion on these pages from 45% to 52%.",
+        "Unified 8 apps built over ten years on separate stacks into 4 on Vue 3, ending reliance on single-system experts and letting any engineer ship anywhere in the product.",
+        "Gave the company its first view of which of 9 artist-selection paths led to sales by building the frontend tracking in Segment and Amplitude.",
+        "Initiated and built the design system in Vue 3 that every product rebuild shipped on, replacing a patchwork of competing styles with one Figma-synced library that designers and engineers shared.",
+        "Architected and built a landing-page platform from scratch on a headless CMS as the only dedicated engineer using Nuxt 3 and Contentful, and created the design system that was later ported into the main product.",
+        "Diagnosed slow page loads, traced them to oversized video and phone-number libraries, and lazy-loaded both, cutting the JavaScript needed to open a song page by 24%, a saving that held as new features shipped.",
+        "Made AI coding tools more reliable for the engineering team by building project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code.",
+        "Untangled the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new cycles from engineers and AI tools alike, with no repeat outage.",
+        "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
+        "Rewrote a hard-to-find lyric feedback tool in Vue 3 as a direct chat between customers and artists, letting them settle changes before the song was finished.",
+        "Found and closed a cross-site scripting (XSS) risk before it was exploited, replacing 100+ raw HTML and text insertions with one component that sanitizes content using DOMPurify.",
+        "Set the team's standard for calling APIs with a shared, typed request layer in TypeScript, replacing 100+ untyped calls and exposing bugs where the frontend still expected old data.",
+        "Introduced the consumer app's first unit tests and reliable end-to-end tests for login, purchase and checkout using Vitest and Playwright, blocking broken changes before release on a team with no QA.",
+        "Moved a React slideshow builder's uploads from Cloudinary to Amazon S3 as its frontend owner, adding production error tracking and customer alerts that ended silent upload failures.",
+        "Drove accessibility in the design system in Vue 3, adding automated WCAG checks and reworking buttons, forms, menus and pop-ups, improvements that every product built on it inherited.",
+        "Stepped in as the team's only React developer to own a post-delivery revision tool, giving artists a line-by-line view of customer song edits and contributing to fewer refund requests and less reliance on customer service.",
+        "Raised average order value 40%+ by building a guided add-on flow in Vue 3 ahead of the cart, offering customers extra verses, rush delivery, streaming and e-cards."
+      ],
+      "x-bullets": [
+        {
+          "id": "frontend-error-noise-cut",
+          "year": 2026,
+          "text": "Cleaned up the team's Sentry alerts by tracing most of the noise to third-party sources and filtering it out in the browser, cutting frontend error volume 85%.",
+          "technology": [
+            "Sentry",
+            "Vue 3"
+          ],
+          "skills": [
+            "production monitoring",
+            "error triage",
+            "debugging"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "video-artist-feed",
+          "year": 2026,
+          "text": "Built the frontend [in Vue 3] for a swipeable video feed that let customers see and hear artists before choosing, part of a purchase flow rebuild that doubled conversion from 3.5% to 7%.",
+          "technology": [
+            "Vue 3",
+            "hls.js"
+          ],
+          "skills": [
+            "frontend product development",
+            "conversion optimization"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "purchase-flow-single-source-of-truth",
+          "year": 2026,
+          "text": "Proposed and led moving the purchase flow's state from localStorage to the [Rails] backend, protecting the song stories customers had written and letting them continue on any device.",
+          "technology": [
+            "Vue 3",
+            "Ruby on Rails"
+          ],
+          "skills": [
+            "state management",
+            "technical leadership"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "artist-discovery-pages",
+          "year": 2026,
+          "text": "Rebuilt artist search and profiles and optimized the artists page [in Vue 3], letting customers browse and compare artists themselves and raising selection-to-order conversion on these pages from 45% to 52%.",
+          "technology": [
+            "Vue 3"
+          ],
+          "skills": [
+            "frontend product development",
+            "conversion optimization"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "app-consolidation",
+          "year": 2026,
+          "text": "Unified 8 apps built over ten years on separate stacks into 4 [on Vue 3], ending reliance on single-system experts and letting any engineer ship anywhere in the product.",
+          "technology": [
+            "Vue 3",
+            "Vue",
+            "React",
+            "Ruby on Rails"
+          ],
+          "skills": [
+            "frontend architecture",
+            "legacy migration",
+            "platform consolidation"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "artist-selection-analytics",
+          "year": 2026,
+          "text": "Gave the company its first view of which of 9 artist-selection paths led to sales by building the frontend tracking [in Segment and Amplitude].",
+          "technology": [
+            "Segment",
+            "Amplitude",
+            "Vue 3"
+          ],
+          "skills": [
+            "product analytics",
+            "instrumentation"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "design-system",
+          "year": 2026,
+          "text": "Initiated and built the design system [in Vue 3] that every product rebuild shipped on, replacing a patchwork of competing styles with one Figma-synced library that designers and engineers shared.",
+          "technology": [
+            "Vue 3",
+            "Storybook",
+            "Figma",
+            "Style Dictionary",
+            "DTCG tokens"
+          ],
+          "skills": [
+            "design systems",
+            "frontend architecture",
+            "design and engineering collaboration"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "landing-page-platform",
+          "year": 2026,
+          "text": "Architected and built a landing-page platform from scratch on a headless CMS as the only dedicated engineer [using Nuxt 3 and Contentful], and created the design system that was later ported into the main product.",
+          "technology": [
+            "Nuxt 3",
+            "Vue 3",
+            "TypeScript",
+            "Turborepo",
+            "Contentful",
+            "Ninetailed",
+            "Segment",
+            "Storybook",
+            "Chromatic",
+            "Docker"
+          ],
+          "skills": [
+            "frontend architecture",
+            "technical planning",
+            "server-side rendering",
+            "A/B testing",
+            "vendor integration",
+            "design systems"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "page-load-weight",
+          "year": 2026,
+          "text": "Diagnosed slow page loads, traced them to oversized video and phone-number libraries, and lazy-loaded both, cutting the JavaScript needed to open a song page by 24%, a saving that held as new features shipped.",
+          "technology": [
+            "Vue 3",
+            "Vite",
+            "hls.js",
+            "intl-tel-input",
+            "Sentry",
+            "Claude Code"
+          ],
+          "skills": [
+            "frontend performance",
+            "code splitting",
+            "debugging"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "ai-coding-workflows",
+          "year": 2026,
+          "text": "Made AI coding tools more reliable for the engineering team by building project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code.",
+          "technology": [
+            "Claude Code",
+            "MCP",
+            "ESLint",
+            "Cursor",
+            "GitHub Copilot",
+            "Jira",
+            "Figma",
+            "Sentry",
+            "Amplitude",
+            "Playwright"
+          ],
+          "skills": [
+            "AI-assisted development",
+            "engineering standards",
+            "developer tooling",
+            "workflow automation"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "circular-dependency-outage",
+          "year": 2026,
+          "text": "Untangled the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new cycles from engineers and AI tools alike, with no repeat outage.",
+          "technology": [
+            "Vue 3",
+            "TypeScript",
+            "ESLint",
+            "Prettier",
+            "Pinia"
+          ],
+          "skills": [
+            "code review",
+            "technical leadership",
+            "frontend architecture",
+            "engineering standards"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "song-page-social-feed",
+          "year": 2026,
+          "text": "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend [in Vue 3] for 25,000 monthly visitors, raising repeat visits 10%.",
+          "technology": [
+            "Vue 3",
+            "TypeScript"
+          ],
+          "skills": [
+            "frontend product development",
+            "social features",
+            "media upload and video editing",
+            "product planning"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "lyric-feedback-chat",
+          "year": 2026,
+          "text": "Rewrote a hard-to-find lyric feedback tool [in Vue 3] as a direct chat between customers and artists, letting them settle changes before the song was finished.",
+          "technology": [
+            "Vue 3",
+            "TypeScript",
+            "React"
+          ],
+          "skills": [
+            "frontend product development",
+            "rewriting legacy code",
+            "simplifying user flows"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "xss-fix",
+          "year": 2026,
+          "text": "Found and closed a cross-site scripting (XSS) risk before it was exploited, replacing 100+ raw HTML and text insertions with one component that sanitizes content [using DOMPurify].",
+          "technology": [
+            "Vue 3",
+            "DOMPurify",
+            "ESLint"
+          ],
+          "skills": [
+            "frontend security",
+            "engineering standards",
+            "refactoring"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "shared-request-layer",
+          "year": 2026,
+          "text": "Set the team's standard for calling APIs with a shared, typed request layer [in TypeScript], replacing 100+ untyped calls and exposing bugs where the frontend still expected old data.",
+          "technology": [
+            "TypeScript",
+            "Vue 3",
+            "Axios"
+          ],
+          "skills": [
+            "frontend architecture",
+            "API integration",
+            "engineering standards",
+            "initiative"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "frontend-testing",
+          "year": 2026,
+          "text": "Introduced the consumer app's first unit tests and reliable end-to-end tests for login, purchase and checkout [using Vitest and Playwright], blocking broken changes before release on a team with no QA.",
+          "technology": [
+            "Vitest",
+            "Playwright",
+            "GitHub Actions",
+            "Docker",
+            "TypeScript"
+          ],
+          "skills": [
+            "test strategy",
+            "end-to-end testing",
+            "CI/CD",
+            "quality ownership"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "slideshow-upload-migration",
+          "year": 2026,
+          "text": "Moved a [React] slideshow builder's uploads from Cloudinary to Amazon S3 as its frontend owner, adding production error tracking and customer alerts that ended silent upload failures.",
+          "technology": [
+            "React 18",
+            "TypeScript",
+            "Amazon S3",
+            "Uppy",
+            "Sentry",
+            "Jest"
+          ],
+          "skills": [
+            "frontend migration",
+            "media uploads",
+            "error handling",
+            "working in an unfamiliar codebase"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "design-system-accessibility",
+          "year": 2026,
+          "text": "Drove accessibility in the design system [in Vue 3], adding automated WCAG checks and reworking buttons, forms, menus and pop-ups, improvements that every product built on it inherited.",
+          "technology": [
+            "Vue 3",
+            "ESLint",
+            "Storybook"
+          ],
+          "skills": [
+            "accessibility",
+            "design systems"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "artist-revision-tool",
+          "year": 2026,
+          "text": "Stepped in as the team's only React developer to own a post-delivery revision tool, giving artists a line-by-line view of customer song edits and contributing to fewer refund requests and less reliance on customer service.",
+          "technology": [
+            "React"
+          ],
+          "skills": [
+            "legacy code",
+            "ownership",
+            "artist and customer tools"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "pre-cart-add-ons",
+          "year": 2026,
+          "text": "Raised average order value 40%+ by building a guided add-on flow [in Vue 3] ahead of the cart, offering customers extra verses, rush delivery, streaming and e-cards.",
+          "technology": [
+            "Vue 3"
+          ],
+          "skills": [
+            "e-commerce",
+            "purchase flows",
+            "upselling"
+          ],
+          "canLead": true
+        }
+      ]
+    },
+    {
+      "id": "remax",
+      "name": "RE/MAX",
+      "position": "Senior Software Engineer",
+      "location": "Hybrid and remote, Denver",
+      "startDate": "2018-11",
+      "endDate": "2024-01",
+      "highlights": [
+        "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
+        "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
+        "Took ownership of building a federated Apollo GraphQL layer shared by the web, mobile and CRM apps, joining listing, agent, office and MLS compliance data into one response and centralizing each team's complex Elasticsearch queries.",
+        "Pitched and built a shared design system in React and persuaded 15+ engineers on separate teams to move their apps onto it, later letting a new commercial app ship as a theme with no rework.",
+        "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
+        "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+        "Started unit testing with Jest on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
+        "Brought the monorepo idea to the company and co-led bringing 5 apps together in one TypeScript repo, building shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
+        "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, delivering the consumer side of RE/MAX's new platform for its 63,000+ U.S. agents and their teams and offices.",
+        "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+        "Designed and built the Nuxt server middleware that matched each domain to its owner, running 1,000+ branded agent, team and office sites from one app and giving RE/MAX an in-house alternative to third-party websites.",
+        "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+        "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
+        "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs behind remax.com and giving frontend teams one simple interface to a complex Elasticsearch system.",
+        "Architected and built remax.com's listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live."
+      ],
+      "x-bullets": [
+        {
+          "id": "react-migration",
+          "year": 2022,
+          "text": "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
+          "technology": [
+            "React",
+            "Next.js",
+            "Vue 3",
+            "Nuxt 3"
+          ],
+          "skills": [
+            "framework migration",
+            "frontend architecture"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "page-speed",
+          "year": 2020,
+          "text": "Owned [Nuxt] frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
+          "technology": [
+            "Nuxt",
+            "Vue",
+            "Cloudflare",
+            "Lighthouse",
+            "k6"
+          ],
+          "skills": [
+            "frontend performance",
+            "caching",
+            "bundle optimization",
+            "debugging"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "graphql-layer",
+          "year": 2024,
+          "text": "Took ownership of building a federated Apollo GraphQL layer shared by the web, mobile and CRM apps, joining listing, agent, office and MLS compliance data into one response and centralizing each team's complex Elasticsearch queries.",
+          "technology": [
+            "GraphQL",
+            "Apollo",
+            "Apollo Federation",
+            "Elasticsearch"
+          ],
+          "skills": [
+            "API design",
+            "backend for frontend",
+            "data modeling",
+            "cross-team platform work"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "shared-design-system",
+          "year": 2024,
+          "text": "Pitched and built a shared design system [in React | in Vue] and persuaded 15+ engineers on separate teams to move their apps onto it, later letting a new commercial app ship as a theme with no rework.",
+          "technology": [
+            "Vue",
+            "Vue 3",
+            "React",
+            "CSS Modules",
+            "CSS variables",
+            "Storybook",
+            "Chromatic"
+          ],
+          "skills": [
+            "design systems",
+            "cross-team adoption",
+            "frontend architecture",
+            "design and engineering collaboration"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "design-tokens",
+          "year": 2024,
+          "text": "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
+          "technology": [
+            "design tokens",
+            "Style Dictionary",
+            "Figma",
+            "CSS variables"
+          ],
+          "skills": [
+            "design systems",
+            "design and engineering collaboration",
+            "cross-platform tooling"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "visual-regression-testing",
+          "year": 2024,
+          "text": "Introduced visual regression testing [with Storybook and Chromatic] to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+          "technology": [
+            "visual regression testing",
+            "Storybook",
+            "Chromatic"
+          ],
+          "skills": [
+            "testing",
+            "design systems",
+            "continuous integration"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "unit-testing-adoption",
+          "year": 2024,
+          "text": "Started unit testing [with Jest] on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
+          "technology": [
+            "Jest",
+            "unit testing",
+            "GitLab CI/CD",
+            "Docker",
+            "Cypress"
+          ],
+          "skills": [
+            "testing",
+            "continuous integration",
+            "mentoring",
+            "cross-team adoption"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "monorepo",
+          "year": 2024,
+          "text": "Brought the monorepo idea to the company and co-led bringing 5 apps together in one [TypeScript] repo, building shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
+          "technology": [
+            "TypeScript",
+            "Lerna",
+            "Nx",
+            "Turborepo",
+            "GitLab CI/CD",
+            "Docker"
+          ],
+          "skills": [
+            "frontend architecture",
+            "monorepo tooling",
+            "cross-team adoption",
+            "CI/CD"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "consumer-app-launch",
+          "year": 2024,
+          "text": "Built the relaunched remax.com from scratch [in Vue and Nuxt] as one of three frontend engineers, delivering the consumer side of RE/MAX's new platform for its 63,000+ U.S. agents and their teams and offices.",
+          "technology": [
+            "Vue",
+            "Nuxt"
+          ],
+          "skills": [
+            "greenfield product delivery",
+            "frontend architecture",
+            "server-side rendering"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "vue-3-upgrade",
+          "year": 2024,
+          "text": "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+          "technology": [
+            "Vue 3",
+            "Vue",
+            "Composition API",
+            "composables",
+            "TypeScript",
+            "Nuxt"
+          ],
+          "skills": [
+            "framework migration",
+            "refactoring",
+            "frontend architecture",
+            "state management"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "agent-sites",
+          "year": 2024,
+          "text": "Designed and built the Nuxt server middleware that matched each domain to its owner, running 1,000+ branded agent, team and office sites from one app and giving RE/MAX an in-house alternative to third-party websites.",
+          "technology": [
+            "Nuxt",
+            "server middleware",
+            "server-side rendering",
+            "custom domains",
+            "CMS"
+          ],
+          "skills": [
+            "frontend architecture",
+            "multi-tenant sites",
+            "server-side rendering",
+            "working with DevOps and backend"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "map-search",
+          "year": 2024,
+          "text": "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+          "technology": [
+            "Google Maps API",
+            "map clustering",
+            "API payload design",
+            "Vue",
+            "Nuxt"
+          ],
+          "skills": [
+            "frontend performance",
+            "API design with backend",
+            "interactive maps",
+            "search UI"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "okta-login",
+          "year": 2024,
+          "text": "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
+          "technology": [
+            "Okta",
+            "OAuth",
+            "social login",
+            "federated authentication",
+            "Nuxt"
+          ],
+          "skills": [
+            "authentication",
+            "frontend architecture",
+            "proof of concept",
+            "working with DevOps and backend"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "search-api-service",
+          "year": 2024,
+          "text": "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs behind remax.com and giving frontend teams one simple interface to a complex Elasticsearch system.",
+          "technology": [
+            "NestJS",
+            "Node.js",
+            "Elasticsearch"
+          ],
+          "skills": [
+            "backend for frontend",
+            "API design",
+            "taking over a service",
+            "cross-team platform work"
+          ],
+          "canLead": false
+        },
+        {
+          "id": "listing-compliance",
+          "year": 2024,
+          "text": "Architected and built remax.com's listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live.",
+          "technology": [
+            "Vue",
+            "Nuxt",
+            "React",
+            "component architecture"
+          ],
+          "skills": [
+            "frontend architecture",
+            "regulatory compliance",
+            "working with design and data teams"
+          ],
+          "canLead": true
+        }
+      ]
+    },
+    {
+      "id": "freelance",
+      "name": "Freelance",
+      "position": "Web Engineer",
+      "location": "Remote, Chicago",
+      "startDate": "2015-12",
+      "endDate": "2018-11",
+      "highlights": [
+        "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+        "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
+        "Delivered websites and app frontends for 20+ clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue and working inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot."
+      ],
+      "x-bullets": [
+        {
+          "id": "event-site-design-system",
+          "year": 2018,
+          "text": "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+          "technology": [
+            "HubSpot",
+            "Sass/SCSS",
+            "HTML5",
+            "CSS3"
+          ],
+          "skills": [
+            "design systems",
+            "branding",
+            "working with marketing"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "crypto-wallet-launch",
+          "year": 2018,
+          "text": "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
+          "technology": [
+            "ASP.NET backend"
+          ],
+          "skills": [
+            "frontend leadership",
+            "product design",
+            "managing",
+            "mentoring"
+          ],
+          "canLead": true
+        },
+        {
+          "id": "client-work-range",
+          "year": 2018,
+          "text": "Delivered websites and app frontends for 20+ clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue and working inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot.",
+          "technology": [
+            "Angular",
+            "Ember",
+            "React",
+            "Vue",
+            "Laravel",
+            "ASP.NET",
+            "Drupal",
+            "WordPress",
+            "HubSpot"
+          ],
+          "skills": [
+            "learning new stacks",
+            "working with clients"
+          ],
+          "canLead": false
+        }
+      ]
+    },
+    {
+      "id": "agent-publishing",
+      "name": "Agent Publishing",
+      "position": "Designer",
+      "location": "Chicago, IL",
+      "x-oneLine": true
+    }
+  ],
+  "projects": [
+    {
+      "name": "Job Finder agent workflow",
+      "highlights": [
+        "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge."
+      ],
+      "x-bullets": [
+        {
+          "id": "job-finder-agent-workflow",
+          "year": 2026,
+          "text": "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge.",
+          "technology": [
+            "Claude Code",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "SQLite",
+            "Playwright",
+            "Linear"
+          ],
+          "skills": [
+            "agentic development",
+            "planning",
+            "code review",
+            "architecture"
+          ],
+          "canLead": true
+        }
+      ]
+    },
+    {
+      "name": "Recipe book",
+      "highlights": [
+        "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language."
+      ],
+      "x-bullets": [
+        {
+          "id": "recipe-book",
+          "year": 2026,
+          "text": "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language.",
+          "technology": [
+            "React",
+            "Express",
+            "AWS Lambda",
+            "Amazon S3",
+            "Amazon Cognito",
+            "SQLite",
+            "Claude API"
+          ],
+          "skills": [
+            "product design",
+            "AI in a product",
+            "full-stack development",
+            "localization"
+          ],
+          "canLead": false
+        }
+      ]
+    },
+    {
+      "name": "Home climate",
+      "highlights": [
+        "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem."
+      ],
+      "x-bullets": [
+        {
+          "id": "home-climate",
+          "year": 2026,
+          "text": "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem.",
+          "technology": [
+            "ESP32",
+            "C++",
+            "Python",
+            "Nuxt",
+            "SQLite",
+            "Tailscale",
+            "3D printing"
+          ],
+          "skills": [
+            "firmware",
+            "hardware",
+            "full-stack development",
+            "data display"
+          ],
+          "canLead": false
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "American Academy of Art",
+      "area": "Graphic Design",
+      "studyType": "Bachelor of Fine Arts",
+      "x-location": "Chicago, IL"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages, frameworks and tools",
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Sass/SCSS",
+        "CSS Modules",
+        "Tailwind",
+        "React",
+        "React Server Components",
+        "Next.js",
+        "Vue 3",
+        "Vue",
+        "Nuxt",
+        "Vuex",
+        "Pinia",
+        "Redux",
+        "Zustand",
+        "TanStack Query",
+        "Apollo Client",
+        "Apollo Federation",
+        "GraphQL",
+        "Axios",
+        "Node.js",
+        "Express",
+        "NestJS",
+        "Ruby on Rails",
+        "Python",
+        "Angular",
+        "Ember",
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "SQLite",
+        "Elasticsearch",
+        "Jest",
+        "Vitest",
+        "React Testing Library",
+        "Playwright",
+        "Cypress",
+        "Storybook",
+        "Chromatic",
+        "Style Dictionary",
+        "ESLint",
+        "Prettier",
+        "Lighthouse",
+        "DOMPurify",
+        "Sentry",
+        "Datadog",
+        "Segment",
+        "Amplitude",
+        "Contentful",
+        "Okta",
+        "Swagger/OpenAPI",
+        "Google Maps API",
+        "Docker",
+        "Kubernetes",
+        "Helm",
+        "AWS",
+        "AWS Lambda",
+        "Amazon S3",
+        "Cloudflare",
+        "Tailscale",
+        "Turborepo",
+        "Nx",
+        "Lerna",
+        "Vite",
+        "Webpack",
+        "Git",
+        "GitHub Actions",
+        "GitLab CI/CD",
+        "Jira",
+        "Figma",
+        "ESP32",
+        "Claude Code",
+        "Claude API",
+        "Cursor",
+        "GitHub Copilot",
+        "MCP",
+        "Jev"
+      ]
+    },
+    {
+      "name": "Technical skills",
+      "keywords": [
+        "SSR",
+        "SSG",
+        "AI-assisted development",
+        "Agentic workflows",
+        "LLM workflows",
+        "Internationalization (i18n)",
+        "OAuth",
+        "Design systems",
+        "Application architecture",
+        "Frontend architecture",
+        "Frontend performance",
+        "State management",
+        "Web accessibility",
+        "Unit testing",
+        "End-to-end testing",
+        "Visual regression testing",
+        "CI/CD",
+        "AWS services",
+        "API design",
+        "Backend for frontend",
+        "Frontend security",
+        "Multi-tenant sites",
+        "Framework migration",
+        "Engineering standards",
+        "Developer tooling",
+        "Code review",
+        "Technical leadership",
+        "Mentoring",
+        "Small team management",
+        "Product planning",
+        "Conversion optimization",
+        "A/B testing",
+        "Product analytics",
+        "Production monitoring",
+        "Package management",
+        "Monorepos"
+      ]
+    }
+  ],
+  "x-summaries": [
+    {
+      "id": "opening-senior-frontend",
+      "kind": "opening",
+      "groups": [
+        "Senior Frontend"
+      ],
+      "text": "{title} with 10+ years building customer-facing products, skilled in {frameworks}."
+    },
+    {
+      "id": "opening-staff-frontend",
+      "kind": "opening",
+      "groups": [
+        "Staff Frontend"
+      ],
+      "text": "{title} with 10+ years in web development, focused on the architecture and standards that help separate teams ship together in {frameworks}."
+    },
+    {
+      "id": "opening-design-systems-and-platform",
+      "kind": "opening",
+      "groups": [
+        "Design Systems and Platform"
+      ],
+      "text": "{title} with 10+ years in web development, focused on design systems and shared tools for engineers working in {frameworks}."
+    },
+    {
+      "id": "opening-full-stack",
+      "kind": "opening",
+      "groups": [
+        "Full-Stack"
+      ],
+      "text": "{title} with 10+ years in web development, working in {frameworks} on the frontend and NestJS and GraphQL on the backend."
+    },
+    {
+      "id": "opening-product-and-growth",
+      "kind": "opening",
+      "groups": [
+        "Product and Growth"
+      ],
+      "text": "{title} with 10+ years building customer-facing products, focused on turning visitors into buyers and skilled in {frameworks}."
+    },
+    {
+      "id": "hook-scale",
+      "kind": "hook",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "{title} who has led frontend work on national-scale products, from architecture to the details users touch, in {frameworks}."
+    },
+    {
+      "id": "hook-fixer",
+      "kind": "hook",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "{title} hired to lead frontend architecture and pull scattered apps onto one platform that every team can build on, in {frameworks}."
+    },
+    {
+      "id": "hook-ai-native",
+      "kind": "hook",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "{title} who pairs 10+ years of frontend architecture in {frameworks} with agent workflows that ship complete products end to end."
+    },
+    {
+      "id": "result-react-rebuild",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "As one of two developers, rebuilt a national real estate site with 105M+ annual visits in React.",
+      "bulletId": "react-migration",
+      "requires": [
+        "React"
+      ],
+      "headline": true
+    },
+    {
+      "id": "result-conversion",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Led the frontend of a purchase flow overhaul that doubled a song marketplace's conversion from 3.5% to 7%.",
+      "bulletId": "video-artist-feed",
+      "headline": true
+    },
+    {
+      "id": "result-page-speed",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Cut page load from 2 seconds to half a second on a national real estate site with 1.7M daily page views.",
+      "bulletId": "page-speed"
+    },
+    {
+      "id": "result-order-value",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Lifted average order value by more than 40% with a guided flow that offered customers extras like rush delivery before the cart.",
+      "bulletId": "pre-cart-add-ons"
+    },
+    {
+      "id": "result-app-consolidation",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Brought a song marketplace's 8 apps on mismatched stacks down to 4 that any engineer could work on.",
+      "bulletId": "app-consolidation"
+    },
+    {
+      "id": "result-design-system",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Started and built the {framework} design system for a national real estate platform, and won over 15+ engineers on separate teams to use it.",
+      "bulletId": "shared-design-system"
+    },
+    {
+      "id": "result-monorepo",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Co-led bringing 5 apps into one monorepo, so separate teams could share code instead of each writing their own.",
+      "bulletId": "monorepo"
+    },
+    {
+      "id": "result-graphql-layer",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Drove the build of a GraphQL layer for a national real estate platform, combining listing, agent and office data for its web, mobile and CRM apps.",
+      "bulletId": "graphql-layer"
+    },
+    {
+      "id": "result-search-service",
+      "kind": "result",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "text": "Ran a real estate platform's NestJS service alone and wrote the APIs behind its agent, team and office search.",
+      "bulletId": "search-api-service"
+    },
+    {
+      "id": "company-songfinch",
+      "kind": "company",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "workId": "songfinch",
+      "text": "Marketplace where customers order personalized songs from independent artists, with 400K+ songs delivered and $35M+ paid to artists."
+    },
+    {
+      "id": "role-songfinch-senior-frontend",
+      "kind": "role",
+      "groups": [
+        "Senior Frontend"
+      ],
+      "workId": "songfinch",
+      "text": "Hired to lead frontend architecture [across Vue and React apps], taking customer features from planning with product through launch."
+    },
+    {
+      "id": "role-songfinch-staff-frontend",
+      "kind": "role",
+      "groups": [
+        "Staff Frontend"
+      ],
+      "workId": "songfinch",
+      "text": "Hired to lead frontend architecture and unify the platform [across Vue and React apps], setting the team's frontend standards and leading code review."
+    },
+    {
+      "id": "role-songfinch-design-systems-and-platform",
+      "kind": "role",
+      "groups": [
+        "Design Systems and Platform"
+      ],
+      "workId": "songfinch",
+      "text": "Hired to lead frontend architecture and unify the platform [across Vue and React apps], owning the design system its products were built on."
+    },
+    {
+      "id": "role-songfinch-full-stack",
+      "kind": "role",
+      "groups": [
+        "Full-Stack"
+      ],
+      "workId": "songfinch",
+      "text": "Hired to lead frontend architecture across Vue, React and Rails apps, working with backend engineers on the data and APIs behind each feature."
+    },
+    {
+      "id": "role-songfinch-product-and-growth",
+      "kind": "role",
+      "groups": [
+        "Product and Growth"
+      ],
+      "workId": "songfinch",
+      "text": "Hired to lead frontend architecture [across Vue and React apps], working with product on the purchase flow, artist discovery and the song page."
+    },
+    {
+      "id": "company-remax",
+      "kind": "company",
+      "groups": [
+        "Senior Frontend",
+        "Staff Frontend",
+        "Design Systems and Platform",
+        "Full-Stack",
+        "Product and Growth"
+      ],
+      "workId": "remax",
+      "text": "Joined through a company RE/MAX had just acquired, to help build the real estate brand's new technology platform for its U.S. agents, teams and offices."
+    },
+    {
+      "id": "role-remax-senior-frontend",
+      "kind": "role",
+      "groups": [
+        "Senior Frontend"
+      ],
+      "workId": "remax",
+      "text": "Worked on the consumer team, helping build remax.com's home search, listing pages and customer accounts."
+    },
+    {
+      "id": "role-remax-staff-frontend",
+      "kind": "role",
+      "groups": [
+        "Staff Frontend"
+      ],
+      "workId": "remax",
+      "text": "Worked on the consumer app and on the core team that built shared tools for the other product teams."
+    },
+    {
+      "id": "role-remax-design-systems-and-platform",
+      "kind": "role",
+      "groups": [
+        "Design Systems and Platform"
+      ],
+      "workId": "remax",
+      "text": "Worked on the consumer app and on the core team that built the shared packages and tooling for the other product teams."
+    },
+    {
+      "id": "role-remax-full-stack",
+      "kind": "role",
+      "groups": [
+        "Full-Stack"
+      ],
+      "workId": "remax",
+      "text": "Worked on the consumer app and the API layers that supplied its listing, agent and office data."
+    },
+    {
+      "id": "role-remax-product-and-growth",
+      "kind": "role",
+      "groups": [
+        "Product and Growth"
+      ],
+      "workId": "remax",
+      "text": "Worked on the consumer team, helping build the tools visitors used to search homes, save listings and find an agent."
+    }
+  ]
+}
