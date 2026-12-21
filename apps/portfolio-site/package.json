@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck:dev": "tsc -p tsconfig.dev.json --noEmit"
+    "typecheck:dev": "tsc -p tsconfig.dev.json --noEmit",
+    "publish:bullets": "node scripts/publish-bullets.mjs"
   },
   "dependencies": {
     "@jonleibham/design-system": "*",

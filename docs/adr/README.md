@@ -28,3 +28,4 @@ old one `Superseded by NNNN`. Do not rewrite history in place.
 | [0013](0013-ticketed-agent-workflow.md) | Small tickets, an independent review and an owner who merges |
 | [0015](0015-dependabot-auto-merge.md) | Merge small Dependabot updates automatically |
 | [0016](0016-shared-workflow-skills.md) | Use the owner's shared workflow skills, and limit each project to its own |
+| [0017](0017-resume-data-file.md) | Publish the resume bullets as one JSON Resume file |

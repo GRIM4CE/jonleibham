@@ -1,0 +1,61 @@
+# 0017 — Publish the resume bullets as one JSON Resume file
+
+Status: Accepted
+Recorded: 2026-12-21
+
+## Context
+
+The approved resume bullets live in the owner's private notes. Two kinds of reader
+need them as data: the owner's job-search app, which builds a resume for each
+posting, and the AI tools that read the portfolio. A PDF serves neither. The
+owner wanted the data out as soon as possible, ahead of any view of it on the
+site.
+
+## Decision
+
+- **One file at a fixed address.** `https://jonleibham.com/data/resume.json`,
+  committed at `apps/portfolio-site/public/data/resume.json` and served as a
+  static file. It is public.
+- **JSON Resume v1.0.0, plus extensions.** The standard sections (`basics`,
+  `work`, `projects`, `education`, `skills`) so any reader can use it, and
+  `x-` fields for what only the job-search app needs:
+  - `x-bullets` on each job and project: `id`, `year`, `text` with its bracket
+    marks (`[words]` optional, `[a | b]` pick one), `technology`, `skills` and
+    `canLead`. `highlights` repeats the same bullets as plain sentences.
+  - `x-summaries`: the opening lines, hooks, results, and each job's company
+    and role sentences, with their groups and `{slots}`.
+  - `x-oneLine` marks an earlier role shown as a single line.
+- **Ids live on the cards.** Each card's `id` is written once into its notes
+  and never derived from its file name again, so a rename keeps the id the
+  reader saved grades against.
+- **The version follows semver.** `meta.version` gets a major bump when a field
+  is removed or renamed, a minor one when a field is added, and a patch for any
+  other change. The publish step works the bump out against the committed file
+  and refuses a lower one. The first release is 1.0.0.
+- **Published by hand.** `npm run publish:bullets` reads the notes, checks the
+  result and writes the file. It never writes to the notes, and neither the
+  build nor CI runs it, since neither can see the notes.
+- **A fixed list of fields.** The step copies only named fields, and a test
+  fails on any other, so a card's story, notes or private marks cannot leak.
+  The phone number is never in the file.
+- **Findable without a visible link.** A `<link rel="alternate">` in the page
+  head, a `subjectOf` pointer in the Person structured data, `/llms.txt` and a
+  sitemap entry. Amplify caches `/data/*` for an hour.
+
+## Consequences
+
+- A change to the notes reaches the site only when someone runs the publish
+  step and commits the result.
+- The rules that choose and fill the summary lines stay in the job-search app.
+  The file holds wording, not rules.
+- A reader that refuses an unknown major version keeps its last good copy until
+  it is updated.
+
+## Code
+
+- `apps/portfolio-site/scripts/publish-bullets.mjs`
+- `apps/portfolio-site/src/resume/build.ts`
+- `apps/portfolio-site/public/data/resume.json`
+- `apps/portfolio-site/public/llms.txt`
+- `apps/portfolio-site/index.html`
+- `amplify.yml`

@@ -1,0 +1,13 @@
+# Jon Leibham
+
+> Senior Software Engineer in Milwaukee, WI. Over 10 years of engineering at national consumer scale.
+
+## Resume
+
+- [Resume data](https://jonleibham.com/data/resume.json): JSON Resume v1.0.0. Every published resume bullet, with its year, technology and skills, plus work history, projects, education, skills and summary lines. In `x-bullets` and `x-summaries`, `[words]` marks an optional phrase and `[a | b]` a choice of one. `highlights` holds the same bullets as plain sentences.
+- [Resume PDF](https://jonleibham.com/jon-leibham-resume.pdf): a general resume.
+
+## Site
+
+- [Portfolio](https://jonleibham.com/): work, career and contact.
+- [Storybook](https://storybook.jonleibham.com/): the design system's components.

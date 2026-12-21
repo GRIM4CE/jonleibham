@@ -1,0 +1,294 @@
+import { describe, expect, it } from 'vitest'
+import {
+  buildResume,
+  nextVersion,
+  parseFrontmatter,
+  plain,
+  problems,
+  slug,
+  unknownFields,
+  versionProblem,
+  type Bank,
+} from './build.ts'
+
+function card(fields: string, wording: string) {
+  return `---\ntitle: x\n${fields}\n---\n\n# x\n\n## Wording\n\n${wording}\n\n## My part\n\nPrivate story.\n`
+}
+
+function job(fields: string, cards: string[]) {
+  const headings = cards.map((name) => `### [[Bullet bank/Cards/${name}|${name}]]\n\n- copy`).join('\n\n')
+  return `---\ntitle: x\n${fields}\n---\n\n# x\n\n${headings}\n`
+}
+
+const summaries = `---
+title: Summaries
+---
+
+# Summaries
+
+## Opening lines, one per group
+
+- **Senior Frontend:** {title} who builds sturdy kites in {frameworks}.
+- **Full-Stack:** {title} who builds kites and the string.
+
+## Hooks, any group
+
+- **scale:** {title} who has flown kites over whole counties.
+
+## Results, two per resume
+
+- **kite-speed:** Made the kite twice as fast.
+- **kite-colors:** Painted every kite.
+
+| Result | Fits these groups | Use only when | Card |
+| --- | --- | --- | --- |
+| kite-speed (headline) | All five | The posting names React | [[Bullet bank/Cards/Fast kite\\|Fast kite]] |
+| kite-colors | All five | Any | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+
+## Kite Co
+
+**Company sentence, same on every resume:** Makes kites for windy towns.
+
+**Role sentence, one per group:**
+
+- **Senior Frontend:** Hired to lead the kite frontend [across Vue 3 and React apps].
+- **Full-Stack:** Hired to lead the kite frontend and backend.
+
+## Related
+
+- nothing
+`
+
+function bank(overrides: Partial<Bank> = {}): Bank {
+  return {
+    cards: [
+      {
+        name: 'Fast kite',
+        text: card(
+          'id: fast-kite\nyear: 2025\ntechnology: [React, Vue 3]\nskills: [aerodynamics]\ncan_lead: yes\npublish: yes\nverified: no',
+          'Made the kite twice as fast [in React | in Vue 3], winning the [county] fair.',
+        ),
+      },
+      {
+        name: 'Painted kite',
+        text: card(
+          'id: painted-kite\ntechnology: [Sass/SCSS]\nskills: []\ncan_lead: no\npublish: yes',
+          'Painted every kite.',
+        ),
+      },
+      {
+        name: 'Secret kite',
+        text: card('id: secret-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: hold', 'Hidden.'),
+      },
+      {
+        name: 'Garden kite',
+        text: card(
+          'id: garden-kite\nyear: 2026\ntechnology: [ESP32]\nskills: [hardware]\ncan_lead: no\npublish: yes',
+          'Flew a kite over the garden.',
+        ),
+      },
+    ],
+    jobs: [
+      {
+        name: 'Kite Co',
+        text: job(
+          'employer: Kite Co\nrole: Kite Engineer\nlocation: Remote, Windy\nstart: 2020-01\nend: 2024-02',
+          ['Fast kite', 'Secret kite', 'Painted kite'],
+        ),
+      },
+      { name: 'Personal projects', text: job('type: note', ['Garden kite']) },
+    ],
+    skills: `---\ntitle: Skills\n---\n\n# Skills\n\nIntro.\n\n## Tools\n\n- React\n- Vue 3\n\n## Practices\n\n- Kite flying\n\n## Decisions\n\n- Left off: Vue\n\n## Related\n\n- x\n`,
+    education: `---\ntitle: Education\n---\n\nBachelor of Kites, BK, Kite Design, Kite College, Windy, WI\n`,
+    earlier: `---\ntitle: Early experience\n---\n\nDesigner, Kite Magazine, Kite Press, Windy, WI\n\nDates: 2001 to 2002. Never shown.\n`,
+    summaries,
+    ...overrides,
+  }
+}
+
+const meta = { version: '1.0.0', lastModified: '2026-12-21' }
+
+describe('reading the notes', () => {
+  it('reads frontmatter lists and quoted values', () => {
+    expect(parseFrontmatter('---\na: [x, y z]\nb: "quoted"\nc:\n---\n')).toEqual({
+      a: ['x', 'y z'],
+      b: 'quoted',
+      c: '',
+    })
+  })
+
+  it('builds ids from names', () => {
+    expect(slug('RE/MAX')).toBe('remax')
+    expect(slug('Pre-cart add-ons')).toBe('pre-cart-add-ons')
+  })
+
+  it('keeps bracketed words and the first choice in plain sentences', () => {
+    expect(plain('Built it [in React | in Vue 3], with [the] team.')).toBe('Built it in React, with the team.')
+    expect(plain('Built it[ fast].')).toBe('Built it fast.')
+  })
+})
+
+describe('building the resume', () => {
+  const resume = buildResume(bank(), meta)
+  const kiteCo = resume.work[0]
+
+  it('publishes only cards marked to publish, with their marks kept', () => {
+    expect('x-bullets' in kiteCo && kiteCo['x-bullets'].map((entry) => entry.id)).toEqual([
+      'fast-kite',
+      'painted-kite',
+    ])
+    expect('x-bullets' in kiteCo && kiteCo['x-bullets'][0]).toEqual({
+      id: 'fast-kite',
+      year: 2025,
+      text: 'Made the kite twice as fast [in React | in Vue 3], winning the [county] fair.',
+      technology: ['React', 'Vue 3'],
+      skills: ['aerodynamics'],
+      canLead: true,
+    })
+    expect('highlights' in kiteCo && kiteCo.highlights).toEqual([
+      'Made the kite twice as fast in React, winning the county fair.',
+      'Painted every kite.',
+    ])
+  })
+
+  it('leaves out every private part of a card', () => {
+    const text = JSON.stringify(resume)
+    expect(text).not.toContain('Private story')
+    expect(text).not.toContain('verified')
+    expect(text).not.toContain('Hidden')
+    expect(text).not.toContain('2001')
+  })
+
+  it('adds the earlier role without dates, then projects, education and skills', () => {
+    expect(resume.work.at(-1)).toEqual({
+      id: 'kite-press',
+      name: 'Kite Press',
+      position: 'Designer',
+      description: 'Kite Magazine',
+      location: 'Windy, WI',
+      'x-oneLine': true,
+    })
+    expect(resume.projects).toEqual([
+      {
+        name: 'Garden kite',
+        highlights: ['Flew a kite over the garden.'],
+        'x-bullets': [
+          { id: 'garden-kite', year: 2026, text: 'Flew a kite over the garden.', technology: ['ESP32'], skills: ['hardware'], canLead: false },
+        ],
+      },
+    ])
+    expect(resume.education).toEqual([
+      { institution: 'Kite College', area: 'Kite Design', studyType: 'Bachelor of Kites', 'x-location': 'Windy, WI' },
+    ])
+    expect(resume.skills).toEqual([
+      { name: 'Tools', keywords: ['React', 'Vue 3'] },
+      { name: 'Practices', keywords: ['Kite flying'] },
+    ])
+  })
+
+  it('reads every summary line with its group, job and card', () => {
+    expect(resume['x-summaries']).toEqual([
+      { id: 'opening-senior-frontend', kind: 'opening', groups: ['Senior Frontend'], text: '{title} who builds sturdy kites in {frameworks}.' },
+      { id: 'opening-full-stack', kind: 'opening', groups: ['Full-Stack'], text: '{title} who builds kites and the string.' },
+      { id: 'hook-scale', kind: 'hook', groups: ['Senior Frontend', 'Full-Stack'], text: '{title} who has flown kites over whole counties.' },
+      { id: 'result-kite-speed', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Made the kite twice as fast.', bulletId: 'fast-kite', requires: ['React'], headline: true },
+      { id: 'result-kite-colors', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Painted every kite.', bulletId: 'painted-kite' },
+      { id: 'company-kite-co', kind: 'company', groups: ['Senior Frontend', 'Full-Stack'], workId: 'kite-co', text: 'Makes kites for windy towns.' },
+      { id: 'role-kite-co-senior-frontend', kind: 'role', groups: ['Senior Frontend'], workId: 'kite-co', text: 'Hired to lead the kite frontend [across Vue 3 and React apps].' },
+      { id: 'role-kite-co-full-stack', kind: 'role', groups: ['Full-Stack'], workId: 'kite-co', text: 'Hired to lead the kite frontend and backend.' },
+    ])
+  })
+
+  it('passes its own checks', () => {
+    expect(problems(resume, 2026)).toEqual([])
+  })
+})
+
+describe('the checks', () => {
+  function withCard(name: string, fields: string, wording: string, project = false) {
+    const base = bank()
+    base.cards.push({ name, text: card(fields, wording) })
+    const target = project ? base.jobs[1] : base.jobs[0]
+    target.text = target.text.replace('\n---\n\n# x\n\n', `\n---\n\n# x\n\n### [[Bullet bank/Cards/${name}|${name}]]\n\n`)
+    return problems(buildResume(base, meta), 2026)
+  }
+
+  it('fails on a missing or repeated id', () => {
+    expect(withCard('No id', 'technology: []\nskills: []\ncan_lead: no\npublish: yes', 'Did it.')).toContain(
+      'A bullet has no usable id: ""',
+    )
+    expect(
+      withCard('Twin', 'id: fast-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes', 'Did it.'),
+    ).toContain('Two bullets share the id fast-kite')
+  })
+
+  it('fails on a project bullet with no year', () => {
+    expect(
+      withCard('Old kite', 'id: old-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes', 'Did it.', true),
+    ).toContain('old-kite is a project bullet with no year')
+  })
+
+  it('fails on a wrong spelling anywhere', () => {
+    const found = withCard('Vue kite', 'id: vue-kite\ntechnology: [Vue.js]\nskills: []\ncan_lead: no\npublish: yes', 'Built it in ReactJS and Vue 2.')
+    expect(found.some((problem) => problem.startsWith('Wrong spelling "Vue.js"'))).toBe(true)
+    expect(found.some((problem) => problem.startsWith('Wrong spelling "Vue 2"'))).toBe(true)
+    expect(found.some((problem) => problem.startsWith('Wrong spelling "ReactJS"'))).toBe(true)
+  })
+
+  it('accepts Vue and Vue 3', () => {
+    expect(
+      withCard('Good kite', 'id: good-kite\ntechnology: [Vue, Vue 3]\nskills: []\ncan_lead: no\npublish: yes', 'Built it in Vue/Nuxt and Vue 3.'),
+    ).toEqual([])
+  })
+
+  it('fails on anything that looks like a phone number', () => {
+    expect(
+      withCard('Call kite', 'id: call-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes', 'Call (414) 555-0199 today.')
+        .some((problem) => problem.startsWith('Something that looks like a phone number')),
+    ).toBe(true)
+  })
+
+  it('fails on an unknown slot', () => {
+    const base = bank({ summaries: summaries.replace('{frameworks}', '{salary}') })
+    expect(problems(buildResume(base, meta), 2026)).toContain('opening-senior-frontend uses an unknown slot {salary}')
+  })
+
+  it('lists any field outside the fixed list', () => {
+    const resume = buildResume(bank(), meta)
+    const leaked = { ...resume, work: [{ ...resume.work[0], story: 'private' }] }
+    expect(unknownFields(leaked)).toEqual(['work[].story'])
+  })
+})
+
+describe('the version', () => {
+  const first = buildResume(bank(), meta)
+
+  it('starts at 1.0.0', () => {
+    expect(nextVersion(undefined, first)).toBe('1.0.0')
+    expect(versionProblem(undefined, { ...first, meta: { ...first.meta, version: '0.1.0' } })).toBe('The first release must be 1.0.0')
+  })
+
+  it('stays the same when nothing changed', () => {
+    expect(nextVersion(first, buildResume(bank(), { ...meta, lastModified: '2027-01-01' }))).toBe('1.0.0')
+  })
+
+  it('bumps the patch for wording, the minor for a new field and the major for a lost one', () => {
+    const reworded = bank()
+    reworded.cards[1].text = reworded.cards[1].text.replace('Painted every kite.', 'Painted every kite blue.')
+    expect(nextVersion(first, buildResume(reworded, meta))).toBe('1.0.1')
+
+    const added = buildResume(bank(), meta)
+    expect(nextVersion(first, { ...added, projects: added.projects.map((project) => ({ ...project, extra: 1 })) })).toBe('1.1.0')
+
+    const lost = bank()
+    lost.cards = lost.cards.map((entry) => ({ ...entry, text: entry.text.replace(/^year: .*\n/m, '') }))
+    expect(nextVersion(first, buildResume(lost, meta))).toBe('2.0.0')
+  })
+
+  it('refuses a version lower than the change needs', () => {
+    const reworded = bank()
+    reworded.cards[1].text = reworded.cards[1].text.replace('Painted every kite.', 'Painted every kite blue.')
+    expect(versionProblem(first, buildResume(reworded, meta))).toBe('This change needs a patch version bump from 1.0.0')
+    expect(versionProblem(first, buildResume(reworded, { ...meta, version: '1.0.1' }))).toBeUndefined()
+  })
+})

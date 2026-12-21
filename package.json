@@ -10,6 +10,7 @@
     "dev": "npm run dev -w @jonleibham/portfolio-site",
     "build": "npm run build -w @jonleibham/portfolio-site",
     "preview": "npm run preview -w @jonleibham/portfolio-site",
+    "publish:bullets": "npm run publish:bullets -w @jonleibham/portfolio-site --",
     "storybook": "npm run storybook -w @jonleibham/storybook",
     "build-storybook": "npm run build-storybook -w @jonleibham/storybook",
     "build:design": "npm run build:design -w @jonleibham/design-system",
