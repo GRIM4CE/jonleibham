@@ -44,12 +44,14 @@ Node version 24.12.0 is pinned via Volta.
 
 ## How work moves
 
-Records `docs/adr/0013-ticketed-agent-workflow.md` and `docs/adr/0016-shared-workflow-skills.md` have the reasoning. The skills and the `stickler` agent named here are the owner's shared copies, in `~/.claude`; what is particular to this project is under "Shared skills" and "Review" below.
+Records `docs/adr/0013-ticketed-agent-workflow.md`, `docs/adr/0016-shared-workflow-skills.md` and `docs/adr/0018-refine-before-ready.md` have the reasoning. The skills and the `stickler` and `junior-engineer` agents named here are the owner's shared copies, in `~/.claude`; what is particular to this project is under "Shared skills" and "Review" below.
 
-1. **Plan.** Work starts as a ticket in the Portfolio (`POR`) team in Linear, through the `plan-tickets` skill. Write no code until the owner approves the ticket. A fix the owner asks for directly in chat needs no ticket.
-2. **Build, check and review.** The `deliver-ticket` skill takes one ready ticket to an open pull request, with the `stickler` agent as reviewer.
-3. **Merge.** Only the owner merges into `main`. The one exception is small Dependabot updates, which GitHub merges once the checks pass (`docs/adr/0015-dependabot-auto-merge.md`).
-4. **Show it.** Public work gets a place on the site, or a written reason why not.
+1. **Plan.** Planning is the default. Planned work goes to the vault's Future work, or, once it has enough detail and the owner says to create tickets, to the Portfolio (`POR`) team's Backlog in Linear, through the `plan-tickets` skill. When the owner says "plan and implement this", or otherwise says to skip planning, the work needs no ticket.
+2. **Refine.** Each drafted ticket gets the `small-change` check first. If it is not small, a fresh `junior-engineer` agent reviews it after every revision until it says Ready. `docs/definition-of-ready.md` has the checklist.
+3. **Ready.** A ticket moves to Todo, this team's Ready, only on the owner's yes. Write no code before that.
+4. **Build, check and review.** Only when the owner opens a session and asks for it, the `deliver-ticket` skill takes one Todo ticket to an open pull request, with the `stickler` agent as reviewer.
+5. **Merge.** Only the owner merges into `main`. The one exception is small Dependabot updates, which GitHub merges once the checks pass (`docs/adr/0015-dependabot-auto-merge.md`).
+6. **Show it.** Public work gets a place on the site, or a written reason why not.
 
 Commit, push and open a pull request only when the owner asks. Asking for a ticket to be delivered is that ask.
 
@@ -93,6 +95,9 @@ The shared skills read what differs between projects from this table.
 | **Wording only** | A diff that changes nothing but words on the page or in Markdown skips Stickler, unless `docs/content-rules.md` calls for a review |
 | **After a merge** | Confirm the live site shows the change. A ticket that changes nothing there goes straight to Done |
 | **Decisions folder** | `docs/adr/` |
+| **Definition of ready** | `docs/definition-of-ready.md` |
+| **Small changes** | "Small changes" in `docs/definition-of-ready.md`: the small-change checklist and the stamp |
+| **TypeSafe key** | `TYPESAFE_API_KEY`, set in the owner's environment. A machine without it may put it in `.env.local`, which Git ignores |
 | **Process files** | `CLAUDE.md`, `docs/adr/`, `docs/content-rules.md`, `.claude/`, `.mcp.json`, `.github/` |
 | **Widths** | Phone 390 by 844, desktop 1440 by 900 |
 | **Seeded server** | `npm run dev`. Every page is static content, so there is nothing to seed and no sign-in |
