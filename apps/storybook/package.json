@@ -25,7 +25,7 @@
     "@vitest/browser-playwright": "^5.0.5",
     "@vitest/coverage-v8": "^5.0.5",
     "playwright": "1.66.1",
-    "storybook": "^10.6.3",
+    "storybook": "^11.0.7",
     "typescript": "~6.0.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
