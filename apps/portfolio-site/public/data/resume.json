@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.0.0",
-    "lastModified": "2026-12-21"
+    "version": "1.0.1",
+    "lastModified": "2026-12-27"
   },
   "basics": {
     "name": "Jon Leibham",
@@ -49,13 +49,13 @@
         "Made AI coding tools more reliable for the engineering team by building project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code.",
         "Untangled the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new cycles from engineers and AI tools alike, with no repeat outage.",
         "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
-        "Rewrote a hard-to-find lyric feedback tool in Vue 3 as a direct chat between customers and artists, letting them settle changes before the song was finished.",
+        "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page in Vue 3, settling lyric changes before the song was finished and cutting refund requests about 80%.",
         "Found and closed a cross-site scripting (XSS) risk before it was exploited, replacing 100+ raw HTML and text insertions with one component that sanitizes content using DOMPurify.",
-        "Set the team's standard for calling APIs with a shared, typed request layer in TypeScript, replacing 100+ untyped calls and exposing bugs where the frontend still expected old data.",
+        "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package in TypeScript with a service per API route, and fixing the hidden bugs its strict types uncovered.",
         "Introduced the consumer app's first unit tests and reliable end-to-end tests for login, purchase and checkout using Vitest and Playwright, blocking broken changes before release on a team with no QA.",
         "Moved a React slideshow builder's uploads from Cloudinary to Amazon S3 as its frontend owner, adding production error tracking and customer alerts that ended silent upload failures.",
         "Drove accessibility in the design system in Vue 3, adding automated WCAG checks and reworking buttons, forms, menus and pop-ups, improvements that every product built on it inherited.",
-        "Stepped in as the team's only React developer to own a post-delivery revision tool, giving artists a line-by-line view of customer song edits and contributing to fewer refund requests and less reliance on customer service.",
+        "Stepped in as the team's only React developer to own a post-delivery revision tool after its author left, fixing bugs in how artists saw customer song edits and keeping it running until the feature was rebuilt.",
         "Raised average order value 40%+ by building a guided add-on flow in Vue 3 ahead of the cart, offering customers extra verses, rush delivery, streaming and e-cards."
       ],
       "x-bullets": [
@@ -272,7 +272,7 @@
         {
           "id": "lyric-feedback-chat",
           "year": 2026,
-          "text": "Rewrote a hard-to-find lyric feedback tool [in Vue 3] as a direct chat between customers and artists, letting them settle changes before the song was finished.",
+          "text": "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page [in Vue 3], settling lyric changes before the song was finished and cutting refund requests about 80%.",
           "technology": [
             "Vue 3",
             "TypeScript",
@@ -304,7 +304,7 @@
         {
           "id": "shared-request-layer",
           "year": 2026,
-          "text": "Set the team's standard for calling APIs with a shared, typed request layer [in TypeScript], replacing 100+ untyped calls and exposing bugs where the frontend still expected old data.",
+          "text": "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package [in TypeScript] with a service per API route, and fixing the hidden bugs its strict types uncovered.",
           "technology": [
             "TypeScript",
             "Vue 3",
@@ -375,7 +375,7 @@
         {
           "id": "artist-revision-tool",
           "year": 2026,
-          "text": "Stepped in as the team's only React developer to own a post-delivery revision tool, giving artists a line-by-line view of customer song edits and contributing to fewer refund requests and less reliance on customer service.",
+          "text": "Stepped in as the team's only React developer to own a post-delivery revision tool after its author left, fixing bugs in how artists saw customer song edits and keeping it running until the feature was rebuilt.",
           "technology": [
             "React"
           ],
@@ -413,14 +413,14 @@
         "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
         "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
         "Took ownership of building a federated Apollo GraphQL layer shared by the web, mobile and CRM apps, joining listing, agent, office and MLS compliance data into one response and centralizing each team's complex Elasticsearch queries.",
-        "Pitched and built a shared design system in React and persuaded 15+ engineers on separate teams to move their apps onto it, later letting a new commercial app ship as a theme with no rework.",
+        "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
         "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
         "Started unit testing with Jest on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
         "Brought the monorepo idea to the company and co-led bringing 5 apps together in one TypeScript repo, building shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
-        "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, delivering the consumer side of RE/MAX's new platform for its 63,000+ U.S. agents and their teams and offices.",
+        "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
         "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
-        "Designed and built the Nuxt server middleware that matched each domain to its owner, running 1,000+ branded agent, team and office sites from one app and giving RE/MAX an in-house alternative to third-party websites.",
+        "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
         "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
         "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs behind remax.com and giving frontend teams one simple interface to a complex Elasticsearch system.",
@@ -483,7 +483,7 @@
         {
           "id": "shared-design-system",
           "year": 2024,
-          "text": "Pitched and built a shared design system [in React | in Vue] and persuaded 15+ engineers on separate teams to move their apps onto it, later letting a new commercial app ship as a theme with no rework.",
+          "text": "Pitched and built a shared design system [in React | in Vue] and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
           "technology": [
             "Vue",
             "Vue 3",
@@ -576,7 +576,7 @@
         {
           "id": "consumer-app-launch",
           "year": 2024,
-          "text": "Built the relaunched remax.com from scratch [in Vue and Nuxt] as one of three frontend engineers, delivering the consumer side of RE/MAX's new platform for its 63,000+ U.S. agents and their teams and offices.",
+          "text": "Built the relaunched remax.com from scratch [in Vue and Nuxt] as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
           "technology": [
             "Vue",
             "Nuxt"
@@ -611,7 +611,7 @@
         {
           "id": "agent-sites",
           "year": 2024,
-          "text": "Designed and built the Nuxt server middleware that matched each domain to its owner, running 1,000+ branded agent, team and office sites from one app and giving RE/MAX an in-house alternative to third-party websites.",
+          "text": "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
           "technology": [
             "Nuxt",
             "server middleware",
@@ -1145,7 +1145,7 @@
         "Full-Stack",
         "Product and Growth"
       ],
-      "text": "Brought a song marketplace's 8 apps on mismatched stacks down to 4 that any engineer could work on.",
+      "text": "Halved a consumer marketplace's 8 apps by moving them all onto one framework, so no part of the product depended on a single engineer.",
       "bulletId": "app-consolidation"
     },
     {
@@ -1158,7 +1158,7 @@
         "Full-Stack",
         "Product and Growth"
       ],
-      "text": "Started and built the {framework} design system for a national real estate platform, and won over 15+ engineers on separate teams to use it.",
+      "text": "Created the {framework} design system for a national real estate platform and brought 15+ engineers from separate teams onto it.",
       "bulletId": "shared-design-system"
     },
     {
