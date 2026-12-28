@@ -470,7 +470,7 @@
       "endDate": "2024-01",
       "highlights": [
         "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
-        "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
+        "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s.",
         "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
         "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
@@ -509,7 +509,7 @@
         {
           "id": "page-speed",
           "year": 2020,
-          "text": "Owned [Nuxt] frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
+          "text": "Owned [Nuxt] frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s.",
           "technology": [
             "Nuxt",
             "Vue",
