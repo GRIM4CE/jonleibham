@@ -482,7 +482,7 @@
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
         "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
-        "Co-built the Google Maps home search in React across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+        "Designed how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
         "Carried shared home saving from design to launch, reshaping it with product and design and getting the backend changed to support it, letting two buyers search as a pair and see each other's favorites.",
         "Took over a NestJS API service on Node.js as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
@@ -720,7 +720,7 @@
         {
           "id": "map-search",
           "year": 2024,
-          "text": "Co-built the Google Maps home search [in React | in Vue] across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+          "text": "Designed how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
           "technology": [
             "Google Maps API",
             "map clustering",
