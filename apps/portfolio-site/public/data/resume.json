@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "lastModified": "2026-12-28"
   },
   "basics": {
@@ -51,6 +51,7 @@
         "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
         "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
         "Presented new features in weekly demos to the CEO, product and design, working through feedback and proposing improvements together, turning those discussions into product decisions before features reached customers.",
+        "Pushed to replace a long-debated flat $200 song price with artist-set pricing, helping win the CEO's go-ahead for a change that brought higher-profile artists and songs priced up to $5,000.",
         "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page in Vue 3, settling lyric changes before the song was finished and cutting refund requests about 80%.",
         "Found and closed a cross-site scripting (XSS) risk before it was exploited, replacing 100+ raw HTML and text insertions with one component that sanitizes content using DOMPurify.",
         "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package in TypeScript with a service per API route, and fixing the hidden bugs its strict types uncovered.",
@@ -301,6 +302,18 @@
           "canLead": false
         },
         {
+          "id": "artist-set-pricing",
+          "year": 2026,
+          "text": "Pushed to replace a long-debated flat $200 song price with artist-set pricing, helping win the CEO's go-ahead for a change that brought higher-profile artists and songs priced up to $5,000.",
+          "technology": [],
+          "skills": [
+            "product thinking",
+            "stakeholder influence",
+            "pricing strategy"
+          ],
+          "canLead": false
+        },
+        {
           "id": "lyric-feedback-chat",
           "year": 2026,
           "text": "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page [in Vue 3], settling lyric changes before the song was finished and cutting refund requests about 80%.",
@@ -457,24 +470,24 @@
       "endDate": "2024-01",
       "highlights": [
         "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
-        "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
-        "Took ownership of building a federated Apollo GraphQL layer shared by the web, mobile and CRM apps, joining listing, agent, office and MLS compliance data into one response and centralizing each team's complex Elasticsearch queries.",
+        "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s.",
+        "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
         "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
-        "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+        "Introduced visual regression testing with Storybook and Chromatic, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
         "Set the quality bar for a design system shared across many teams, reviewing and approving contributions and deciding what was ready for all of them to build on.",
-        "Started unit testing with Jest on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
-        "Brought the monorepo idea to the company and co-led bringing 5 apps together in one TypeScript repo, building shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
+        "Introduced Jest unit testing to a frontend with no tests, covering the shared packages every app depended on and building the CI gate that blocked failing merges, until teams were writing their own tests.",
+        "Co-architected a TypeScript monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
         "Guided 20+ developers through the move to one shared codebase, making the case for it, training teams and easing their worries about changing shared code, until every team was building in it.",
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
-        "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+        "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
-        "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+        "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
         "Carried shared home saving from design to launch, reshaping it with product and design and getting the backend changed to support it, letting two buyers search as a pair and see each other's favorites.",
-        "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs and giving frontend teams one simple interface to a complex Elasticsearch system.",
-        "Learned NestJS to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
-        "Architected and built the listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live."
+        "Took over a NestJS API service on Node.js as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
+        "Learned NestJS on Node.js to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
+        "Architected and built the listing compliance display in React, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live."
       ],
       "x-bullets": [
         {
@@ -496,7 +509,7 @@
         {
           "id": "page-speed",
           "year": 2020,
-          "text": "Owned [Nuxt] frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
+          "text": "Owned [Nuxt] frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s.",
           "technology": [
             "Nuxt",
             "Vue",
@@ -515,7 +528,7 @@
         {
           "id": "graphql-layer",
           "year": 2024,
-          "text": "Took ownership of building a federated Apollo GraphQL layer shared by the web, mobile and CRM apps, joining listing, agent, office and MLS compliance data into one response and centralizing each team's complex Elasticsearch queries.",
+          "text": "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
           "technology": [
             "GraphQL",
             "Apollo",
@@ -571,7 +584,7 @@
         {
           "id": "visual-regression-testing",
           "year": 2024,
-          "text": "Introduced visual regression testing [with Storybook and Chromatic] to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+          "text": "Introduced visual regression testing [with Storybook and Chromatic], catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
           "technology": [
             "visual regression testing",
             "Storybook",
@@ -600,7 +613,7 @@
         {
           "id": "unit-testing-adoption",
           "year": 2024,
-          "text": "Started unit testing [with Jest] on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
+          "text": "Introduced [Jest] unit testing to a frontend with no tests, covering the shared packages every app depended on and building the CI gate that blocked failing merges, until teams were writing their own tests.",
           "technology": [
             "Jest",
             "unit testing",
@@ -619,7 +632,7 @@
         {
           "id": "monorepo",
           "year": 2024,
-          "text": "Brought the monorepo idea to the company and co-led bringing 5 apps together in one [TypeScript] repo, building shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
+          "text": "Co-architected a [TypeScript] monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
           "technology": [
             "TypeScript",
             "Lerna",
@@ -667,7 +680,7 @@
         {
           "id": "vue-3-upgrade",
           "year": 2024,
-          "text": "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+          "text": "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
           "technology": [
             "Vue 3",
             "Vue",
@@ -687,13 +700,14 @@
         {
           "id": "agent-sites",
           "year": 2024,
-          "text": "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
+          "text": "Designed and built the [Nuxt | Next.js] server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
           "technology": [
             "Nuxt",
             "server middleware",
             "server-side rendering",
             "custom domains",
-            "CMS"
+            "CMS",
+            "Next.js"
           ],
           "skills": [
             "frontend architecture",
@@ -706,13 +720,15 @@
         {
           "id": "map-search",
           "year": 2024,
-          "text": "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+          "text": "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
           "technology": [
             "Google Maps API",
             "map clustering",
             "API payload design",
             "Vue",
-            "Nuxt"
+            "Nuxt",
+            "React",
+            "Next.js"
           ],
           "skills": [
             "frontend performance",
@@ -757,7 +773,7 @@
         {
           "id": "search-api-service",
           "year": 2024,
-          "text": "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs and giving frontend teams one simple interface to a complex Elasticsearch system.",
+          "text": "Took over a NestJS API service [on Node.js] as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
           "technology": [
             "NestJS",
             "Node.js",
@@ -774,7 +790,7 @@
         {
           "id": "nestjs-service-takeover",
           "year": 2024,
-          "text": "Learned NestJS to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
+          "text": "Learned NestJS [on Node.js] to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
           "technology": [
             "NestJS",
             "Node.js"
@@ -790,12 +806,13 @@
         {
           "id": "listing-compliance",
           "year": 2024,
-          "text": "Architected and built the listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live.",
+          "text": "Architected and built the listing compliance display [in React | in Vue], a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live.",
           "technology": [
             "Vue",
             "Nuxt",
             "React",
-            "component architecture"
+            "component architecture",
+            "Next.js"
           ],
           "skills": [
             "frontend architecture",
@@ -814,15 +831,15 @@
       "startDate": "2015-12",
       "endDate": "2018-11",
       "highlights": [
-        "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+        "Architected and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
         "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
-        "Delivered websites and app frontends for 20+ clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue and working inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot."
+        "Delivered websites and app frontends remotely for 20+ U.S. and international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot."
       ],
       "x-bullets": [
         {
           "id": "event-site-design-system",
           "year": 2018,
-          "text": "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+          "text": "Architected and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
           "technology": [
             "HubSpot",
             "Sass/SCSS",
@@ -854,7 +871,7 @@
         {
           "id": "client-work-range",
           "year": 2018,
-          "text": "Delivered websites and app frontends for 20+ clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue and working inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot.",
+          "text": "Delivered websites and app frontends remotely for 20+ U.S. and international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot.",
           "technology": [
             "Angular",
             "Ember",
@@ -884,15 +901,15 @@
   ],
   "projects": [
     {
-      "name": "Job Finder agent workflow",
+      "name": "AI agent workflow",
       "highlights": [
-        "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge."
+        "Ran AI agents as an engineering team across 5 personal projects, with every change ticketed against acceptance criteria, built by one agent, independently tested by another, and human-approved at plan and merge."
       ],
       "x-bullets": [
         {
           "id": "job-finder-agent-workflow",
           "year": 2026,
-          "text": "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge.",
+          "text": "Ran AI agents as an engineering team across 5 personal projects, with every change ticketed against acceptance criteria, built by one agent, independently tested by another, and human-approved at plan and merge.",
           "technology": [
             "Claude Code",
             "Next.js",
@@ -913,15 +930,41 @@
       ]
     },
     {
+      "name": "Job Finder model routing",
+      "highlights": [
+        "Controlled AI cost in Job Finder, a job-matching app, by filtering out mismatched postings with the cheapest check first, deterministic code, then Jev classifiers, reserving Opus for judging how well the rest match a candidate's experience."
+      ],
+      "x-bullets": [
+        {
+          "id": "job-finder-model-routing",
+          "year": 2026,
+          "text": "Controlled AI cost in Job Finder, a job-matching app, by filtering out mismatched postings with the cheapest check first, deterministic code, then Jev classifiers, reserving Opus for judging how well the rest match a candidate's experience.",
+          "technology": [
+            "Claude API",
+            "TypeSafe",
+            "TypeScript",
+            "SQLite"
+          ],
+          "skills": [
+            "AI engineering",
+            "cost control",
+            "architecture",
+            "product thinking"
+          ],
+          "canLead": false
+        }
+      ]
+    },
+    {
       "name": "Recipe book",
       "highlights": [
-        "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language."
+        "Built a React recipe book that shows recipes on swipeable cards and uses the Claude API to turn links, screenshots and handwritten notes into structured recipes, translated on demand so multilingual users share one collection."
       ],
       "x-bullets": [
         {
           "id": "recipe-book",
           "year": 2026,
-          "text": "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language.",
+          "text": "Built a React recipe book that shows recipes on swipeable cards and uses the Claude API to turn links, screenshots and handwritten notes into structured recipes, translated on demand so multilingual users share one collection.",
           "technology": [
             "React",
             "Express",
@@ -944,13 +987,13 @@
     {
       "name": "Home climate",
       "highlights": [
-        "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem."
+        "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a web app tracking air, temperature, humidity and light per room and alerting when readings need attention."
       ],
       "x-bullets": [
         {
           "id": "home-climate",
           "year": 2026,
-          "text": "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem.",
+          "text": "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a web app tracking air, temperature, humidity and light per room and alerting when readings need attention.",
           "technology": [
             "ESP32",
             "C++",
