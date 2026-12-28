@@ -958,13 +958,13 @@
     {
       "name": "Recipe book",
       "highlights": [
-        "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language."
+        "Built a React recipe book that shows recipes on swipeable cards and uses the Claude API to turn links, screenshots and handwritten notes into structured recipes, translated on demand so multilingual users share one collection."
       ],
       "x-bullets": [
         {
           "id": "recipe-book",
           "year": 2026,
-          "text": "Designed and launched a React recipe app that uses AI to turn links, screenshots and handwritten notes into structured recipes, with on-demand translation so multilingual users share one collection in their own language.",
+          "text": "Built a React recipe book that shows recipes on swipeable cards and uses the Claude API to turn links, screenshots and handwritten notes into structured recipes, translated on demand so multilingual users share one collection.",
           "technology": [
             "React",
             "Express",
@@ -987,13 +987,13 @@
     {
       "name": "Home climate",
       "highlights": [
-        "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem."
+        "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a web app tracking air, temperature, humidity and light per room and alerting when readings need attention."
       ],
       "x-bullets": [
         {
           "id": "home-climate",
           "year": 2026,
-          "text": "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a private web app that shows each room's air quality and the cause of any problem.",
+          "text": "Engineered a home environmental monitoring system end to end, from firmware that auto-detects sensors on 8 ESP32 boards to a web app tracking air, temperature, humidity and light per room and alerting when readings need attention.",
           "technology": [
             "ESP32",
             "C++",
