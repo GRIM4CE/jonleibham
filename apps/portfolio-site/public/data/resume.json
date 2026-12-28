@@ -476,7 +476,7 @@
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
         "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
         "Set the quality bar for a design system shared across many teams, reviewing and approving contributions and deciding what was ready for all of them to build on.",
-        "Started unit testing with Jest on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
+        "Introduced Jest unit testing to a frontend with no tests, covering the shared packages every app depended on and building the CI gate that blocked failing merges, until teams were writing their own tests.",
         "Co-architected a TypeScript monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
         "Guided 20+ developers through the move to one shared codebase, making the case for it, training teams and easing their worries about changing shared code, until every team was building in it.",
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
@@ -613,7 +613,7 @@
         {
           "id": "unit-testing-adoption",
           "year": 2024,
-          "text": "Started unit testing [with Jest] on a frontend with none, covering the shared packages, coaching other teams to write their own and blocking failing merges in CI to prevent regressions across every app.",
+          "text": "Introduced [Jest] unit testing to a frontend with no tests, covering the shared packages every app depended on and building the CI gate that blocked failing merges, until teams were writing their own tests.",
           "technology": [
             "Jest",
             "unit testing",
