@@ -831,7 +831,7 @@
       "startDate": "2015-12",
       "endDate": "2018-11",
       "highlights": [
-        "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+        "Architected and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
         "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
         "Delivered websites and app frontends remotely for 20+ U.S. and international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot."
       ],
@@ -839,7 +839,7 @@
         {
           "id": "event-site-design-system",
           "year": 2018,
-          "text": "Conceived and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
+          "text": "Architected and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
           "technology": [
             "HubSpot",
             "Sass/SCSS",
