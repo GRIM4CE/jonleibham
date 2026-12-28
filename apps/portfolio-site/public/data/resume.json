@@ -903,13 +903,13 @@
     {
       "name": "Job Finder agent workflow",
       "highlights": [
-        "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge."
+        "Ran AI agents as an engineering team across 5 personal projects, with every change ticketed against acceptance criteria, built by one agent, independently tested by another, and human-approved at plan and merge."
       ],
       "x-bullets": [
         {
           "id": "job-finder-agent-workflow",
           "year": 2026,
-          "text": "Built Job Finder, a full-stack job search app, by directing AI agents that draft tickets, write code in parallel and test each other's work, shipping features with human review only at plan approval and final merge.",
+          "text": "Ran AI agents as an engineering team across 5 personal projects, with every change ticketed against acceptance criteria, built by one agent, independently tested by another, and human-approved at plan and merge.",
           "technology": [
             "Claude Code",
             "Next.js",
@@ -926,6 +926,32 @@
             "architecture"
           ],
           "canLead": true
+        }
+      ]
+    },
+    {
+      "name": "Job Finder model routing",
+      "highlights": [
+        "Controlled AI cost in Job Finder, a job-matching app, by filtering out mismatched postings with the cheapest check first, deterministic code, then Jev classifiers, reserving Opus for judging how well the rest match a candidate's experience."
+      ],
+      "x-bullets": [
+        {
+          "id": "job-finder-model-routing",
+          "year": 2026,
+          "text": "Controlled AI cost in Job Finder, a job-matching app, by filtering out mismatched postings with the cheapest check first, deterministic code, then Jev classifiers, reserving Opus for judging how well the rest match a candidate's experience.",
+          "technology": [
+            "Claude API",
+            "TypeSafe",
+            "TypeScript",
+            "SQLite"
+          ],
+          "skills": [
+            "AI engineering",
+            "cost control",
+            "architecture",
+            "product thinking"
+          ],
+          "canLead": false
         }
       ]
     },
