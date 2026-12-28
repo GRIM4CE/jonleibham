@@ -48,7 +48,7 @@
         "Diagnosed slow page loads, traced them to oversized video and phone-number libraries, and lazy-loaded both, cutting the JavaScript needed to open a song page by 24%, a saving that held as new features shipped.",
         "Made AI coding tools more reliable for the engineering team by building project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code.",
         "Untangled the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new cycles from engineers and AI tools alike, with no repeat outage.",
-        "Owned code quality on a team with no QA, automating routine checks and cutting AI-written noise before review, keeping reviews focused on architecture and reusable code.",
+        "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
         "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
         "Presented new features in weekly demos to the CEO, product and design, working through feedback and proposing improvements together, turning those discussions into product decisions before features reached customers.",
         "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page in Vue 3, settling lyric changes before the song was finished and cutting refund requests about 80%.",
@@ -260,7 +260,7 @@
         {
           "id": "code-review-quality",
           "year": 2026,
-          "text": "Owned code quality on a team with no QA, automating routine checks and cutting AI-written noise before review, keeping reviews focused on architecture and reusable code.",
+          "text": "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
           "technology": [
             "Lefthook"
           ],
