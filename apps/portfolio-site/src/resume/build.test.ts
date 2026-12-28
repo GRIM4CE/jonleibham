@@ -5,10 +5,12 @@ import {
   parseFrontmatter,
   plain,
   problems,
+  readCard,
   slug,
   unknownFields,
   versionProblem,
   type Bank,
+  type Resume,
 } from './build.ts'
 
 function card(fields: string, wording: string) {
@@ -108,6 +110,32 @@ function bank(overrides: Partial<Bank> = {}): Bank {
 
 const meta = { version: '1.0.0', lastModified: '2026-12-21' }
 
+function withMarks(marks: Record<string, string>): Bank {
+  const base = bank()
+  base.cards = base.cards.map((entry) => {
+    const id = entry.text.match(/^id: (.+)$/m)?.[1] ?? ''
+    return id in marks
+      ? { ...entry, text: entry.text.replace(`id: ${id}\n`, `id: ${id}\nnot_with: ${marks[id]}\n`) }
+      : entry
+  })
+  return base
+}
+
+function bulletsOf(resume: Resume) {
+  return [
+    ...resume.work.flatMap((entry) => ('x-bullets' in entry ? entry['x-bullets'] : [])),
+    ...resume.projects.flatMap((project) => project['x-bullets']),
+  ]
+}
+
+function pairsOf(resume: Resume) {
+  return Object.fromEntries(
+    bulletsOf(resume)
+      .filter((entry) => 'notWith' in entry)
+      .map((entry) => [entry.id, entry.notWith]),
+  )
+}
+
 describe('reading the notes', () => {
   it('reads frontmatter lists and quoted values', () => {
     expect(parseFrontmatter('---\na: [x, y z]\nb: "quoted"\nc:\n---\n')).toEqual({
@@ -162,6 +190,10 @@ describe('building the resume', () => {
     expect(text).not.toContain('Hidden')
     expect(text).not.toContain('2001')
     expect(text).not.toContain('Kite Magazine')
+
+    const paired = JSON.stringify(buildResume(withMarks({ 'fast-kite': '[painted-kite]' }), meta))
+    expect(paired).toContain('notWith')
+    expect(paired).not.toContain('not_with')
   })
 
   it('adds the earlier role without dates, then projects, education and skills', () => {
@@ -205,6 +237,109 @@ describe('building the resume', () => {
 
   it('passes its own checks', () => {
     expect(problems(resume, 2026)).toEqual([])
+  })
+})
+
+describe('bullets that cannot share a resume', () => {
+  it('reads not_with from a card as a list of ids', () => {
+    expect(readCard('Fast kite', card('id: fast-kite\nnot_with: [painted-kite, garden-kite]', 'Did it.')).notWith).toEqual([
+      'painted-kite',
+      'garden-kite',
+    ])
+    expect(readCard('Fast kite', card('id: fast-kite', 'Did it.')).notWith).toEqual([])
+  })
+
+  it('refuses a not_with that is not a list, naming the card', () => {
+    expect(() => buildResume(withMarks({ 'fast-kite': 'painted-kite' }), meta)).toThrow(
+      'Fast kite has a not_with that is not a list',
+    )
+    expect(() => buildResume(withMarks({ 'fast-kite': '' }), meta)).toThrow(
+      'Fast kite has a not_with that is not a list',
+    )
+  })
+
+  it('refuses an id no card has, and a card that names itself', () => {
+    expect(() => buildResume(withMarks({ 'fast-kite': '[lost-kite]' }), meta)).toThrow(
+      'Fast kite names a bullet that does not exist in not_with: lost-kite',
+    )
+    expect(() => buildResume(withMarks({ 'painted-kite': '[painted-kite]' }), meta)).toThrow(
+      'Painted kite names itself in not_with: painted-kite',
+    )
+  })
+
+  it('writes a pair on both bullets when one card names the other', () => {
+    expect(pairsOf(buildResume(withMarks({ 'painted-kite': '[fast-kite]' }), meta))).toEqual({
+      'fast-kite': ['painted-kite'],
+      'painted-kite': ['fast-kite'],
+    })
+  })
+
+  it('sorts the ids and writes each once', () => {
+    const resume = buildResume(
+      withMarks({ 'fast-kite': '[painted-kite, garden-kite, painted-kite]', 'painted-kite': '[fast-kite]' }),
+      meta,
+    )
+    expect(pairsOf(resume)).toEqual({
+      'fast-kite': ['garden-kite', 'painted-kite'],
+      'painted-kite': ['fast-kite'],
+      'garden-kite': ['fast-kite'],
+    })
+  })
+
+  it('leaves the key off a bullet with no pair', () => {
+    const resume = buildResume(withMarks({ 'painted-kite': '[fast-kite]' }), meta)
+    for (const entry of bulletsOf(buildResume(bank(), meta))) expect(entry).not.toHaveProperty('notWith')
+    expect(bulletsOf(resume).find((entry) => entry.id === 'garden-kite')).not.toHaveProperty('notWith')
+  })
+
+  it('leaves out a pair whose other card is not published', () => {
+    const resume = buildResume(withMarks({ 'fast-kite': '[secret-kite]' }), meta)
+    expect(pairsOf(resume)).toEqual({})
+    expect(JSON.stringify(resume)).not.toContain('secret-kite')
+    expect(pairsOf(buildResume(withMarks({ 'secret-kite': '[fast-kite]' }), meta))).toEqual({})
+  })
+
+  it('is in the fixed list of fields and passes the checks', () => {
+    const resume = buildResume(withMarks({ 'painted-kite': '[fast-kite]' }), meta)
+    expect(unknownFields(resume)).toEqual([])
+    expect(problems(resume, 2026)).toEqual([])
+  })
+
+  it('counts as a new field for the version', () => {
+    const paired = buildResume(withMarks({ 'painted-kite': '[fast-kite]' }), meta)
+    expect(nextVersion(buildResume(bank(), meta), paired)).toBe('1.1.0')
+  })
+
+  describe('in a built file', () => {
+    function edited(change: (bullets: ReturnType<typeof bulletsOf>) => void) {
+      const resume: Resume = structuredClone(buildResume(withMarks({ 'painted-kite': '[fast-kite]' }), meta))
+      change(bulletsOf(resume))
+      return problems(resume, 2026)
+    }
+
+    it('fails on an id that is not a published bullet', () => {
+      expect(
+        edited((bullets) => {
+          bullets[0].notWith = ['painted-kite', 'secret-kite']
+        }),
+      ).toContain('fast-kite names a bullet that is not published in notWith: secret-kite')
+    })
+
+    it('fails on a bullet that names itself', () => {
+      expect(
+        edited((bullets) => {
+          bullets[0].notWith = ['fast-kite', 'painted-kite']
+        }),
+      ).toContain('fast-kite names itself in notWith')
+    })
+
+    it('fails on a pair written on only one of its two bullets', () => {
+      expect(
+        edited((bullets) => {
+          delete bullets[1].notWith
+        }),
+      ).toEqual(['fast-kite names painted-kite in notWith, but painted-kite does not name it back'])
+    })
   })
 })
 

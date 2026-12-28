@@ -10,6 +10,7 @@ export type Card = {
   canLead: boolean
   technology: string[]
   skills: string[]
+  notWith: string[]
   text: string
 }
 
@@ -39,6 +40,7 @@ export type Bullet = {
   technology: string[]
   skills: string[]
   canLead: boolean
+  notWith?: string[]
 }
 
 export type Summary = {
@@ -137,6 +139,9 @@ export function readCard(title: string, text: string): Card {
     .map((line) => line.trim())
     .find(Boolean)
   const year = asString(fm.year)
+  if (fm.not_with !== undefined && !Array.isArray(fm.not_with)) {
+    throw new Error(`${title} has a not_with that is not a list`)
+  }
   return {
     title,
     id: asString(fm.id) ?? '',
@@ -145,6 +150,7 @@ export function readCard(title: string, text: string): Card {
     canLead: fm.can_lead === 'yes',
     technology: asList(fm.technology),
     skills: asList(fm.skills),
+    notWith: asList(fm.not_with),
     text: wording ?? '',
   }
 }
@@ -275,7 +281,7 @@ export function readSummaries(
   return summaries
 }
 
-function bullet(card: Card, fallbackYear?: number): Bullet {
+function bullet(card: Card, notWith: string[], fallbackYear?: number): Bullet {
   const year = card.year ?? fallbackYear
   return {
     id: card.id,
@@ -284,7 +290,25 @@ function bullet(card: Card, fallbackYear?: number): Bullet {
     technology: card.technology,
     skills: card.skills,
     canLead: card.canLead,
+    ...(notWith.length === 0 ? {} : { notWith }),
   }
+}
+
+function readPairs(cards: Card[]): Map<string, string[]> {
+  const byId = new Map(cards.map((card) => [card.id, card]))
+  const pairs = new Map<string, Set<string>>()
+  const add = (from: string, to: string) => pairs.set(from, (pairs.get(from) ?? new Set()).add(to))
+  for (const card of cards) {
+    for (const id of card.notWith) {
+      if (id === card.id) throw new Error(`${card.title} names itself in not_with: ${id}`)
+      const other = byId.get(id)
+      if (!other) throw new Error(`${card.title} names a bullet that does not exist in not_with: ${id}`)
+      if (!card.publish || !other.publish) continue
+      add(card.id, id)
+      add(id, card.id)
+    }
+  }
+  return new Map([...pairs].map(([id, others]) => [id, [...others].sort()]))
 }
 
 export function basics() {
@@ -327,6 +351,8 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
     .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? ''))
   const workIds = new Map(employed.map((job) => [job.employer ?? '', slug(job.employer ?? '')]))
   const cardIds = new Map([...cards.values()].map((card) => [card.title, card.id]))
+  const pairs = readPairs([...cards.values()])
+  const notWith = (card: Card) => pairs.get(card.id) ?? []
 
   const work = employed.map((job) => {
     const own = published(job)
@@ -338,7 +364,9 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
       startDate: job.start,
       endDate: job.end,
       highlights: own.map((card) => plain(card.text)),
-      'x-bullets': own.map((card) => bullet(card, job.end ? Number(job.end.slice(0, 4)) : undefined)),
+      'x-bullets': own.map((card) =>
+        bullet(card, notWith(card), job.end ? Number(job.end.slice(0, 4)) : undefined),
+      ),
     }
   })
 
@@ -348,7 +376,7 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
     .map((card) => ({
       name: card.title,
       highlights: [plain(card.text)],
-      'x-bullets': [bullet(card)],
+      'x-bullets': [bullet(card, notWith(card))],
     }))
 
   return {
@@ -385,7 +413,7 @@ export const FIELDS: Record<string, string[]> = {
   'projects[]': ['name', 'highlights', 'x-bullets'],
   'education[]': ['institution', 'area', 'studyType', 'x-location'],
   'skills[]': ['name', 'keywords'],
-  'x-bullets[]': ['id', 'year', 'text', 'technology', 'skills', 'canLead'],
+  'x-bullets[]': ['id', 'year', 'text', 'technology', 'skills', 'canLead', 'notWith'],
   'x-summaries[]': ['id', 'kind', 'groups', 'text', 'workId', 'bulletId', 'requires', 'headline'],
 }
 
@@ -444,6 +472,16 @@ export function problems(resume: Resume, currentYear: number): string[] {
   }
   for (const entry of bullets) {
     if (entry.year === undefined) found.push(`${entry.id} has no year, and its job has no end date to fall back on`)
+  }
+  for (const entry of bullets) {
+    for (const id of entry.notWith ?? []) {
+      const other = bullets.find((candidate) => candidate.id === id)
+      if (id === entry.id) found.push(`${entry.id} names itself in notWith`)
+      else if (!other) found.push(`${entry.id} names a bullet that is not published in notWith: ${id}`)
+      else if (!other.notWith?.includes(entry.id)) {
+        found.push(`${entry.id} names ${id} in notWith, but ${id} does not name it back`)
+      }
+    }
   }
   for (const project of resume.projects) {
     for (const entry of project['x-bullets']) {

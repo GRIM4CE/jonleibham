@@ -20,8 +20,10 @@ site.
   `work`, `projects`, `education`, `skills`) so any reader can use it, and
   `x-` fields for what only the job-search app needs:
   - `x-bullets` on each job and project: `id`, `year`, `text` with its bracket
-    marks (`[words]` optional, `[a | b]` pick one), `technology`, `skills` and
-    `canLead`. `highlights` repeats the same bullets as plain sentences.
+    marks (`[words]` optional, `[a | b]` pick one), `technology`, `skills`,
+    `canLead` and `notWith`. `notWith` lists the ids of bullets that tell the
+    same work, written on both bullets of a pair. `highlights` repeats the
+    same bullets as plain sentences.
   - `x-summaries`: the opening lines, hooks, results, and each job's company
     and role sentences, with their groups and `{slots}`.
   - `x-oneLine` marks an earlier role shown as a single line.

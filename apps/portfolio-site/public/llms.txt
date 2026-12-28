@@ -4,7 +4,7 @@
 
 ## Resume
 
-- [Resume data](https://jonleibham.com/data/resume.json): JSON Resume v1.0.0. Every published resume bullet, with its year, technology and skills, plus work history, projects, education, skills and summary lines. In `x-bullets` and `x-summaries`, `[words]` marks an optional phrase and `[a | b]` a choice of one. `highlights` holds the same bullets as plain sentences.
+- [Resume data](https://jonleibham.com/data/resume.json): JSON Resume v1.0.0. Every published resume bullet, with its year, technology and skills, plus work history, projects, education, skills and summary lines. In `x-bullets` and `x-summaries`, `[words]` marks an optional phrase and `[a | b]` a choice of one. `highlights` holds the same bullets as plain sentences. `notWith` on a bullet lists the ids of bullets that tell the same work, so use at most one of them on a resume.
 - [Resume PDF](https://jonleibham.com/jon-leibham-resume.pdf): a general resume.
 
 ## Site
