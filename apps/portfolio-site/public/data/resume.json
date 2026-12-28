@@ -471,7 +471,7 @@
       "highlights": [
         "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
         "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s and bundle size 80%.",
-        "Designed and built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
+        "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
         "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
         "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
@@ -482,7 +482,7 @@
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
         "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
-        "Designed how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
+        "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
         "Carried shared home saving from design to launch, reshaping it with product and design and getting the backend changed to support it, letting two buyers search as a pair and see each other's favorites.",
         "Took over a NestJS API service on Node.js as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
@@ -528,7 +528,7 @@
         {
           "id": "graphql-layer",
           "year": 2024,
-          "text": "Designed and built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
+          "text": "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
           "technology": [
             "GraphQL",
             "Apollo",
@@ -720,7 +720,7 @@
         {
           "id": "map-search",
           "year": 2024,
-          "text": "Designed how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
+          "text": "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
           "technology": [
             "Google Maps API",
             "map clustering",
