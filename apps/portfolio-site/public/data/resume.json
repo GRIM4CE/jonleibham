@@ -901,7 +901,7 @@
   ],
   "projects": [
     {
-      "name": "Job Finder agent workflow",
+      "name": "AI agent workflow",
       "highlights": [
         "Ran AI agents as an engineering team across 5 personal projects, with every change ticketed against acceptance criteria, built by one agent, independently tested by another, and human-approved at plan and merge."
       ],
