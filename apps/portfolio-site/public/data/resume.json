@@ -474,13 +474,13 @@
         "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
         "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
-        "Introduced visual regression testing with Storybook and Chromatic to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+        "Introduced visual regression testing with Storybook and Chromatic, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
         "Set the quality bar for a design system shared across many teams, reviewing and approving contributions and deciding what was ready for all of them to build on.",
         "Introduced Jest unit testing to a frontend with no tests, covering the shared packages every app depended on and building the CI gate that blocked failing merges, until teams were writing their own tests.",
         "Co-architected a TypeScript monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
         "Guided 20+ developers through the move to one shared codebase, making the case for it, training teams and easing their worries about changing shared code, until every team was building in it.",
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
-        "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+        "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
         "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
@@ -584,7 +584,7 @@
         {
           "id": "visual-regression-testing",
           "year": 2024,
-          "text": "Introduced visual regression testing [with Storybook and Chromatic] to the shared design system, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
+          "text": "Introduced visual regression testing [with Storybook and Chromatic], catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
           "technology": [
             "visual regression testing",
             "Storybook",
@@ -680,7 +680,7 @@
         {
           "id": "vue-3-upgrade",
           "year": 2024,
-          "text": "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
+          "text": "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
           "technology": [
             "Vue 3",
             "Vue",
