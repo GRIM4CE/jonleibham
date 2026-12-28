@@ -482,12 +482,12 @@
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
         "Drove the Vue 3 upgrade as a full refactor of the consumer app, converting hundreds of components to the Composition API and replacing oversized stores and duplicated data logic with shared, typed and tested composables.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
-        "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+        "Co-built the Google Maps home search in React across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
         "Carried shared home saving from design to launch, reshaping it with product and design and getting the backend changed to support it, letting two buyers search as a pair and see each other's favorites.",
-        "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
-        "Learned NestJS to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
-        "Architected and built the listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live."
+        "Took over a NestJS API service on Node.js as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
+        "Learned NestJS on Node.js to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
+        "Architected and built the listing compliance display in React, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live."
       ],
       "x-bullets": [
         {
@@ -700,13 +700,14 @@
         {
           "id": "agent-sites",
           "year": 2024,
-          "text": "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
+          "text": "Designed and built the [Nuxt | Next.js] server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
           "technology": [
             "Nuxt",
             "server middleware",
             "server-side rendering",
             "custom domains",
-            "CMS"
+            "CMS",
+            "Next.js"
           ],
           "skills": [
             "frontend architecture",
@@ -719,13 +720,15 @@
         {
           "id": "map-search",
           "year": 2024,
-          "text": "Co-built the Google Maps home search across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
+          "text": "Co-built the Google Maps home search [in React | in Vue] across 1.5M+ listings, showing clusters, price pins, listing cards and off-market homes as visitors zoomed, and stripped API responses to cut each map update from over 1s to under 400ms.",
           "technology": [
             "Google Maps API",
             "map clustering",
             "API payload design",
             "Vue",
-            "Nuxt"
+            "Nuxt",
+            "React",
+            "Next.js"
           ],
           "skills": [
             "frontend performance",
@@ -770,7 +773,7 @@
         {
           "id": "search-api-service",
           "year": 2024,
-          "text": "Took over a NestJS API service as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
+          "text": "Took over a NestJS API service [on Node.js] as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
           "technology": [
             "NestJS",
             "Node.js",
@@ -787,7 +790,7 @@
         {
           "id": "nestjs-service-takeover",
           "year": 2024,
-          "text": "Learned NestJS to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
+          "text": "Learned NestJS [on Node.js] to take over a backend service whose author had left, becoming its sole engineer and writing the agent, team and office search APIs.",
           "technology": [
             "NestJS",
             "Node.js"
@@ -803,12 +806,13 @@
         {
           "id": "listing-compliance",
           "year": 2024,
-          "text": "Architected and built the listing compliance display, a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live.",
+          "text": "Architected and built the listing compliance display [in React | in Vue], a single set of components that rendered each listing to the rules of its MLS board, covering 500+ boards and their one-off exceptions to keep every region's listings live.",
           "technology": [
             "Vue",
             "Nuxt",
             "React",
-            "component architecture"
+            "component architecture",
+            "Next.js"
           ],
           "skills": [
             "frontend architecture",
