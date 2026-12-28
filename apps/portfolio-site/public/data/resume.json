@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "lastModified": "2026-12-28"
   },
   "basics": {
@@ -168,7 +168,10 @@
             "frontend architecture",
             "design and engineering collaboration"
           ],
-          "canLead": true
+          "canLead": true,
+          "notWith": [
+            "landing-page-platform"
+          ]
         },
         {
           "id": "landing-page-platform",
@@ -194,7 +197,10 @@
             "vendor integration",
             "design systems"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "design-system"
+          ]
         },
         {
           "id": "page-load-weight",
@@ -541,7 +547,10 @@
             "data modeling",
             "cross-team platform work"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "search-api-service"
+          ]
         },
         {
           "id": "shared-design-system",
@@ -562,7 +571,10 @@
             "frontend architecture",
             "design and engineering collaboration"
           ],
-          "canLead": true
+          "canLead": true,
+          "notWith": [
+            "design-system-reviews"
+          ]
         },
         {
           "id": "design-tokens",
@@ -608,7 +620,10 @@
             "design systems",
             "technical leadership"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "shared-design-system"
+          ]
         },
         {
           "id": "unit-testing-adoption",
@@ -647,7 +662,10 @@
             "cross-team adoption",
             "CI/CD"
           ],
-          "canLead": true
+          "canLead": true,
+          "notWith": [
+            "monorepo-adoption"
+          ]
         },
         {
           "id": "monorepo-adoption",
@@ -660,7 +678,10 @@
             "cross-team adoption",
             "technical leadership"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "monorepo"
+          ]
         },
         {
           "id": "consumer-app-launch",
@@ -785,7 +806,11 @@
             "taking over a service",
             "cross-team platform work"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "graphql-layer",
+            "nestjs-service-takeover"
+          ]
         },
         {
           "id": "nestjs-service-takeover",
@@ -801,7 +826,10 @@
             "taking over a service",
             "API design"
           ],
-          "canLead": false
+          "canLead": false,
+          "notWith": [
+            "search-api-service"
+          ]
         },
         {
           "id": "listing-compliance",
