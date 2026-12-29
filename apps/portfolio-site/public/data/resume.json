@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.1.5",
+    "version": "1.1.6",
     "lastModified": "2026-12-29"
   },
   "basics": {
@@ -490,7 +490,7 @@
       "highlights": [
         "Led the Vue/Nuxt to React/Next.js migration of remax.com, a site with 105M+ annual visits, putting newly merged U.S. and Canadian engineering teams on a single frontend stack.",
         "Owned Nuxt frontend performance for the consumer-facing app with 1.7M daily page views, stopping pages from loading all CMS content and trimming dependencies to cut load time from 2s to 0.5s.",
-        "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
+        "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting homes for sale taken off the site.",
         "Pitched and built a shared design system in React and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework.",
         "Partnered with design to introduce design tokens, building the transforms that fed one token source to web, mobile and CRM, taking style changes out of the engineering backlog and making the apps match Figma exactly.",
         "Introduced visual regression testing with Storybook and Chromatic, catching unintended visual changes before merge and giving teams the confidence to ship a React rebuild, a new theme and design tokens.",
@@ -547,7 +547,7 @@
         {
           "id": "graphql-layer",
           "year": 2024,
-          "text": "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting MLS boards' listings pulled.",
+          "text": "Built a federated Apollo GraphQL layer joining 5+ backend services into one response for web, mobile and CRM, ending the data mismatches between apps that were getting homes for sale taken off the site.",
           "technology": [
             "GraphQL",
             "Apollo",
@@ -1347,7 +1347,7 @@
         "Full-Stack",
         "Product and Growth"
       ],
-      "text": "Created the {framework} design system for a national real estate platform and brought 15+ engineers from separate teams onto it.",
+      "text": "Created the {framework}-based design system for a national real estate platform and brought 15+ engineers from separate teams onto it.",
       "bulletId": "shared-design-system"
     },
     {
