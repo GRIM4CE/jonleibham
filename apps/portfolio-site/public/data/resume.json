@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.1.1",
+    "version": "1.1.2",
     "lastModified": "2026-12-29"
   },
   "basics": {
@@ -40,7 +40,7 @@
         "Initiated an overhaul of frontend observability in Sentry, giving each app its own error stream, validating the loudest errors and filtering out noise, cutting error volume 85% and making alerts trustworthy again.",
         "Drove a purchase flow rebuild that doubled conversion from 3.5% to 7%, shaping the product plan, defining data contracts with backend engineers and building the swipeable video feed in Vue 3 where customers chose their artist.",
         "Proposed and led moving the purchase flow's state from localStorage to the Rails backend, protecting sales and support time by ending stale-data bugs that could erase personal stories some customers spent hours writing.",
-        "Rebuilt artist search and profiles and optimized the artists page in Vue 3, letting customers browse and compare artists themselves and raising selection-to-order conversion on these pages from 45% to 52%.",
+        "Rebuilt the user experience of artist search and profiles, using introductory videos and reviews to show real artists, not AI, made each custom song, raising pick-to-order conversion on those pages from 45% to 52%.",
         "Modernized a ten-year-old product by merging 8 apps on separate stacks into 4 on Vue 3, using feature flags to switch over with zero downtime and letting any engineer ship anywhere in the product.",
         "Shaped product direction with customer data, steadily expanding tracking of how people chose artists in Segment and Amplitude and driving the investment in artist profiles as customers moved to them from recommendations.",
         "Created the design system in Vue 3 behind every product rebuild, replacing a patchwork of competing styles with one library of reusable components and design tokens for designers and engineers.",
@@ -49,16 +49,16 @@
         "Built project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code and making AI reliable enough for other engineers to build features with.",
         "Removed the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new ones automatically, with no repeat outage.",
         "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
-        "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
+        "Turned a static song page into a social feed where families share videos, photos and messages, scoping it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
         "Presented new features in weekly demos to the CEO, product and design, working through feedback and proposing improvements together, turning those discussions into product decisions before features reached customers.",
         "Pushed to replace a long-debated flat $200 song price with artist-set pricing, helping win the CEO's go-ahead for a change that brought higher-profile artists and songs priced up to $5,000.",
         "Replaced a hard-to-find lyric feedback tool with a direct chat between customers and artists on the song page in Vue 3, settling lyric changes before the song was finished and cutting refund requests about 80%.",
         "Found and closed a cross-site scripting (XSS) risk before it was exploited, replacing 100+ raw HTML and text insertions with one component that sanitizes content using DOMPurify.",
         "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package in TypeScript with a service per API route, and fixing the hidden bugs its strict types uncovered.",
-        "Introduced the consumer app's first unit tests and reliable end-to-end tests for login, purchase and checkout using Vitest and Playwright, blocking broken changes before release on a team with no QA.",
+        "Built the consumer app's first unit tests and replaced its flaky end-to-end tests for login, purchase and checkout using Vitest and Playwright, running both in CI/CD to block broken changes before they reached customers.",
         "Learned Rails to expand beyond the frontend, growing from data migrations and API changes to building backend features, and going from waiting up to a sprint on backend tickets to delivering features independently.",
-        "Moved a React slideshow builder's uploads from Cloudinary to Amazon S3 as its frontend owner, adding production error tracking and customer alerts that ended silent upload failures.",
-        "Drove accessibility in the design system in Vue 3, adding automated WCAG checks and reworking buttons, forms, menus and pop-ups, improvements that every product built on it inherited.",
+        "Moved uploads in a React slideshow builder from Cloudinary to Amazon S3 as its frontend owner, adding the first production error monitoring and customer alerts that ended silent upload failures.",
+        "Took the initiative to improve accessibility across the design system in Vue 3, reworking buttons, forms, menus and pop-ups, adding keyboard support and automated WCAG checks, improvements every product built on it inherited.",
         "Stepped in as the team's only React developer to own a post-delivery revision tool after its author left, fixing bugs in how artists saw customer song edits and keeping it running until the feature was rebuilt.",
         "Raised average order value 40%+ by building a guided add-on flow in Vue 3 ahead of the cart, offering customers extra verses, rush delivery, streaming and e-cards.",
         "Mentored a full-stack developer in TypeScript and reusable frontend patterns, taking them from copying code across the artist portal to building shared components and paying down tech debt through everyday feature work."
@@ -113,7 +113,7 @@
         {
           "id": "artist-discovery-pages",
           "year": 2026,
-          "text": "Rebuilt artist search and profiles and optimized the artists page [in Vue 3], letting customers browse and compare artists themselves and raising selection-to-order conversion on these pages from 45% to 52%.",
+          "text": "Rebuilt the user experience of artist search and profiles, using introductory videos and reviews to show real artists, not AI, made each custom song, raising pick-to-order conversion on those pages from 45% to 52%.",
           "technology": [
             "Vue 3"
           ],
@@ -280,7 +280,7 @@
         {
           "id": "song-page-social-feed",
           "year": 2026,
-          "text": "Turned a static song page into a social feed where families share videos, photos and messages, planning it with product and building the entire frontend [in Vue 3] for 25,000 monthly visitors, raising repeat visits 10%.",
+          "text": "Turned a static song page into a social feed where families share videos, photos and messages, scoping it with product and building the entire frontend [in Vue 3] for 25,000 monthly visitors, raising repeat visits 10%.",
           "technology": [
             "Vue 3",
             "TypeScript"
@@ -369,7 +369,7 @@
         {
           "id": "frontend-testing",
           "year": 2026,
-          "text": "Introduced the consumer app's first unit tests and reliable end-to-end tests for login, purchase and checkout [using Vitest and Playwright], blocking broken changes before release on a team with no QA.",
+          "text": "Built the consumer app's first unit tests and replaced its flaky end-to-end tests for login, purchase and checkout [using Vitest and Playwright], running both in CI/CD to block broken changes before they reached customers.",
           "technology": [
             "Vitest",
             "Playwright",
@@ -403,7 +403,7 @@
         {
           "id": "slideshow-upload-migration",
           "year": 2026,
-          "text": "Moved a [React] slideshow builder's uploads from Cloudinary to Amazon S3 as its frontend owner, adding production error tracking and customer alerts that ended silent upload failures.",
+          "text": "Moved uploads in a React slideshow builder from Cloudinary to Amazon S3 as its frontend owner, adding the first production error monitoring and customer alerts that ended silent upload failures.",
           "technology": [
             "React 18",
             "TypeScript",
@@ -423,7 +423,7 @@
         {
           "id": "design-system-accessibility",
           "year": 2026,
-          "text": "Drove accessibility in the design system [in Vue 3], adding automated WCAG checks and reworking buttons, forms, menus and pop-ups, improvements that every product built on it inherited.",
+          "text": "Took the initiative to improve accessibility across the design system [in Vue 3], reworking buttons, forms, menus and pop-ups, adding keyboard support and automated WCAG checks, improvements every product built on it inherited.",
           "technology": [
             "Vue 3",
             "ESLint",
@@ -499,7 +499,7 @@
         "Co-architected a TypeScript monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
         "Guided 20+ developers through the move to one shared codebase, making the case for it, training teams and easing their worries about changing shared code, until every team was building in it.",
         "Built the relaunched remax.com from scratch in Vue and Nuxt as one of three frontend engineers, taking listing pages, saved homes and agent and office pages to its 2020 national launch for 63,000+ U.S. agents.",
-        "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
+        "Drove the consumer app's Vue 3 upgrade in a site-wide push to improve usability, rewriting hundreds of components and moving scattered data logic into shared, tested TypeScript composables, making the site faster and more stable.",
         "Designed and built the Nuxt server middleware that ran 1,000+ branded sites from one app, each on its own domain, giving RE/MAX's agents, teams and offices an in-house alternative to third-party websites.",
         "Rearchitected how the Google Maps home search loaded data across 1.5M+ listings, splitting slim pin data from full listing details fetched only when needed, cutting each map update from 1.5s to under 400ms.",
         "Co-designed, prototyped and led the frontend of a federated Okta login with Google, Apple and Facebook sign-in, giving visitors one account across remax.com and every agent, team and office site, a platform of 2M+ registered users.",
@@ -714,7 +714,7 @@
         {
           "id": "vue-3-upgrade",
           "year": 2024,
-          "text": "Led the Vue 3 upgrade of the consumer app, rewriting hundreds of components in the Composition API and replacing data logic that each component handled its own way with shared, typed and tested composables.",
+          "text": "Drove the consumer app's Vue 3 upgrade in a site-wide push to improve usability, rewriting hundreds of components and moving scattered data logic into shared, tested TypeScript composables, making the site faster and more stable.",
           "technology": [
             "Vue 3",
             "Vue",
