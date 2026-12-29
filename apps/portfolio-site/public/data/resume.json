@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "lastModified": "2026-12-29"
   },
   "basics": {
@@ -48,7 +48,7 @@
         "Diagnosed slow page loads, traced them to oversized video and phone-number libraries, and lazy-loaded both, cutting the JavaScript needed to open a song page by 24%, a saving that held as new features shipped.",
         "Built project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code and making AI reliable enough for other engineers to build features with.",
         "Removed the circular dependencies behind a production outage, taught the team clean package boundaries, and added a lint rule to catch new ones automatically, with no repeat outage.",
-        "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
+        "Owned code quality on a team with no QA, automating routine checks before review, making code reviews faster and keeping them focused on architecture and reusable code.",
         "Turned a static song page into a social feed where families share videos, photos and messages, scoping it with product and building the entire frontend in Vue 3 for 25,000 monthly visitors, raising repeat visits 10%.",
         "Presented new features in weekly demos to the CEO, product and design, working through feedback and proposing improvements together, turning those discussions into product decisions before features reached customers.",
         "Pushed to replace a long-debated flat $200 song price with artist-set pricing, helping win the CEO's go-ahead for a change that brought higher-profile artists and songs priced up to $5,000.",
@@ -108,7 +108,7 @@
             "state management",
             "technical leadership"
           ],
-          "canLead": false
+          "canLead": true
         },
         {
           "id": "artist-discovery-pages",
@@ -265,7 +265,7 @@
         {
           "id": "code-review-quality",
           "year": 2026,
-          "text": "Owned code quality on a team with no QA, automating routine checks before review, making reviews faster and keeping them focused on architecture and reusable code.",
+          "text": "Owned code quality on a team with no QA, automating routine checks before review, making code reviews faster and keeping them focused on architecture and reusable code.",
           "technology": [
             "Lefthook"
           ],
@@ -352,7 +352,7 @@
         {
           "id": "shared-request-layer",
           "year": 2026,
-          "text": "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package [in TypeScript] with a service per API route, and fixing the hidden bugs its strict types uncovered.",
+          "text": "Set the team's standard for calling REST APIs, moving 100+ requests scattered across components into one shared, typed package in TypeScript with a service per API route, and fixing the hidden bugs its strict types uncovered.",
           "technology": [
             "TypeScript",
             "Vue 3",
@@ -660,7 +660,7 @@
         {
           "id": "monorepo",
           "year": 2024,
-          "text": "Co-architected a [TypeScript] monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
+          "text": "Co-architected a TypeScript monorepo to replace a fractured setup of 5 separate apps, creating shared data, utility and type packages and rebuilding the deploy pipelines, so code written once served every team.",
           "technology": [
             "TypeScript",
             "Lerna",
@@ -873,7 +873,7 @@
       "endDate": "2018-11",
       "highlights": [
         "Architected and built a reusable design system and HubSpot components behind 8+ event sign-up sites, launching each one under its own branding in half the time.",
-        "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
+        "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and mentoring a junior developer to take the product to launch.",
         "Delivered websites and app frontends remotely for 20+ U.S. and international clients across fintech, crypto, events and retail, using Angular, Ember, React and Vue inside client platforms from Laravel and ASP.NET to Drupal, WordPress and HubSpot."
       ],
       "x-bullets": [
@@ -897,7 +897,7 @@
         {
           "id": "crypto-wallet-launch",
           "year": 2018,
-          "text": "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and a junior developer to take the product to launch.",
+          "text": "Led design and frontend for a cryptocurrency startup, rewriting its incomplete wallet app and managing a designer and mentoring a junior developer to take the product to launch.",
           "technology": [
             "ASP.NET backend"
           ],
