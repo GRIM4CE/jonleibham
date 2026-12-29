@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "lastModified": "2026-12-29"
   },
   "basics": {
@@ -1221,7 +1221,7 @@
       "groups": [
         "Full-Stack"
       ],
-      "text": "{title} with 10+ years building customer-facing products, who owns features end to end, from the {frameworks} frontend to the Node.js and GraphQL APIs behind it."
+      "text": "{title} with 10+ years building customer-facing products, taking features from planning to launch across {frameworks} frontends and Node.js and GraphQL APIs."
     },
     {
       "id": "opening-product-and-growth",
@@ -1386,7 +1386,7 @@
         "Full-Stack",
         "Product and Growth"
       ],
-      "text": "As its only engineer, built out the Node.js service behind a real estate platform's agent and office search, giving its website, mobile app and CRM one shared set of APIs.",
+      "text": "As the only engineer on a real estate platform's Node.js search service, gave its website, mobile app and CRM one shared set of APIs.",
       "bulletId": "search-api-service"
     },
     {
@@ -1467,7 +1467,7 @@
         "Senior Frontend"
       ],
       "workId": "remax",
-      "text": "On the consumer team, built remax.com's home search, listing pages and customer accounts."
+      "text": "On the small frontend team behind remax.com, built home search, listing pages and customer accounts used by millions of visitors."
     },
     {
       "id": "role-remax-staff-frontend",
@@ -1494,7 +1494,7 @@
         "Full-Stack"
       ],
       "workId": "remax",
-      "text": "On the consumer team, built the app's frontend and the Node.js and GraphQL APIs that supplied its listing, agent and office data."
+      "text": "On the small frontend team behind remax.com, built customer features along with Node.js and GraphQL APIs for its listing, agent and office data."
     },
     {
       "id": "role-remax-product-and-growth",
@@ -1503,7 +1503,7 @@
         "Product and Growth"
       ],
       "workId": "remax",
-      "text": "On the consumer team, built the tools visitors used to search homes, save listings and find an agent."
+      "text": "On the small frontend team behind remax.com, built the tools visitors used to search homes, save listings and find an agent."
     }
   ]
 }
