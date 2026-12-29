@@ -387,6 +387,25 @@ describe('the checks', () => {
     ).toBe(true)
   })
 
+  it('fails on a possessive on a plural', () => {
+    expect(
+      withCard('Board kite', 'id: board-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes', "Fixed the MLS boards' listings."),
+    ).toContain('Possessive on a plural "boards\'" in: Fixed the MLS boards\' listings.')
+    expect(
+      withCard('Curly kite', 'id: curly-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes', 'Fixed the MLS boards’ listings.'),
+    ).toContain('Possessive on a plural "boards’" in: Fixed the MLS boards’ listings.')
+  })
+
+  it('accepts a possessive on a singular', () => {
+    expect(
+      withCard(
+        'Team kite',
+        'id: team-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes',
+        "Raised the team's standard for RE/MAX's agents and the team’s tools.",
+      ),
+    ).toEqual([])
+  })
+
   it('fails on an unknown slot', () => {
     const base = bank({ summaries: summaries.replace('{frameworks}', '{salary}') })
     expect(problems(buildResume(base, meta), 2026)).toContain('opening-senior-frontend uses an unknown slot {salary}')

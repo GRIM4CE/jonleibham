@@ -72,6 +72,8 @@ export const WRONG_SPELLINGS: [RegExp, string][] = [
   [/\bSASS\b/, 'Sass/SCSS'],
 ]
 
+export const PLURAL_POSSESSIVE = /[A-Za-z]+s['’](?![A-Za-z])/
+
 export function slug(name: string): string {
   return name
     .toLowerCase()
@@ -507,6 +509,8 @@ export function problems(resume: Resume, currentYear: number): string[] {
     if (/\+?\d[\d\s().-]{8,}\d/.test(text) && /\d{3}[\s.-]\d{4}\b/.test(text)) {
       found.push(`Something that looks like a phone number in: ${text.slice(0, 80)}`)
     }
+    const possessive = text.match(PLURAL_POSSESSIVE)
+    if (possessive) found.push(`Possessive on a plural "${possessive[0]}" in: ${text.slice(0, 80)}`)
   }
   for (const path of unknownFields(resume)) found.push(`Field outside the list: ${path}`)
   return [...new Set(found)]
