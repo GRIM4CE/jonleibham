@@ -29,8 +29,8 @@ description and canonical address.
   Work from that attribute, and the Home fallback skips it. Tabs link to `/#…`,
   and `aria-current` names Work, which here is always true.
 - **Case studies are not projects.** They live in `src/data/caseStudies.ts` and
-  sit above the projects in the Work index, so the project counters, the
-  featured project and the Latest card are unaffected.
+  sit above the projects in the Work index, so the project counters and
+  the featured project are unaffected.
 - **Projects keep their `/#p-…` addresses.** Links to them are already out, and
   a hash cannot be redirected by the host.
 
