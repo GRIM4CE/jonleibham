@@ -5,6 +5,13 @@ interface Passage {
   text: string
 }
 
+interface Media {
+  src: string
+  label: string
+  width: number
+  height: number
+}
+
 interface SavedProgress {
   devices: string[]
   store?: string
@@ -17,7 +24,7 @@ export interface CaseStudy extends IndexItem {
   intro: string
   result: { label: string; from: string; to: string }
   reasons: Passage[]
-  feed: Passage
+  feed: Passage & { before: Media; after: Media & { poster: string } }
   storage: Passage & { diagram: { label: string; item: string; before: SavedProgress; after: SavedProgress } }
   part: string[]
   closing: string
@@ -50,6 +57,21 @@ export const caseStudies: CaseStudy[] = [
     feed: {
       title: 'A swipeable video feed',
       text: 'It puts the artists up front, so customers meet the person who will make their song.',
+      before: {
+        src: '/media/purchase-flow/artist-picker-before.jpg',
+        label:
+          'The old artist picker: a grid of small still photos with play buttons, star ratings and Select buttons, with one artist’s song playing',
+        width: 640,
+        height: 1138,
+      },
+      after: {
+        src: '/media/purchase-flow/artist-feed.mp4',
+        poster: '/media/purchase-flow/artist-feed-poster.jpg',
+        label:
+          'Screen recording of the Songfinch artist feed, no sound: swiping through short videos of four artists',
+        width: 540,
+        height: 960,
+      },
     },
     storage: {
       title: 'Progress is saved on the backend',

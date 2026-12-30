@@ -132,6 +132,30 @@
   margin-top: 32px;
 }
 
+.media {
+  display: grid;
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.figure {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  margin-top: 10px;
+  border: 1px solid var(--border-outline);
+  border-radius: 28px;
+  background: var(--ground-raised);
+  object-fit: cover;
+}
+
 .diagram {
   display: grid;
   gap: 12px;
@@ -271,9 +295,15 @@
   }
 
   .columns,
+  .media,
   .diagram {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
+  }
+
+  .figure {
+    max-width: 320px;
+    margin-inline: 0;
   }
 
   .change + .change {

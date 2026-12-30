@@ -3,6 +3,7 @@ import type { CaseStudy } from '../../data/caseStudies'
 import styles from './CaseStudyScreen.module.css'
 
 export function CaseStudyScreen({ study }: { study: CaseStudy }) {
+  const { before, after } = study.feed
   const { diagram } = study.storage
 
   return (
@@ -59,6 +60,34 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
         <div className={styles.change}>
           <h3 className={styles.subheading}>{study.feed.title}</h3>
           <p className={styles.text}>{study.feed.text}</p>
+          <div className={styles.media}>
+            <figure className={styles.figure}>
+              <figcaption className={styles.label}>Before</figcaption>
+              <img
+                className={styles.screenshot}
+                src={before.src}
+                alt={before.label}
+                width={before.width}
+                height={before.height}
+                loading="lazy"
+              />
+            </figure>
+            <figure className={styles.figure}>
+              <figcaption className={styles.label}>After</figcaption>
+              <video
+                className={styles.screenshot}
+                src={after.src}
+                poster={after.poster}
+                aria-label={after.label}
+                width={after.width}
+                height={after.height}
+                preload="none"
+                controls
+                muted
+                playsInline
+              />
+            </figure>
+          </div>
         </div>
         <div className={styles.change}>
           <h3 className={styles.subheading}>{study.storage.title}</h3>

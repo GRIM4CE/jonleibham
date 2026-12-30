@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -65,6 +65,27 @@ describe('the case study page', () => {
   it('goes back to Work and shares its own address', () => {
     expect(caseStudy).toMatch(/href="\/#work"[^>]*aria-label="Back to selected work"/)
     expect(caseStudy).toMatch(/href="\/work\/purchase-flow\/"[^>]*aria-label="Link to this case study"/)
+  })
+})
+
+describe('the artist picker media', () => {
+  const publicFile = (src: string) => path.join(srcDir, '../public', src)
+  const { before, after } = study.feed
+
+  it('downloads the clip only when someone presses play', () => {
+    const video = caseStudy.match(/<video[^>]*>/)![0]
+    expect(video).toContain('preload="none"')
+    expect(video).toContain('controls')
+    expect(video).toContain('playsInline')
+    expect(video).not.toContain('autoplay')
+    expect(video).toContain(`aria-label="${after.label}"`)
+  })
+
+  it('serves every file from this site, with the clip under 2 MB', () => {
+    for (const src of [before.src, after.src, after.poster]) {
+      expect(existsSync(publicFile(src))).toBe(true)
+    }
+    expect(statSync(publicFile(after.src)).size).toBeLessThan(2_000_000)
   })
 })
 
