@@ -1,5 +1,6 @@
 import { Icon, Tabs } from '@jonleibham/design-system'
-import { WORK_FILTER_GROUP, filters, projects, utilities, type Project } from '../../data/projects'
+import { WORK_FILTER_GROUP, filters, projects, utilities, type IndexItem } from '../../data/projects'
+import { caseStudies } from '../../data/caseStudies'
 import styles from './WorkScreen.module.css'
 
 /**
@@ -21,23 +22,28 @@ import styles from './WorkScreen.module.css'
  * not in play is `display: none` and so is out of the accessibility tree too —
  * exactly one of the two is ever read.
  */
-export function IndexRow({ project }: { project: Project }) {
+export function IndexRow({ project }: { project: IndexItem }) {
   const className = [
     styles.row,
     styles[`accent-${project.accent}`],
     project.featured ? styles.featured : '',
+    project.kind ? styles.labeled : '',
   ]
     .filter(Boolean)
     .join(' ')
 
   return (
-    <li className={styles.rowItem} data-cat={project.categories.join(' ')}>
-      <a className={className} href={`#p-${project.id}`}>
+    <li
+      className={`${styles.rowItem} ${project.kind ? styles.unnumbered : ''}`.trim()}
+      data-cat={project.categories.join(' ')}
+    >
+      <a className={className} href={project.href ?? `#p-${project.id}`}>
         <span className={styles.spine} aria-hidden="true">
           <span className={styles.index} />
           <span className={styles.bar} />
         </span>
         <div className={styles.content}>
+          {project.kind && <p className={styles.kind}>{project.kind}</p>}
           <div className={styles.head}>
             <h3 className={styles.rowTitle}>{project.title}</h3>
             <span className={styles.year}>{project.year}</span>
@@ -112,7 +118,7 @@ export function UtilitiesCollapse() {
  * featured project carrying a flat gold tint.
  */
 export function WorkScreen() {
-  const years = [...projects, ...utilities].map((item) => Number(item.year))
+  const years = [...caseStudies, ...projects].map((item) => Number(item.year))
   const span = `${Math.min(...years)} to ${Math.max(...years)}`
 
   return (
@@ -122,6 +128,7 @@ export function WorkScreen() {
           <div className={styles.header}>
             <h2 className={styles.heading}>Selected work</h2>
             <p className={styles.meta}>
+              {caseStudies.length} case {caseStudies.length === 1 ? 'study' : 'studies'} ·{' '}
               {projects.length} projects · {span}
             </p>
           </div>
@@ -148,6 +155,9 @@ export function WorkScreen() {
           </div>
 
           <ul className={styles.rows}>
+            {caseStudies.map((study) => (
+              <IndexRow key={study.id} project={study} />
+            ))}
             {projects.map((project) => (
               <IndexRow key={project.id} project={project} />
             ))}
