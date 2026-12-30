@@ -2,8 +2,15 @@ import { AvailabilityPill, Button, Icon, type IconName } from '@jonleibham/desig
 import { profile } from '../../data/profile'
 import styles from './TabBar.module.css'
 
+type ScreenId = 'home' | 'work' | 'career' | 'about'
+
+interface TabBarProps {
+  current?: ScreenId
+  base?: string
+}
+
 interface Destination {
-  id: string
+  id: ScreenId
   label: string
   icon: IconName
 }
@@ -28,11 +35,11 @@ const destinations: Destination[] = [
  * JavaScript. Which tab reads as active is decided in App.module.css from the
  * `data-tab` attribute, since only the URL knows where we are.
  *
- * `aria-current` is set statically on Home: without a client bundle it cannot
- * follow the hash, and a wrong-but-changing value would be worse than an
- * honest one for the document's initial state.
+ * `aria-current` is static: without a client bundle it cannot follow the hash,
+ * so the main page names Home, its initial state. A standalone page passes the
+ * tab it belongs under, and `/` as the base for links back to the main page.
  */
-export function TabBar() {
+export function TabBar({ current = 'home', base = '' }: TabBarProps) {
   return (
     <nav className={styles.tabs} aria-label="Primary">
       <ul className={styles.destinations}>
@@ -40,9 +47,9 @@ export function TabBar() {
           <li key={destination.id}>
             <a
               className={styles.tab}
-              href={`#${destination.id}`}
+              href={`${base}#${destination.id}`}
               data-tab={destination.id}
-              aria-current={destination.id === 'home' ? 'page' : undefined}
+              aria-current={destination.id === current ? 'page' : undefined}
             >
               <Icon name={destination.icon} size={22} className={styles.icon} />
               <span className={styles.label}>{destination.label}</span>

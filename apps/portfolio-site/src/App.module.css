@@ -27,6 +27,7 @@
   animation: screenIn var(--screen-fade) ease-out;
 }
 
+.app[data-standalone] .viewport > section,
 .app:not(:has(section:target)) [data-screen='home'] {
   display: flex;
   animation: screenIn var(--screen-fade) ease-out;
@@ -57,19 +58,21 @@
   }
 }
 
-.app:not(:has(section:target)) [data-tab='home'],
+.app:not([data-standalone], :has(section:target)) [data-tab='home'],
 .app:has([data-screen='home']:target) [data-tab='home'],
 .app:has([data-screen='work']:target) [data-tab='work'],
 .app:has(section[data-detail]:target) [data-tab='work'],
+.app[data-standalone] [data-tab='work'],
 .app:has([data-screen='career']:target) [data-tab='career'],
 .app:has([data-screen='about']:target) [data-tab='about'] {
   color: var(--accent);
 }
 
-.app:not(:has(section:target)) [data-tab='home'] > span,
+.app:not([data-standalone], :has(section:target)) [data-tab='home'] > span,
 .app:has([data-screen='home']:target) [data-tab='home'] > span,
 .app:has([data-screen='work']:target) [data-tab='work'] > span,
 .app:has(section[data-detail]:target) [data-tab='work'] > span,
+.app[data-standalone] [data-tab='work'] > span,
 .app:has([data-screen='career']:target) [data-tab='career'] > span,
 .app:has([data-screen='about']:target) [data-tab='about'] > span {
   anchor-name: --active-tab-label;
@@ -90,10 +93,11 @@
     max-width: calc(var(--col-cap) + var(--pane-pad-inline) * 2);
   }
 
-  .app:not(:has(section:target)) [data-tab='home'],
+  .app:not([data-standalone], :has(section:target)) [data-tab='home'],
   .app:has([data-screen='home']:target) [data-tab='home'],
   .app:has([data-screen='work']:target) [data-tab='work'],
   .app:has(section[data-detail]:target) [data-tab='work'],
+  .app[data-standalone] [data-tab='work'],
   .app:has([data-screen='career']:target) [data-tab='career'],
   .app:has([data-screen='about']:target) [data-tab='about'] {
     background: var(--featured-tint-hover);

@@ -1,6 +1,7 @@
 # 0002 — Route with `:target`; hook across modules with data attributes
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0019](0019-case-study-pages.md): case
+studies are separate pages.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

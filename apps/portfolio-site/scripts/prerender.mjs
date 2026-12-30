@@ -1,23 +1,16 @@
-import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const serverDir = path.join(root, 'dist-ssr')
-const ROOT_MARKER = '<div id="root"></div>'
 
-const { render } = await import(pathToFileUrl(path.join(serverDir, 'entry-server.js')))
-
-let html = await readFile(path.join(dist, 'index.html'), 'utf8')
-
-if (!html.includes(ROOT_MARKER)) {
-  throw new Error(`Could not find ${ROOT_MARKER} in dist/index.html — did index.html change?`)
-}
-html = html.replace(ROOT_MARKER, `<div id="root">${render()}</div>`)
+const { renderPages } = await import(pathToFileUrl(path.join(serverDir, 'entry-server.js')))
 
 const removed = []
-html = html.replace(/\s*<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g, (_match, src) => {
+const builtShell = await readFile(path.join(dist, 'index.html'), 'utf8')
+const shell = builtShell.replace(/\s*<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g, (_match, src) => {
   removed.push(src)
   return ''
 })
@@ -28,17 +21,22 @@ const orphanedJs = (await readdir(assetsDir).catch(() => [])).filter((file) =>
 )
 await Promise.all(orphanedJs.map((file) => rm(path.join(assetsDir, file))))
 
-await writeFile(path.join(dist, 'index.html'), html)
+const pages = renderPages(shell)
+for (const page of pages) {
+  const file = path.join(dist, page.path, 'index.html')
+  await mkdir(path.dirname(file), { recursive: true })
+  await writeFile(file, page.html)
+}
 await rm(serverDir, { recursive: true, force: true })
 
-assertStatic(html)
+for (const page of pages) assertStatic(page)
 
 console.log(
-  `prerender: ${formatKb(html)} of HTML, ` +
+  `prerender: ${pages.map((page) => `${page.path} ${formatKb(page.html)}`).join(', ')}, ` +
     `${removed.length} script tag(s) and ${orphanedJs.length} JS chunk(s) removed`,
 )
 
-function assertStatic(output) {
+function assertStatic({ path: pagePath, html: output }) {
   const problems = []
 
   if (/<script\b(?![^>]*type="application\/ld\+json")/.test(output)) {
@@ -52,7 +50,7 @@ function assertStatic(output) {
   }
 
   if (problems.length > 0) {
-    throw new Error(`prerender: ${problems.join('; ')}`)
+    throw new Error(`prerender: ${pagePath}: ${problems.join('; ')}`)
   }
 }
 

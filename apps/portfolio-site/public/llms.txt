@@ -10,4 +10,5 @@
 ## Site
 
 - [Portfolio](https://jonleibham.com/): work, career and contact.
+- [Rebuilding how people buy a song](https://jonleibham.com/work/purchase-flow/): a case study. Songfinch customers order a custom song from a real artist. I led the frontend of a purchase flow rebuild that doubled conversion from 3.5% to 7%.
 - [Storybook](https://storybook.jonleibham.com/): the design system's components.

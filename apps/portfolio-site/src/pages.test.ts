@@ -1,0 +1,99 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { describe, expect, it } from 'vitest'
+import { caseStudies } from './data/caseStudies'
+import { projects } from './data/projects'
+import { renderPages } from './entry-server'
+import { withHead } from './pageHead'
+
+const srcDir = path.dirname(fileURLToPath(import.meta.url))
+const shell = readFileSync(path.join(srcDir, '../index.html'), 'utf8')
+const pages = renderPages(shell)
+const main = pages.find((page) => page.path === '/')!.html
+const study = caseStudies[0]
+const caseStudy = pages.find((page) => page.path === study.href)!.html
+
+describe('the main page', () => {
+  it('keeps the head index.html gives it', () => {
+    expect(main).toContain(shell.slice(0, shell.indexOf('<div id="root">')))
+  })
+
+  it('lists the case study first, linking to its page', () => {
+    const rows = [...main.matchAll(/<li class="[^"]*rowItem[^"]*" data-cat="([^"]*)"><a [^>]*href="([^"]*)"/g)]
+    expect(rows[0].slice(1)).toEqual(['product', '/work/purchase-flow/'])
+    expect(rows[1][2]).toBe('#p-recipe-book')
+  })
+
+  it('counts case studies apart from projects', () => {
+    expect(main).toContain('1 case study · 7 projects · 2024 to 2026')
+    expect(main).toContain('01 of 07')
+  })
+
+  it('marks Overview as the current tab', () => {
+    expect(main).toMatch(/href="#home" data-tab="home" aria-current="page"/)
+  })
+})
+
+describe('the case study page', () => {
+  it('has its own title, description and address', () => {
+    const url = 'https://jonleibham.com/work/purchase-flow/'
+    const title = 'Rebuilding how people buy a song | Jon Leibham'
+    expect(caseStudy).toContain(`<title>${title}</title>`)
+    expect(caseStudy).toContain(`<link rel="canonical" href="${url}" />`)
+    expect(caseStudy).toContain(`<meta name="description" content="${study.intro}" />`)
+    for (const [attribute, prefix] of [['property', 'og'], ['name', 'twitter']]) {
+      expect(caseStudy).toContain(`<meta ${attribute}="${prefix}:url" content="${url}" />`)
+      expect(caseStudy).toContain(`<meta ${attribute}="${prefix}:title" content="${title}" />`)
+      expect(caseStudy).toContain(
+        `<meta ${attribute}="${prefix}:description" content="${study.intro}" />`,
+      )
+      expect(caseStudy).toContain(
+        `<meta ${attribute}="${prefix}:image" content="https://jonleibham.com/og-image.png" />`,
+      )
+    }
+  })
+
+  it('links every tab back to the main page and marks Work as current', () => {
+    for (const tab of ['home', 'career', 'about']) {
+      expect(caseStudy).toContain(`href="/#${tab}" data-tab="${tab}">`)
+    }
+    expect(caseStudy).toContain('href="/#work" data-tab="work" aria-current="page"')
+    expect(caseStudy.match(/aria-current/g)).toHaveLength(1)
+  })
+
+  it('goes back to Work and shares its own address', () => {
+    expect(caseStudy).toMatch(/href="\/#work"[^>]*aria-label="Back to selected work"/)
+    expect(caseStudy).toMatch(/href="\/work\/purchase-flow\/"[^>]*aria-label="Link to this case study"/)
+  })
+})
+
+describe('case study data', () => {
+  it('never repeats an accent beside the first project', () => {
+    const accents = [...caseStudies, projects[0]].map((item) => item.accent)
+    for (let i = 1; i < accents.length; i += 1) {
+      expect(accents[i]).not.toBe(accents[i - 1])
+    }
+  })
+
+  it.each(caseStudies.map((item) => item.href))('lists %s in the sitemap and llms.txt', (href) => {
+    const url = `https://jonleibham.com${href}`
+    for (const file of ['sitemap.xml', 'llms.txt']) {
+      expect(readFileSync(path.join(srcDir, '../public', file), 'utf8')).toContain(url)
+    }
+  })
+})
+
+describe('withHead', () => {
+  const head = { path: '/x/', title: 'A "B" & <C>', description: 'Costs $1' }
+
+  it('escapes what it writes', () => {
+    const html = withHead(shell, head)
+    expect(html).toContain('<title>A &quot;B&quot; &amp; &lt;C&gt;</title>')
+    expect(html).toContain('content="Costs $1"')
+  })
+
+  it('fails when a tag it should change is missing', () => {
+    expect(() => withHead(shell.replace(/<link rel="canonical"[^>]*>/, ''), head)).toThrow('canonical')
+  })
+})

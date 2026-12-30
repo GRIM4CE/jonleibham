@@ -13,20 +13,24 @@ export interface ProjectLinks {
   source?: string
 }
 
-export interface Project {
+export interface IndexItem {
   id: string
   title: string
   year: string
-  shipped: string
-  role: string
   blurb: string
-  standfirst: string
-  body: string
   stackLine: string[]
-  stack: string[]
   categories: ProjectCategory[]
   accent: Accent
   featured?: boolean
+  href?: string
+}
+
+export interface Project extends IndexItem {
+  shipped: string
+  role: string
+  standfirst: string
+  body: string
+  stack: string[]
   links: ProjectLinks
 }
 
