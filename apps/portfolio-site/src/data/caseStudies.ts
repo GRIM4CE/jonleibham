@@ -20,6 +20,7 @@ interface SavedProgress {
 
 export interface CaseStudy extends IndexItem {
   href: string
+  kind: string
   client: string
   intro: string
   result: { label: string; from: string; to: string }
@@ -27,13 +28,14 @@ export interface CaseStudy extends IndexItem {
   feed: Passage & { before: Media; after: Media & { poster: string } }
   storage: Passage & { diagram: { label: string; item: string; before: SavedProgress; after: SavedProgress } }
   part: string[]
-  closing: string
+  closing: { text: string; link: string }
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     id: 'purchase-flow',
     href: '/work/purchase-flow/',
+    kind: 'Case study',
     title: 'Rebuilding how people buy a song',
     year: '2026',
     client: 'Songfinch',
@@ -96,6 +98,6 @@ export const caseStudies: CaseStudy[] = [
       'Helped shape the design and the product plan.',
       'Built the frontend, and managed what it needed from the backend engineers.',
     ],
-    closing: 'The code is private, but I’m happy to walk through it.',
+    closing: { text: 'The code is private, but', link: 'I’m happy to walk through it' },
   },
 ]

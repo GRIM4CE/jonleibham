@@ -1,5 +1,6 @@
 import { Button, Icon } from '@jonleibham/design-system'
 import type { CaseStudy } from '../../data/caseStudies'
+import { profile } from '../../data/profile'
 import styles from './CaseStudyScreen.module.css'
 
 export function CaseStudyScreen({ study }: { study: CaseStudy }) {
@@ -12,7 +13,7 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
         <Button as="a" href="/#work" variant="icon" size="md" aria-label="Back to selected work">
           <Icon name="arrowLeft" size={18} />
         </Button>
-        <span className={styles.kind}>Case study</span>
+        <span className={styles.kind}>{study.kind}</span>
         <Button
           as="a"
           href={study.href}
@@ -138,7 +139,13 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
             </li>
           ))}
         </ul>
-        <p className={styles.closing}>{study.closing}</p>
+        <p className={styles.closing}>
+          {study.closing.text}{' '}
+          <a className={styles.closingLink} href={profile.links.email}>
+            {study.closing.link}
+          </a>
+          .
+        </p>
       </div>
     </section>
   )

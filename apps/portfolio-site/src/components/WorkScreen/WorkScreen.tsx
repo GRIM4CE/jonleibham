@@ -27,18 +27,23 @@ export function IndexRow({ project }: { project: IndexItem }) {
     styles.row,
     styles[`accent-${project.accent}`],
     project.featured ? styles.featured : '',
+    project.kind ? styles.labeled : '',
   ]
     .filter(Boolean)
     .join(' ')
 
   return (
-    <li className={styles.rowItem} data-cat={project.categories.join(' ')}>
+    <li
+      className={`${styles.rowItem} ${project.kind ? styles.unnumbered : ''}`.trim()}
+      data-cat={project.categories.join(' ')}
+    >
       <a className={className} href={project.href ?? `#p-${project.id}`}>
         <span className={styles.spine} aria-hidden="true">
           <span className={styles.index} />
           <span className={styles.bar} />
         </span>
         <div className={styles.content}>
+          {project.kind && <p className={styles.kind}>{project.kind}</p>}
           <div className={styles.head}>
             <h3 className={styles.rowTitle}>{project.title}</h3>
             <span className={styles.year}>{project.year}</span>

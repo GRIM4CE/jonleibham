@@ -55,6 +55,10 @@
   counter-increment: row;
 }
 
+.unnumbered {
+  counter-increment: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .rowItem {
     transition:
@@ -81,6 +85,14 @@
   padding: 20px var(--gutter);
   border-top: 1px solid var(--hairline-soft);
   transition: background-color 0.15s ease;
+}
+
+.labeled {
+  grid-template-areas:
+    'spine kind kind'
+    'spine title year'
+    'spine blurb blurb'
+    'spine stack stack';
 }
 
 .content,
@@ -135,12 +147,33 @@
   content: counter(row, decimal-leading-zero);
 }
 
+.unnumbered .index {
+  width: 2ch;
+  text-align: center;
+}
+
+.unnumbered .index::before {
+  content: '–';
+}
+
 .bar {
   display: block;
   width: 3px;
   flex: 1;
   border-radius: 2px;
   background: var(--row-spine);
+}
+
+.kind {
+  grid-area: kind;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--row-index);
 }
 
 .rowTitle {
@@ -427,6 +460,13 @@
     border-bottom: 1px solid var(--hairline-soft);
   }
 
+  .labeled {
+    grid-template-areas:
+      'spine kind stack year'
+      'spine title stack year'
+      'spine blurb stack year';
+  }
+
   .spine {
     align-items: flex-start;
     padding-left: 14px;
@@ -501,6 +541,14 @@
 
   .row {
     grid-template-areas:
+      'spine title year'
+      'spine blurb year'
+      'spine stack year';
+  }
+
+  .labeled {
+    grid-template-areas:
+      'spine kind year'
       'spine title year'
       'spine blurb year'
       'spine stack year';

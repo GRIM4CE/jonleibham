@@ -25,6 +25,13 @@ describe('the main page', () => {
     expect(rows[1][2]).toBe('#p-recipe-book')
   })
 
+  it('labels the case study, and numbers only the projects', () => {
+    const rows = [...main.matchAll(/<li class="([^"]*rowItem[^"]*)".*?<\/li>/g)]
+    expect(rows[0][0]).toContain('>Case study</p>')
+    expect(rows.filter((row) => row[1].includes('unnumbered'))).toHaveLength(caseStudies.length)
+    expect(rows[1][1]).not.toContain('unnumbered')
+  })
+
   it('counts case studies apart from projects', () => {
     expect(main).toContain('1 case study · 7 projects · 2024 to 2026')
     expect(main).toContain('01 of 07')
@@ -60,6 +67,12 @@ describe('the case study page', () => {
     }
     expect(caseStudy).toContain('href="/#work" data-tab="work" aria-current="page"')
     expect(caseStudy.match(/aria-current/g)).toHaveLength(1)
+  })
+
+  it('ends with an email link', () => {
+    expect(caseStudy).toMatch(
+      /but <a [^>]*href="mailto:[^"]+"[^>]*>I’m happy to walk through it<\/a>\./,
+    )
   })
 
   it('goes back to Work and shares its own address', () => {

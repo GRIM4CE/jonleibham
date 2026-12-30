@@ -23,6 +23,7 @@ export interface IndexItem {
   accent: Accent
   featured?: boolean
   href?: string
+  kind?: string
 }
 
 export interface Project extends IndexItem {

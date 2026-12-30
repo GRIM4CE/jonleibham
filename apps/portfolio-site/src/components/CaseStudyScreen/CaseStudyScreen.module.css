@@ -258,6 +258,16 @@
   color: var(--text-tertiary);
 }
 
+.closingLink {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.closingLink:hover {
+  color: var(--accent);
+}
+
 @media (min-width: 768px) {
   .head {
     padding-top: 30px;
