@@ -1,0 +1,82 @@
+.figure {
+  container: before-after / inline-size;
+  margin: 0;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.side + .side {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+  width: min(240px, 100%);
+  margin-top: 14px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.box {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+}
+
+.held {
+  padding: 7px 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  font: 600 13px/1.2 var(--font-body);
+}
+
+.atRisk {
+  border-style: dashed;
+  color: var(--color-grapefruit-pink);
+}
+
+.safe {
+  color: var(--success);
+}
+
+.sync {
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--text-tertiary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caption {
+  max-width: 40ch;
+  margin-top: 14px;
+  font: 400 14px/1.5 var(--font-body);
+  color: var(--text-secondary);
+}
+
+@container before-after (min-width: 560px) {
+  .sides {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .side + .side {
+    margin-top: 0;
+    padding: 0 0 0 28px;
+    border-top: 0;
+    border-left: 1px solid var(--hairline);
+  }
+}
