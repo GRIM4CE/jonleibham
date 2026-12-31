@@ -1,11 +1,10 @@
-import { Button, Icon } from '@jonleibham/design-system'
+import { BeforeAfter, Button, FlowDiagram, Icon } from '@jonleibham/design-system'
 import type { CaseStudy } from '../../data/caseStudies'
-import { profile } from '../../data/profile'
 import styles from './CaseStudyScreen.module.css'
 
 export function CaseStudyScreen({ study }: { study: CaseStudy }) {
-  const { before, after } = study.feed
-  const { diagram } = study.storage
+  const { flow, parts } = study
+  const { hiddenWork, visibleWork } = flow
 
   return (
     <section className={styles.screen} aria-label={study.title}>
@@ -28,7 +27,11 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
       <div className={styles.head}>
         <span className={styles.client}>{study.client}</span>
         <h1 className={styles.title}>{study.title}</h1>
-        <p className={styles.intro}>{study.intro}</p>
+        {study.intro.map((paragraph) => (
+          <p key={paragraph} className={styles.intro}>
+            {paragraph}
+          </p>
+        ))}
       </div>
 
       <dl className={styles.result}>
@@ -43,110 +46,106 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
         </dd>
       </dl>
 
-      <div className={styles.block}>
-        <h2 className={styles.heading}>Why we rebuilt it</h2>
-        <div className={styles.columns}>
-          {study.reasons.map((reason, index) => (
-            <div key={reason.title}>
-              <p className={styles.label}>Reason {index + 1}</p>
-              <h3 className={styles.subheading}>{reason.title}</h3>
-              <p className={styles.text}>{reason.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <FlowDiagram
+        className={styles.flow}
+        title={flow.title}
+        steps={flow.steps}
+        hiddenWork={{
+          throughStep: hiddenWork.throughStep,
+          title: parts[hiddenWork.part - 1].title,
+          text: hiddenWork.text,
+          href: `#part-${hiddenWork.part}`,
+        }}
+        visibleWork={{
+          step: visibleWork.step,
+          title: parts[visibleWork.part - 1].title,
+          text: visibleWork.text,
+          href: `#part-${visibleWork.part}`,
+        }}
+      />
 
-      <div className={styles.block}>
-        <h2 className={styles.heading}>What changed</h2>
-        <div className={styles.change}>
-          <h3 className={styles.subheading}>{study.feed.title}</h3>
-          <p className={styles.text}>{study.feed.text}</p>
-          <div className={styles.media}>
-            <figure className={styles.figure}>
-              <figcaption className={styles.label}>Before</figcaption>
-              <img
-                className={styles.screenshot}
-                src={before.src}
-                alt={before.label}
-                width={before.width}
-                height={before.height}
-                loading="lazy"
-              />
-            </figure>
-            <figure className={styles.figure}>
-              <figcaption className={styles.label}>After</figcaption>
-              <video
-                className={styles.screenshot}
-                src={after.src}
-                poster={after.poster}
-                aria-label={after.label}
-                width={after.width}
-                height={after.height}
-                preload="none"
-                controls
-                muted
-                playsInline
-              />
-            </figure>
-          </div>
-        </div>
-        <div className={styles.change}>
-          <h3 className={styles.subheading}>{study.storage.title}</h3>
-          <p className={styles.text}>{study.storage.text}</p>
-          <div className={styles.diagram} role="group" aria-label={diagram.label}>
-            <div className={styles.panel}>
-              <p className={styles.label}>Before</p>
-              <div className={styles.stage}>
-                {diagram.before.devices.map((device) => (
-                  <div key={device} className={styles.box}>
-                    {device}
-                    <span className={`${styles.saved} ${styles.atRisk}`}>{diagram.item}</span>
-                  </div>
-                ))}
-              </div>
-              <p className={styles.caption}>{diagram.before.caption}</p>
+      {parts.map((part, index) => {
+        const number = index + 1
+        return (
+          <section key={part.title} id={`part-${number}`} className={styles.part}>
+            <p className={styles.number}>
+              {number} of {parts.length}
+            </p>
+            <h2 className={styles.heading}>{part.title}</h2>
+            {number === visibleWork.part && (
+              <p className={`${styles.where} ${styles.onScreen}`}>
+                On screen · step {visibleWork.step} of {flow.steps.length}
+              </p>
+            )}
+            {number === hiddenWork.part && (
+              <p className={styles.where}>
+                Behind the scenes · steps 1 to {hiddenWork.throughStep} of {flow.steps.length}
+              </p>
+            )}
+            <div className={styles.columns}>
+              <Passage title="The problem" text={part.problem} />
+              <Passage title="What changed" text={part.changed} />
             </div>
-            <div className={styles.panel}>
-              <p className={styles.label}>After</p>
-              <div className={styles.stage}>
-                <div className={styles.devices}>
-                  {diagram.after.devices.map((device) => (
-                    <div key={device} className={styles.box}>
-                      {device}
-                    </div>
-                  ))}
-                </div>
-                <svg className={styles.sync} viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 20V4M4 7l3-3 3 3M17 4v16M14 17l3 3 3-3" />
-                </svg>
-                <div className={styles.box}>
-                  {diagram.after.store}
-                  <span className={`${styles.saved} ${styles.safe}`}>{diagram.item}</span>
-                </div>
+            <PartPicture picture={part.picture} />
+            {part.aside && (
+              <div className={styles.aside}>
+                <Passage title={part.aside.title} text={[part.aside.text]} />
               </div>
-              <p className={styles.caption}>{diagram.after.caption}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className={styles.block}>
-        <h2 className={styles.heading}>My part</h2>
-        <ul className={styles.part}>
-          {study.part.map((item) => (
-            <li key={item} className={styles.partItem}>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <p className={styles.closing}>
-          {study.closing.text}{' '}
-          <a className={styles.closingLink} href={profile.links.email}>
-            {study.closing.link}
-          </a>
-          .
-        </p>
-      </div>
+            )}
+          </section>
+        )
+      })}
     </section>
+  )
+}
+
+function Passage({ title, text }: { title: string; text: string[] }) {
+  return (
+    <div>
+      <h3 className={styles.subheading}>{title}</h3>
+      {text.map((paragraph) => (
+        <p key={paragraph} className={styles.text}>
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+function PartPicture({ picture }: { picture: CaseStudy['parts'][number]['picture'] }) {
+  if (picture.kind === 'diagram') {
+    return <BeforeAfter className={styles.diagram} {...picture.diagram} />
+  }
+
+  const { before, after } = picture
+  return (
+    <div className={styles.media}>
+      <figure className={styles.figure}>
+        <figcaption className={styles.label}>Before</figcaption>
+        <img
+          className={styles.screenshot}
+          src={before.src}
+          alt={before.label}
+          width={before.width}
+          height={before.height}
+          loading="lazy"
+        />
+      </figure>
+      <figure className={styles.figure}>
+        <figcaption className={styles.label}>After</figcaption>
+        <video
+          className={styles.screenshot}
+          src={after.src}
+          poster={after.poster}
+          aria-label={after.label}
+          width={after.width}
+          height={after.height}
+          preload="none"
+          controls
+          muted
+          playsInline
+        />
+      </figure>
+    </div>
   )
 }
