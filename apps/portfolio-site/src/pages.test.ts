@@ -48,12 +48,12 @@ describe('the case study page', () => {
     const title = 'Rebuilding how people buy a song | Jon Leibham'
     expect(caseStudy).toContain(`<title>${title}</title>`)
     expect(caseStudy).toContain(`<link rel="canonical" href="${url}" />`)
-    expect(caseStudy).toContain(`<meta name="description" content="${study.intro}" />`)
+    expect(caseStudy).toContain(`<meta name="description" content="${study.intro[0]}" />`)
     for (const [attribute, prefix] of [['property', 'og'], ['name', 'twitter']]) {
       expect(caseStudy).toContain(`<meta ${attribute}="${prefix}:url" content="${url}" />`)
       expect(caseStudy).toContain(`<meta ${attribute}="${prefix}:title" content="${title}" />`)
       expect(caseStudy).toContain(
-        `<meta ${attribute}="${prefix}:description" content="${study.intro}" />`,
+        `<meta ${attribute}="${prefix}:description" content="${study.intro[0]}" />`,
       )
       expect(caseStudy).toContain(
         `<meta ${attribute}="${prefix}:image" content="https://jonleibham.com/og-image.png" />`,
@@ -69,10 +69,21 @@ describe('the case study page', () => {
     expect(caseStudy.match(/aria-current/g)).toHaveLength(1)
   })
 
-  it('ends with an email link', () => {
-    expect(caseStudy).toMatch(
-      /but <a [^>]*href="mailto:[^"]+"[^>]*>I’m happy to walk through it<\/a>\./,
-    )
+  it('links the diagram to the part each piece of work is told in', () => {
+    const { hiddenWork, visibleWork } = study.flow
+    for (const { part } of [hiddenWork, visibleWork]) {
+      expect(caseStudy).toMatch(
+        new RegExp(`href="#part-${part}"[^>]*>${study.parts[part - 1].title}<`),
+      )
+      expect(caseStudy).toMatch(
+        new RegExp(`id="part-${part}".*?<h2[^>]*>${study.parts[part - 1].title}</h2>`),
+      )
+    }
+  })
+
+  it('has no list of my part and no offer to walk through the code', () => {
+    expect(caseStudy).not.toContain('My part')
+    expect(caseStudy).not.toContain('walk through')
   })
 
   it('goes back to Work and shares its own address', () => {
@@ -83,7 +94,9 @@ describe('the case study page', () => {
 
 describe('the artist picker media', () => {
   const publicFile = (src: string) => path.join(srcDir, '../public', src)
-  const { before, after } = study.feed
+  const picture = study.parts[0].picture
+  if (picture.kind !== 'media') throw new Error('the first part should show the artist picker')
+  const { before, after } = picture
 
   it('downloads the clip only when someone presses play', () => {
     const video = caseStudy.match(/<video[^>]*>/)![0]

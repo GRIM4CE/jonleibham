@@ -1,9 +1,5 @@
+import type { BeforeAfterProps } from '@jonleibham/design-system'
 import type { IndexItem } from './projects'
-
-interface Passage {
-  title: string
-  text: string
-}
 
 interface Media {
   src: string
@@ -12,23 +8,31 @@ interface Media {
   height: number
 }
 
-interface SavedProgress {
-  devices: string[]
-  store?: string
-  caption: string
+type Picture =
+  | { kind: 'media'; before: Media; after: Media & { poster: string } }
+  | { kind: 'diagram'; diagram: BeforeAfterProps }
+
+interface CaseStudyPart {
+  title: string
+  problem: string[]
+  changed: string[]
+  picture: Picture
+  aside?: { title: string; text: string }
 }
 
 export interface CaseStudy extends IndexItem {
   href: string
   kind: string
   client: string
-  intro: string
+  intro: string[]
   result: { label: string; from: string; to: string }
-  reasons: Passage[]
-  feed: Passage & { before: Media; after: Media & { poster: string } }
-  storage: Passage & { diagram: { label: string; item: string; before: SavedProgress; after: SavedProgress } }
-  part: string[]
-  closing: { text: string; link: string }
+  flow: {
+    title: string
+    steps: string[]
+    hiddenWork: { part: number; throughStep: number; text: string }
+    visibleWork: { part: number; step: number; text: string }
+  }
+  parts: CaseStudyPart[]
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -43,61 +47,92 @@ export const caseStudies: CaseStudy[] = [
     stackLine: ['Vue 3', 'hls.js'],
     categories: ['product'],
     accent: 'green',
-    intro:
-      'Songfinch customers order a custom song from a real artist. I led the frontend of a purchase flow rebuild that doubled conversion from 3.5% to 7%.',
+    intro: [
+      'Songfinch customers order a custom song from a real artist. I drove a rebuild of how they buy one, and it doubled conversion from 3.5% to 7%.',
+      'I led the frontend, shaped the product plan, took part in the design, and defined the data contracts with the backend engineers.',
+    ],
     result: { label: 'Conversion', from: '3.5%', to: '7%' },
-    reasons: [
-      {
-        title: 'The artists were real, but it didn’t feel that way',
-        text: 'Customers could listen to an artist before choosing one, but the page was rigid and cold, and it was easy to assume the songs were made by AI.',
+    flow: {
+      title: 'Buying a song',
+      steps: [
+        'Describe the song',
+        'Pick an artist',
+        'Say who it’s for',
+        'Write the story',
+        'Choose add-ons',
+      ],
+      hiddenWork: {
+        part: 2,
+        throughStep: 4,
+        text: 'Saved progress could be corrupted in the browser. I led its move to the backend, where it is safe and opens from any device.',
       },
-      {
-        title: 'Hours of writing could disappear',
-        text: 'Some customers spent hours writing the story behind their song. Their progress was saved only in the browser, where a badly timed deploy or a change to the data structure could corrupt it. The app didn’t handle that gracefully, so they could lose everything and have to start over.',
-      },
-    ],
-    feed: {
-      title: 'A swipeable video feed',
-      text: 'It puts the artists up front, so customers meet the person who will make their song.',
-      before: {
-        src: '/media/purchase-flow/artist-picker-before.jpg',
-        label:
-          'The old artist picker: a grid of small still photos with play buttons, star ratings and Select buttons, with one artist’s song playing',
-        width: 640,
-        height: 1138,
-      },
-      after: {
-        src: '/media/purchase-flow/artist-feed.mp4',
-        poster: '/media/purchase-flow/artist-feed-poster.jpg',
-        label:
-          'Screen recording of the Songfinch artist feed, no sound: swiping through short videos of four artists',
-        width: 540,
-        height: 960,
+      visibleWork: {
+        part: 1,
+        step: 2,
+        text: 'The page for choosing an artist was rigid and cold. I built a video feed that puts the artists up front.',
       },
     },
-    storage: {
-      title: 'Progress is saved on the backend',
-      text: 'Stories are safe, and customers can pick up where they left off on another device. I pushed for this over patching each bug, because some were hard to pin down and any backend change could break what the browser had saved.',
-      diagram: {
-        label: 'Where a customer’s progress was saved',
-        item: 'Saved progress',
-        before: {
-          devices: ['One browser'],
-          caption: 'One copy on one device, easy to corrupt.',
-        },
-        after: {
-          devices: ['Phone', 'Laptop'],
-          store: 'Backend',
-          caption: 'One safe copy, open from any device.',
+    parts: [
+      {
+        title: 'A swipeable video feed',
+        problem: [
+          'The artists were real, but it didn’t feel that way. Customers could listen to an artist before choosing one, but the page was rigid and cold, and it was easy to assume the songs were made by AI.',
+        ],
+        changed: [
+          'I built a swipeable video feed from start to finish, beginning with a proof of concept. It puts the artists up front, so customers meet the person who will make their song.',
+        ],
+        picture: {
+          kind: 'media',
+          before: {
+            src: '/media/purchase-flow/artist-picker-before.jpg',
+            label:
+              'The old artist picker: a grid of small still photos with play buttons, star ratings and Select buttons, with one artist’s song playing',
+            width: 640,
+            height: 1138,
+          },
+          after: {
+            src: '/media/purchase-flow/artist-feed.mp4',
+            poster: '/media/purchase-flow/artist-feed-poster.jpg',
+            label:
+              'Screen recording of the Songfinch artist feed, no sound: swiping through short videos of four artists',
+            width: 540,
+            height: 960,
+          },
         },
       },
-    },
-    part: [
-      'Built the proof of concept for the swipeable feed.',
-      'Led the refactor that fixed how progress was stored.',
-      'Helped shape the design and the product plan.',
-      'Built the frontend, and managed what it needed from the backend engineers.',
+      {
+        title: 'Song details saved on the backend',
+        problem: [
+          'Some customers spent hours writing the story behind their song. Their progress was saved only in the browser, where a badly timed deploy or a change to the data structure could corrupt it.',
+          'When that happened, the app gave them no way to get it back. Some started over, and some gave up on buying. The lucky ones contacted support, and we recovered their story from our analytics events.',
+        ],
+        changed: [
+          'I pushed the product team to make this a priority, then led the refactor that moved saved progress to the backend. Stories are safe, and customers can pick up where they left off on another device.',
+        ],
+        picture: {
+          kind: 'diagram',
+          diagram: {
+            label: 'Where a customer’s progress was saved',
+            before: {
+              rows: [
+                [{ name: 'One browser', holds: { name: 'Saved progress', state: 'atRisk' } }],
+              ],
+              caption: 'One copy on one device, easy to corrupt.',
+            },
+            after: {
+              rows: [
+                [{ name: 'Phone' }, { name: 'Laptop' }],
+                [{ name: 'Backend', holds: { name: 'Saved progress', state: 'safe' } }],
+              ],
+              caption: 'One safe copy, open from any device.',
+            },
+          },
+        },
+        aside: {
+          title: 'Why not just fix the bugs?',
+          text: 'Patching each bug wouldn’t have been enough. Some were hard to pin down, and any backend change could break what the browser had saved.',
+        },
+      },
     ],
-    closing: { text: 'The code is private, but', link: 'I’m happy to walk through it' },
   },
 ]

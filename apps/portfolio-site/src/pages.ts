@@ -18,7 +18,7 @@ export const pages: Page[] = [
     head: {
       path: study.href,
       title: `${study.title} | Jon Leibham`,
-      description: study.intro,
+      description: study.intro[0],
     },
   })),
 ]

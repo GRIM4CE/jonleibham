@@ -40,8 +40,12 @@ description and canonical address.
   cached.
 - A new case study is a new entry in `caseStudies.ts`, plus lines in
   `sitemap.xml` and `llms.txt`. `pages.test.ts` fails when those lines are
-  missing. `CaseStudyScreen` is shaped around the first story, and a second
-  story may need it to become more general.
+  missing.
+- A case study is a list of parts, one for each piece of work. Each part has the
+  problem, what changed and a picture. The flow diagram above them
+  ([0020](0020-case-study-diagrams.md)) names the part each piece links to, so
+  its titles and links come from the parts. The screen still expects a flow
+  diagram, and a story without one will need that to become optional.
 - Whether the host serves the folder can only be confirmed on the live site.
 
 ## Code
