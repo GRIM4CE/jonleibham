@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { UtilitiesCollapse } from './WorkScreen'
-import styles from './WorkScreen.module.css'
 
 const meta = {
   title: 'Components/UtilitiesCollapse',
@@ -23,10 +22,6 @@ const meta = {
           'The two summary lines are the preview shown while it is shut, and they are',
           '`aria-hidden`: the same titles sit in the rows below at every state, so',
           'without it each utility would be announced twice.',
-          '',
-          'The rows carry no numbers here. They are `IndexRow`s, and their counter is',
-          "reset by the screen's `.counterScope` — in isolation there is nothing to count",
-          'from. In the app they continue the projects’ numbering rather than restarting.',
         ].join('\n'),
       },
     },
@@ -39,15 +34,3 @@ type Story = StoryObj<typeof meta>
 
 /** As it loads: shut, showing the two preview lines. Click to open. */
 export const Default: Story = {}
-
-/**
- * Inside a `.counterScope`, which is how the screen renders it — the rows pick
- * up numbers instead of showing an empty spine.
- */
-export const Numbered: Story = {
-  render: () => (
-    <div className={styles.counterScope}>
-      <UtilitiesCollapse />
-    </div>
-  ),
-}

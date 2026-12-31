@@ -36,10 +36,6 @@ describe('work data', () => {
     }
   })
 
-  it('marks exactly one project as featured', () => {
-    expect(projects.filter((project) => project.featured)).toHaveLength(1)
-  })
-
   it('tags every utility as a utility and no project as one', () => {
     expect(utilities.every((utility) => utility.categories.includes('utility'))).toBe(true)
     expect(projects.some((project) => project.categories.includes('utility'))).toBe(false)
@@ -53,10 +49,6 @@ describe('work data', () => {
     for (const item of allWork) {
       expect(workCss).toContain(`.accent-${item.accent}`)
     }
-  })
-
-  it('gives the featured project the gold accent', () => {
-    expect(projects.find((project) => project.featured)?.accent).toBe('gold')
   })
 
   it('never repeats an accent on adjacent rows', () => {

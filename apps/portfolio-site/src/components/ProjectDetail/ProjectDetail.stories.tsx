@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ProjectDetail } from './ProjectDetail'
-import { findWork, projects, utilities } from '../../data/projects'
+import { findWork } from '../../data/projects'
 
 const meta = {
   title: 'Screens/ProjectDetail',
@@ -37,19 +37,6 @@ const meta = {
         '`stack` and category all drive what appears.',
       table: { type: { summary: 'Project' } },
     },
-    position: {
-      control: { type: 'number', min: 1 },
-      description:
-        'Position **within its own group** — projects and utilities are counted ' +
-        'separately, so this matches what the Work screen claims. Rendered ' +
-        'zero-padded.',
-      table: { type: { summary: 'number' } },
-    },
-    total: {
-      control: { type: 'number', min: 1 },
-      description: 'Size of that same group. The counter reads "03 of 07".',
-      table: { type: { summary: 'number' } },
-    },
   },
 } satisfies Meta<typeof ProjectDetail>
 
@@ -60,8 +47,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     project: findWork('recipe-book')!,
-    position: 1,
-    total: projects.length,
   },
 }
 
@@ -72,28 +57,12 @@ export const Default: Story = {
 export const PrivateBuild: Story = {
   args: {
     project: findWork('stonk')!,
-    position: 2,
-    total: projects.length,
   },
 }
 
-/**
- * A utility. The counter runs within the utilities group — "01 of 05", not its
- * position across all twelve items.
- */
+/** A utility. Same screen, with a different category label. */
 export const Utility: Story = {
   args: {
     project: findWork('transcribe')!,
-    position: 1,
-    total: utilities.length,
-  },
-}
-
-/** The last item in its group, which is where the padded counter reads widest. */
-export const LastInGroup: Story = {
-  args: {
-    project: projects[projects.length - 1],
-    position: projects.length,
-    total: projects.length,
   },
 }

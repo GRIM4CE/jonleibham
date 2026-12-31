@@ -1,6 +1,7 @@
 # 0019 — Case studies are separate static pages
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): case
+studies are a group of their own on the Work screen.
 Recorded: 2026-12-30
 Supersedes part of [0002](0002-target-routing-and-data-attribute-hooks.md): that
 every screen lives in one document. It still holds for the four screens and the

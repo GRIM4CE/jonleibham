@@ -1,6 +1,7 @@
 # 0009 — Responsive layout: one nav, one grid, three desktop steps
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): the
+Work index has no number column, and Home has no "Latest" card.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

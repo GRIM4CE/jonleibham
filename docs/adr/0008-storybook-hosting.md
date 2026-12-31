@@ -1,6 +1,7 @@
 # 0008 — Storybook hosting, theming and story conventions
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md):
+`IndexRow` and `UtilitiesCollapse` stories need no `.counterScope`.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context
