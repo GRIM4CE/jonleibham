@@ -11,7 +11,8 @@ const meta = {
       description: {
         component: [
           'The story of one piece of team work: the result, a diagram of the whole flow,',
-          'then a part for each piece of work, with the problem and what changed.',
+          'then a part for each piece of work, with the problem, what changed, the trade-off',
+          'and the outcome.',
           '',
           'Unlike a project, a case study is a separate static page with its own address,',
           'title and description, so a shared link shows its own name.',

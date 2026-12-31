@@ -87,11 +87,10 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
               <Passage title="What changed" text={part.changed} />
             </div>
             <PartPicture picture={part.picture} />
-            {part.aside && (
-              <div className={styles.aside}>
-                <Passage title={part.aside.title} text={[part.aside.text]} />
-              </div>
-            )}
+            <div className={styles.columns}>
+              <Passage title="The trade-off" text={part.tradeOff} />
+              <Passage title="The outcome" text={part.outcome} />
+            </div>
           </section>
         )
       })}
