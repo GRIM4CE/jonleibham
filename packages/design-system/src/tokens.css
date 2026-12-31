@@ -44,7 +44,6 @@
 
   --hover-wash: rgb(from var(--color-porcelain) r g b / 6%);
   --row-hover: rgb(from var(--color-porcelain) r g b / 4%);
-  --featured-tint: rgb(from var(--color-sunflower-gold) r g b / 7%);
   --featured-tint-hover: rgb(from var(--color-sunflower-gold) r g b / 12%);
 
   --chip-cloud-fill: rgb(from var(--color-sunflower-gold) r g b / 20%);

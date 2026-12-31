@@ -9,11 +9,11 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The ranked, numbered, filterable work index.',
+          'The case studies, then the projects with a filter.',
           '',
-          'The reason the redesign exists: the old card grid gave every project identical',
-          'weight. Here the featured project carries a flat gold tint and the rest are',
-          'ranked beneath it.',
+          'Case studies are work done for a company and come first. Projects are things',
+          'built alone. The filter covers only the projects, so the case studies stay on',
+          'screen whichever chip is picked.',
           '',
           '**This screen is interactive in Storybook** — unusually for this codebase, all',
           'of its behaviour lives in its own stylesheet rather than in `App.module.css`.',
@@ -28,9 +28,6 @@ const meta = {
           'The collapse is a checkbox rather than a `<details>`, because selecting',
           '"Utilities" or "AI" has to force it open regardless of the toggle, and CSS',
           "cannot reach into a `<details>` element's open state.",
-          '',
-          'Row numbers renumber per filter, so they are deliberately not stable — the',
-          "detail screens' counters run within a group instead.",
         ].join('\n'),
       },
     },
@@ -54,8 +51,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 /**
- * From 768 up the rows become four columns under real column heads, and the
- * filter chips move up beside the heading.
+ * From 768 up the rows become three columns under real column heads, and the
+ * filter chips move up beside the Projects heading.
  */
 export const Desktop: Story = {
   globals: { viewport: { value: 'desk' } },

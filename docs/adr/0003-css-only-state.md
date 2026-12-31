@@ -1,6 +1,7 @@
 # 0003 — Hold interactive state in radios, checkboxes and counters
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): no
+row or screen is numbered, and the filter covers only the projects.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

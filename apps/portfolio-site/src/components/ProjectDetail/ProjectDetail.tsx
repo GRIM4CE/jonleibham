@@ -4,9 +4,6 @@ import styles from './ProjectDetail.module.css'
 
 interface ProjectDetailProps {
   project: Project
-  /** Position within its own group, for the "03 OF 07" counter. */
-  position: number
-  total: number
 }
 
 /**
@@ -16,9 +13,8 @@ interface ProjectDetailProps {
  * shareable URL (`/#p-recipe-book`) and the browser's back button returns to
  * the index — all without a client bundle.
  */
-export function ProjectDetail({ project, position, total }: ProjectDetailProps) {
+export function ProjectDetail({ project }: ProjectDetailProps) {
   const status = statusOf(project)
-  const counter = `${pad(position)} of ${pad(total)}`
 
   return (
     <section
@@ -31,7 +27,6 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
         <Button as="a" href="#work" variant="icon" size="md" aria-label="Back to selected work">
           <Icon name="arrowLeft" size={18} />
         </Button>
-        <span className={styles.counter}>{counter}</span>
         <Button
           as="a"
           href={`#p-${project.id}`}
@@ -109,36 +104,11 @@ export function ProjectDetail({ project, position, total }: ProjectDetailProps) 
   )
 }
 
-function pad(value: number): string {
-  return String(value).padStart(2, '0')
-}
-
-/**
- * Every item in the index gets a detail screen.
- *
- * The counter runs within a group — "03 of 07" across the projects, "01 of 05"
- * across the utilities — so it lines up with what the Work screen claims in its
- * meta line and its collapse label. Index row numbers deliberately renumber per
- * filter, so they are not stable enough to count against.
- */
 export function ProjectDetails() {
   return (
     <>
-      {projects.map((project, index) => (
-        <ProjectDetail
-          key={project.id}
-          project={project}
-          position={index + 1}
-          total={projects.length}
-        />
-      ))}
-      {utilities.map((utility, index) => (
-        <ProjectDetail
-          key={utility.id}
-          project={utility}
-          position={index + 1}
-          total={utilities.length}
-        />
+      {[...projects, ...utilities].map((project) => (
+        <ProjectDetail key={project.id} project={project} />
       ))}
     </>
   )

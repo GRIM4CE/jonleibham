@@ -21,7 +21,6 @@ export interface IndexItem {
   stackLine: string[]
   categories: ProjectCategory[]
   accent: Accent
-  featured?: boolean
   href?: string
   kind?: string
 }
@@ -50,7 +49,6 @@ export const projects: Project[] = [
     stack: ['React 19', 'TypeScript', 'Express 5', 'AWS Lambda', 'Turso (libSQL)', 'AWS Cognito'],
     categories: ['product'],
     accent: 'gold',
-    featured: true,
     links: {
       live: 'https://recipes.jonleibham.com/',
       source: 'https://github.com/GRIM4CE/recipe-book',

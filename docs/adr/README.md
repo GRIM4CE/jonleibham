@@ -32,3 +32,4 @@ old one `Superseded by NNNN`. Do not rewrite history in place.
 | [0018](0018-refine-before-ready.md) | Refine a ticket before it is ready |
 | [0019](0019-case-study-pages.md) | Case studies are separate static pages |
 | [0020](0020-case-study-diagrams.md) | One flow diagram and one before and after figure for case studies |
+| [0021](0021-work-screen-groups.md) | Case studies and projects are separate groups on Work, with no numbers |

@@ -1,6 +1,7 @@
 # 0010 — Content and visual conventions
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): no
+project is featured, the index is not numbered, and Home has no "Latest" card.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

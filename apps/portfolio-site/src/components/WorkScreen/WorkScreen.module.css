@@ -28,20 +28,27 @@
   flex: 1;
 }
 
-.topRow {
-  display: contents;
+.groupHeading {
+  padding: 26px var(--gutter) 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.projectsHead {
+  padding-top: 14px;
 }
 
 .filters {
-  padding: 20px var(--gutter) 0;
+  padding-inline: var(--gutter);
 }
 
-.counterScope {
-  counter-reset: row;
+.list {
   display: flex;
   flex-direction: column;
   flex: 1;
-  margin-top: 22px;
+  margin-top: 36px;
 }
 
 .rows,
@@ -49,14 +56,6 @@
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.rowItem {
-  counter-increment: row;
-}
-
-.unnumbered {
-  counter-increment: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -78,21 +77,13 @@
   scroll-margin-bottom: 16px;
   grid-template-columns: auto 1fr auto;
   grid-template-areas:
-    'spine title year'
-    'spine blurb blurb'
-    'spine stack stack';
+    'bar title year'
+    'bar blurb blurb'
+    'bar stack stack';
   column-gap: 16px;
   padding: 20px var(--gutter);
   border-top: 1px solid var(--hairline-soft);
   transition: background-color 0.15s ease;
-}
-
-.labeled {
-  grid-template-areas:
-    'spine kind kind'
-    'spine title year'
-    'spine blurb blurb'
-    'spine stack stack';
 }
 
 .content,
@@ -104,76 +95,23 @@
   background: var(--row-hover);
 }
 
-.featured {
-  background: var(--featured-tint);
-}
-
-.featured:hover {
-  background: var(--featured-tint-hover);
-}
-
 .accent-gold {
-  --row-index: var(--accent);
-  --row-spine: var(--accent);
+  --row-bar: var(--accent);
 }
 
 .accent-green {
-  --row-index: var(--success);
-  --row-spine: var(--color-sea-green);
+  --row-bar: var(--color-sea-green);
 }
 
 .accent-grape {
-  --row-index: var(--text-secondary);
-  --row-spine: var(--tint);
-}
-
-.spine {
-  grid-area: spine;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.index {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--row-index);
-}
-
-.index::before {
-  content: counter(row, decimal-leading-zero);
-}
-
-.unnumbered .index {
-  width: 2ch;
-  text-align: center;
-}
-
-.unnumbered .index::before {
-  content: '–';
+  --row-bar: var(--tint);
 }
 
 .bar {
-  display: block;
+  grid-area: bar;
   width: 3px;
-  flex: 1;
   border-radius: 2px;
-  background: var(--row-spine);
-}
-
-.kind {
-  grid-area: kind;
-  margin-bottom: 7px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--row-index);
+  background: var(--row-bar);
 }
 
 .rowTitle {
@@ -361,7 +299,7 @@
   }
 
   .utilityRows {
-    overflow: clip;
+    overflow-y: clip;
     transition:
       height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
       display 0.4s allow-discrete;
@@ -396,18 +334,6 @@
     --col-cap: 960px;
   }
 
-  .topRow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px 40px;
-  }
-
-  .header {
-    flex: none;
-  }
-
   .heading {
     font-size: 52px;
     letter-spacing: -0.04em;
@@ -419,18 +345,35 @@
     letter-spacing: 0.07em;
   }
 
-  .filters {
-    flex: none;
-    padding: 0;
+  .groupHeading {
+    padding: 30px 0 12px;
+    font-size: 22px;
   }
 
-  .counterScope {
+  .caseStudies .rows {
+    border-top: 1px solid var(--hairline);
+  }
+
+  .projectsHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    column-gap: 40px;
+    padding-top: 18px;
+  }
+
+  .filters {
+    padding: 0 0 12px;
+  }
+
+  .list {
     margin-top: 32px;
   }
 
   .columnHeads {
     display: grid;
-    grid-template-columns: 44px 1fr 300px 64px;
+    grid-template-columns: 1fr 300px 64px;
     column-gap: 24px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--hairline);
@@ -450,34 +393,36 @@
   }
 
   .row {
-    grid-template-columns: 44px 1fr 300px 64px;
+    grid-template-columns: 1fr 300px 64px;
     grid-template-areas:
-      'spine title stack year'
-      'spine blurb stack year';
+      'title stack year'
+      'blurb stack year';
+    position: relative;
+    isolation: isolate;
     column-gap: 24px;
     padding: 22px 0;
     border-top: none;
     border-bottom: 1px solid var(--hairline-soft);
   }
 
-  .labeled {
-    grid-template-areas:
-      'spine kind stack year'
-      'spine title stack year'
-      'spine blurb stack year';
+  .row:hover {
+    background: none;
   }
 
-  .spine {
-    align-items: flex-start;
-    padding-left: 14px;
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: 0 -14px;
+    z-index: -1;
+    transition: background-color 0.15s ease;
+  }
+
+  .row:hover::before {
+    background: var(--row-hover);
   }
 
   .bar {
     display: none;
-  }
-
-  .index {
-    font-size: 11px;
   }
 
   .rowTitle {
@@ -519,7 +464,7 @@
   .year {
     justify-self: end;
     align-self: start;
-    padding: 4px 14px 0 0;
+    padding-top: 4px;
     font-size: 11px;
   }
 
@@ -536,25 +481,17 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .columnHeads,
   .row {
-    grid-template-columns: 44px 1fr 64px;
+    grid-template-columns: 1fr 64px;
   }
 
   .row {
     grid-template-areas:
-      'spine title year'
-      'spine blurb year'
-      'spine stack year';
+      'title year'
+      'blurb year'
+      'stack year';
   }
 
-  .labeled {
-    grid-template-areas:
-      'spine kind year'
-      'spine title year'
-      'spine blurb year'
-      'spine stack year';
-  }
-
-  .columnHead:nth-child(3) {
+  .columnHead:nth-child(2) {
     display: none;
   }
 
@@ -570,7 +507,7 @@
 @media (min-width: 1024px) and (max-width: 1279px) {
   .columnHeads,
   .row {
-    grid-template-columns: 40px 1fr 220px 56px;
+    grid-template-columns: 1fr 220px 56px;
     column-gap: 18px;
   }
 }

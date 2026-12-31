@@ -1,14 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { IndexRow } from './WorkScreen'
+import { caseStudies } from '../../data/caseStudies'
 import { findWork, projects, type Project } from '../../data/projects'
 import styles from './WorkScreen.module.css'
 
 function InIndex({ children }: { children: React.ReactNode }) {
-  return (
-    <div className={styles.counterScope}>
-      <ul className={styles.rows}>{children}</ul>
-    </div>
-  )
+  return <ul className={styles.rows}>{children}</ul>
 }
 
 const meta = {
@@ -19,22 +16,14 @@ const meta = {
     docs: {
       description: {
         component: [
-          'A single row in the work index.',
-          '',
-          '**The number is not in the markup.** It comes from a CSS counter, so hiding',
-          'rows with a filter renumbers whatever is left — 01, 02, 03 with no gaps. The',
-          'cost is that a row outside a `.counterScope` renders numberless, which is why',
-          'every story below wraps it in one.',
-          '',
-          'One counter spans both lists, so the utilities continue the projects’',
-          'numbering rather than restarting.',
+          'A single row on the Work screen, for a case study, a project or a utility.',
           '',
           '`data-cat` carries the categories, and is what the filter rules in',
           '`WorkScreen.module.css` match on.',
           '',
           'The row is one grid across both designs — mobile puts title and year on a',
           'shared baseline with the blurb beneath, desktop spreads the same cells into',
-          'No / Project / Stack / Year columns. That only works if every cell is a direct',
+          'Project / Stack / Year columns. That only works if every cell is a direct',
           'child of the grid, so the two wrappers that group them for reading order are',
           '`display: contents`: they exist for the markup, not the layout.',
           '',
@@ -50,7 +39,7 @@ const meta = {
     project: {
       control: false,
       description:
-        'The record to render. Its `accent`, `featured`, `categories` and `stackLine` ' +
+        'The record to render. Its `accent`, `categories` and `stackLine` ' +
         'all drive presentation.',
       table: { type: { summary: 'Project' } },
     },
@@ -67,23 +56,21 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** The featured project: a flat gold tint across the whole row. */
-export const Featured: Story = {
+export const Default: Story = {
   args: { project: findWork('recipe-book')! },
 }
 
-/** Everything else — no tint, accent only on the spine. */
-export const Standard: Story = {
-  args: { project: projects.find((p) => !p.featured)! },
+export const CaseStudy: Story = {
+  args: { project: caseStudies[0] },
 }
 
-/** A utility. Same row, same counter, shorter blurb. */
+/** A utility. Same row, shorter blurb. */
 export const Utility: Story = {
   args: { project: findWork('transcribe')! },
 }
 
 /**
- * The three spine accents. `tagVariantFor` does not decide these — `accent` is
+ * The three accents, which color the bar beside a row on a phone. `tagVariantFor` does not decide these — `accent` is
  * a field on the project.
  */
 export const Accents: Story = {
@@ -101,20 +88,4 @@ export const Accents: Story = {
       </InIndex>
     )
   },
-}
-
-/**
- * Four rows in one scope, to show the counter doing the numbering. Remove a row
- * and the rest renumber; that is the whole reason it is not markup.
- */
-export const Numbering: Story = {
-  args: { project: projects[0] },
-  decorators: [],
-  render: () => (
-    <InIndex>
-      {projects.slice(0, 4).map((project) => (
-        <IndexRow key={project.id} project={project} />
-      ))}
-    </InIndex>
-  ),
 }

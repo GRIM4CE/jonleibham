@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { caseStudies } from './data/caseStudies'
-import { projects } from './data/projects'
+import { projects, utilities } from './data/projects'
 import { renderPages } from './entry-server'
 import { withHead } from './pageHead'
 
@@ -25,16 +25,33 @@ describe('the main page', () => {
     expect(rows[1][2]).toBe('#p-recipe-book')
   })
 
-  it('labels the case study, and numbers only the projects', () => {
-    const rows = [...main.matchAll(/<li class="([^"]*rowItem[^"]*)".*?<\/li>/g)]
-    expect(rows[0][0]).toContain('>Case study</p>')
-    expect(rows.filter((row) => row[1].includes('unnumbered'))).toHaveLength(caseStudies.length)
-    expect(rows[1][1]).not.toContain('unnumbered')
+  it('puts the case studies in their own group, before the projects', () => {
+    const work = main.slice(main.indexOf('data-screen="work"'), main.indexOf('data-screen="career"'))
+    const [head, caseStudyGroup, projectGroup] = work.split(/<h3[^>]*>(?:Case studies|Projects)<\/h3>/)
+    const titles = (html: string) =>
+      [...html.matchAll(/<h4[^>]*>([^<]*)<\/h4>/g)].map((match) => match[1])
+
+    expect(head).toMatch(/<h2[^>]*>Selected work<\/h2>/)
+    expect(titles(caseStudyGroup)).toEqual(caseStudies.map((item) => item.title))
+    expect(titles(projectGroup)).toEqual([...projects, ...utilities].map((item) => item.title))
+    expect(caseStudyGroup).not.toContain('>Case study<')
+  })
+
+  it('keeps the case studies outside the filter', () => {
+    const scope = main.search(/<div class="[^"]*filterScope/)
+    expect(scope).toBeGreaterThan(main.indexOf('>Case studies</h3>'))
+    expect(scope).toBeGreaterThan(main.indexOf(`href="${caseStudies.at(-1)!.href}"`))
+    expect(scope).toBeLessThan(main.indexOf('>Projects</h3>'))
+    expect(scope).toBeLessThan(main.indexOf('name="work-filter"'))
+  })
+
+  it('numbers no row and no project', () => {
+    expect(main).not.toMatch(/\b\d\d of \d\d\b/i)
+    expect(main).not.toContain('>No.<')
   })
 
   it('counts case studies apart from projects', () => {
     expect(main).toContain('1 case study · 7 projects · 2024 to 2026')
-    expect(main).toContain('01 of 07')
   })
 
   it('marks Overview as the current tab', () => {
