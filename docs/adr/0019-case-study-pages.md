@@ -42,7 +42,7 @@ description and canonical address.
   `sitemap.xml` and `llms.txt`. `pages.test.ts` fails when those lines are
   missing.
 - A case study is a list of parts, one for each piece of work. Each part has the
-  problem, what changed and a picture. The flow diagram above them
+  problem, what changed, a picture, the trade-off and the outcome. The flow diagram above them
   ([0020](0020-case-study-diagrams.md)) names the part each piece links to, so
   its titles and links come from the parts. The screen still expects a flow
   diagram, and a story without one will need that to become optional.

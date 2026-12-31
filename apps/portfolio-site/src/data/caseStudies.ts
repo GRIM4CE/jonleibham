@@ -17,7 +17,8 @@ interface CaseStudyPart {
   problem: string[]
   changed: string[]
   picture: Picture
-  aside?: { title: string; text: string }
+  tradeOff: string[]
+  outcome: string[]
 }
 
 export interface CaseStudy extends IndexItem {
@@ -99,39 +100,79 @@ export const caseStudies: CaseStudy[] = [
             height: 960,
           },
         },
+        tradeOff: [
+          'Video is much heavier to load than small photos. The fear was that it wouldn’t perform well enough, and we’d lose customers in areas with a slow connection.',
+          'But photos weren’t making the artists feel real, so we took the risk.',
+        ],
+        outcome: [
+          'More customers finished the flow and bought a song. The feed was part of the rebuild that doubled conversion from 3.5% to 7%.',
+          'Customers also get to know each artist in a more personal way before they choose.',
+          'For slow connections, we used HLS streaming, which switches the video quality based on each customer’s network speed.',
+        ],
       },
       {
         title: 'Song details saved on the backend',
         problem: [
-          'Some customers spent hours writing the story behind their song. Their progress was saved only in the browser, where a badly timed deploy or a change to the data structure could corrupt it.',
-          'When that happened, the app gave them no way to get it back. Some started over, and some gave up on buying. The lucky ones contacted support, and we recovered their story from our analytics events.',
+          'Some customers spent hours writing the story behind their song, and sometimes it was lost. The app gave them no way to get it back. Some started over, and some gave up on buying. The lucky ones contacted support, and we recovered their story from our analytics events.',
+          'The cause was that progress was saved only in the browser, where a badly timed deploy or a change to the data structure could corrupt it. Every backend change needed a matching frontend change, and it didn’t always get one.',
         ],
         changed: [
-          'I pushed the product team to make this a priority, then led the refactor that moved saved progress to the backend. Stories are safe, and customers can pick up where they left off on another device.',
+          'We had known about this for at least a year. But it was our most important funnel, and everyone was afraid that touching it would break it. So we worked on other things and left it held together with tape.',
+          'I was the one who finally pushed the product team to make it a priority, then led the refactor that moved saved progress to the backend.',
         ],
         picture: {
           kind: 'diagram',
           diagram: {
-            label: 'Where a customer’s progress was saved',
+            label: 'Where a customer’s progress was saved and validated',
             before: {
               rows: [
-                [{ name: 'One browser', holds: { name: 'Saved progress', state: 'atRisk' } }],
+                [
+                  {
+                    name: 'One browser',
+                    holds: [
+                      { name: 'Saved progress', state: 'atRisk' },
+                      { name: 'Frontend validation at every step', state: 'atRisk' },
+                    ],
+                  },
+                ],
+                [
+                  {
+                    name: 'Backend',
+                    holds: [{ name: 'Backend validation only at the end', state: 'atRisk' }],
+                  },
+                ],
               ],
-              caption: 'One copy on one device, easy to corrupt.',
+              arrow: 'down',
+              caption:
+                'The two sets of rules didn’t always match. A step could pass in the browser, then fail on the backend at the very end and delete the customer’s progress.',
             },
             after: {
               rows: [
                 [{ name: 'Phone' }, { name: 'Laptop' }],
-                [{ name: 'Backend', holds: { name: 'Saved progress', state: 'safe' } }],
+                [
+                  {
+                    name: 'Backend',
+                    holds: [
+                      { name: 'Saved progress', state: 'safe' },
+                      { name: 'Backend validation at every step', state: 'safe' },
+                    ],
+                  },
+                ],
               ],
+              arrow: 'both',
               caption: 'One safe copy, open from any device.',
             },
           },
         },
-        aside: {
-          title: 'Why not just fix the bugs?',
-          text: 'Patching each bug wouldn’t have been enough. Some were hard to pin down, and any backend change could break what the browser had saved.',
-        },
+        tradeOff: [
+          'A rebuild put sales at risk. Leaving it alone felt safer, but it was already losing us customers, and any backend change could break what the browser had saved.',
+          'I thought the rebuild was the better risk, because it would fix the cause.',
+        ],
+        outcome: [
+          'Support got fewer requests about broken songs, and conversion improved.',
+          'Stories stay safe as the product changes, and customers can pick up where they left off on another device.',
+          'The logic lives in one place instead of two.',
+        ],
       },
     ],
   },

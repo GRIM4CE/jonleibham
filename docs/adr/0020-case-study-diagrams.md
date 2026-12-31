@@ -39,6 +39,12 @@ carry no specificity so that each component can override them in any order.
 - **Use it when a change is about where something lives or how parts connect.**
 - **Color is never the only signal.** At risk is also dashed, safe is also
   solid, and the caption says it in words.
+- **A box holds one or two items.** Two items say what else moved along with the
+  thing the figure is about.
+- **The arrow is part of the story.** It points down when things move one way,
+  and both ways when they move both ways. A side with two rows has to say which.
+- **Side by side, both sides are the same size.** Boxes keep their own height,
+  spare space goes between them, and the captions start level.
 
 ### Both
 

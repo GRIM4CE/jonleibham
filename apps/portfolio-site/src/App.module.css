@@ -33,6 +33,12 @@
   animation: screenIn var(--screen-fade) ease-out;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .app[data-standalone] .viewport {
+    scroll-behavior: smooth;
+  }
+}
+
 @keyframes screenIn {
   from {
     opacity: 0;

@@ -81,6 +81,21 @@ describe('the case study page', () => {
     }
   })
 
+  it('tells the trade-off and the outcome of every part, after its picture', () => {
+    const sections = caseStudy.split(/id="part-\d+"/).slice(1)
+    expect(sections).toHaveLength(study.parts.length)
+    study.parts.forEach((part, index) => {
+      const section = sections[index]
+      const order = ['The problem', 'What changed', 'Before', 'The trade-off', 'The outcome']
+      const positions = order.map((title) => section.indexOf(`>${title}<`))
+      expect(positions).not.toContain(-1)
+      expect(positions).toEqual([...positions].sort((a, b) => a - b))
+      for (const paragraph of [...part.tradeOff, ...part.outcome]) {
+        expect(section).toContain(paragraph)
+      }
+    })
+  })
+
   it('has no list of my part and no offer to walk through the code', () => {
     expect(caseStudy).not.toContain('My part')
     expect(caseStudy).not.toContain('walk through')

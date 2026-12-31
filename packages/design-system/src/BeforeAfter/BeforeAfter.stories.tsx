@@ -17,7 +17,8 @@ const meta = {
           'is also solid, and the caption says it in words.',
           '',
           '**It lays itself out from its own width, not the window.** From 560px the',
-          'sides sit next to each other. Below that, Before sits above After.',
+          'sides sit next to each other at the same height, with any spare space between the',
+          'boxes. Below that, Before sits above After.',
         ].join('\n'),
       },
     },
@@ -32,8 +33,9 @@ const meta = {
     before: {
       control: false,
       description:
-        'One or two rows of one or two boxes, and a caption. A box can hold one inner item, ' +
-        'marked `atRisk` or `safe`. Two rows get a two-way arrow between them.',
+        'One or two rows of one or two boxes, and a caption. A box can hold one or two inner ' +
+        'items, each marked `atRisk` or `safe`. Two rows need an `arrow`: `down` when things ' +
+        'move one way, `both` when they move both ways.',
       table: { type: { summary: 'BeforeAfterSide' } },
     },
     after: {
@@ -54,16 +56,43 @@ type Story = StoryObj<typeof meta>
 
 export const SavedProgress: Story = {
   args: {
-    label: 'Where a customer’s progress was saved',
+    label: 'Where a customer’s progress was saved and validated',
     before: {
-      rows: [[{ name: 'One browser', holds: { name: 'Saved progress', state: 'atRisk' } }]],
-      caption: 'One copy on one device, easy to corrupt.',
+      rows: [
+        [
+          {
+            name: 'One browser',
+            holds: [
+              { name: 'Saved progress', state: 'atRisk' },
+              { name: 'Frontend validation at every step', state: 'atRisk' },
+            ],
+          },
+        ],
+        [
+          {
+            name: 'Backend',
+            holds: [{ name: 'Backend validation only at the end', state: 'atRisk' }],
+          },
+        ],
+      ],
+      arrow: 'down',
+      caption:
+        'The two sets of rules didn’t always match. A step could pass in the browser, then fail on the backend at the very end and delete the customer’s progress.',
     },
     after: {
       rows: [
         [{ name: 'Phone' }, { name: 'Laptop' }],
-        [{ name: 'Backend', holds: { name: 'Saved progress', state: 'safe' } }],
+        [
+          {
+            name: 'Backend',
+            holds: [
+              { name: 'Saved progress', state: 'safe' },
+              { name: 'Backend validation at every step', state: 'safe' },
+            ],
+          },
+        ],
       ],
+      arrow: 'both',
       caption: 'One safe copy, open from any device.',
     },
   },

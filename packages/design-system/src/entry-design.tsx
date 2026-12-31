@@ -208,19 +208,46 @@ export const cards: DesignCard[] = [
     name: 'BeforeAfter',
     group: 'Components',
     subtitle: 'Where something lived, and where it lives now',
-    viewport: { width: 840, height: 310 },
+    viewport: { width: 840, height: 460 },
     render: () => (
       <BeforeAfter
-        label="Where a customer’s progress was saved"
+        label="Where a customer’s progress was saved and validated"
         before={{
-          rows: [[{ name: 'One browser', holds: { name: 'Saved progress', state: 'atRisk' } }]],
-          caption: 'One copy on one device, easy to corrupt.',
+          rows: [
+            [
+              {
+                name: 'One browser',
+                holds: [
+                  { name: 'Saved progress', state: 'atRisk' },
+                  { name: 'Frontend validation at every step', state: 'atRisk' },
+                ],
+              },
+            ],
+            [
+              {
+                name: 'Backend',
+                holds: [{ name: 'Backend validation only at the end', state: 'atRisk' }],
+              },
+            ],
+          ],
+          arrow: 'down',
+          caption:
+            'The two sets of rules didn’t always match. A step could pass in the browser, then fail on the backend at the very end and delete the customer’s progress.',
         }}
         after={{
           rows: [
             [{ name: 'Phone' }, { name: 'Laptop' }],
-            [{ name: 'Backend', holds: { name: 'Saved progress', state: 'safe' } }],
+            [
+              {
+                name: 'Backend',
+                holds: [
+                  { name: 'Saved progress', state: 'safe' },
+                  { name: 'Backend validation at every step', state: 'safe' },
+                ],
+              },
+            ],
           ],
+          arrow: 'both',
           caption: 'One safe copy, open from any device.',
         }}
       />
