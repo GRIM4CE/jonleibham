@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import './tokens.css'
 import {
   AvailabilityPill,
+  BeforeAfter,
   Button,
+  FlowDiagram,
   Icon,
   iconNames,
   LabeledNote,
@@ -168,6 +170,60 @@ export const cards: DesignCard[] = [
           Bouldering, and a stubborn sourdough starter.
         </LabeledNote>
       </div>
+    ),
+  },
+  {
+    slug: 'flow-diagram',
+    name: 'FlowDiagram',
+    group: 'Components',
+    subtitle: 'The steps of a flow, and the steps each piece of work covers',
+    viewport: { width: 840, height: 430 },
+    render: () => (
+      <FlowDiagram
+        title="Buying a song"
+        steps={[
+          'Describe the song',
+          'Pick an artist',
+          'Say who it’s for',
+          'Write the story',
+          'Choose add-ons',
+        ]}
+        hiddenWork={{
+          throughStep: 4,
+          title: 'Song details saved on the backend',
+          text: 'Saved progress could be corrupted in the browser. I led its move to the backend, where it is safe and opens from any device.',
+          href: '#part-2',
+        }}
+        visibleWork={{
+          step: 2,
+          title: 'A swipeable video feed',
+          text: 'The page for choosing an artist was rigid and cold. I built a video feed that puts the artists up front.',
+          href: '#part-1',
+        }}
+      />
+    ),
+  },
+  {
+    slug: 'before-after',
+    name: 'BeforeAfter',
+    group: 'Components',
+    subtitle: 'Where something lived, and where it lives now',
+    viewport: { width: 840, height: 310 },
+    render: () => (
+      <BeforeAfter
+        label="Where a customer’s progress was saved"
+        before={{
+          rows: [[{ name: 'One browser', holds: { name: 'Saved progress', state: 'atRisk' } }]],
+          caption: 'One copy on one device, easy to corrupt.',
+        }}
+        after={{
+          rows: [
+            [{ name: 'Phone' }, { name: 'Laptop' }],
+            [{ name: 'Backend', holds: { name: 'Saved progress', state: 'safe' } }],
+          ],
+          caption: 'One safe copy, open from any device.',
+        }}
+      />
     ),
   },
   {
