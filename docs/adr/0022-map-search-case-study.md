@@ -12,8 +12,8 @@ a flow. The second story, the RE/MAX map search, has no flow: both of its pieces
 of work sit on one map. One of them is two changes that only together made the
 map fast, so they share one trade-off and one outcome.
 
-Its pictures show a map that no longer exists. No images of it can be had, so it
-is drawn from memory, and it has to be recognizable as that map.
+Its pictures show another product's map, drawn from memory. They have to be
+recognizable as that map.
 
 ## Decision
 
