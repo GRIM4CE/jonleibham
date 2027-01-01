@@ -75,31 +75,30 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         </ul>
       </div>
 
-      <div className={styles.actions}>
-        {project.links.live && (
-          <Button as="a" href={project.links.live} size="lg" block target="_blank" rel="noopener noreferrer">
-            Live site
-            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
-          </Button>
-        )}
-        {project.links.source && (
-          <Button
-            as="a"
-            href={project.links.source}
-            variant="outline"
-            size="lg"
-            block
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source
-            <span className="sr-only"> for {project.title} (opens in a new tab)</span>
-          </Button>
-        )}
-        {!project.links.live && !project.links.source && (
-          <p className={styles.privateNote}>Private build. Happy to walk through it.</p>
-        )}
-      </div>
+      {(project.links.live || project.links.source) && (
+        <div className={styles.actions}>
+          {project.links.live && (
+            <Button as="a" href={project.links.live} size="lg" block target="_blank" rel="noopener noreferrer">
+              Live site
+              <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+            </Button>
+          )}
+          {project.links.source && (
+            <Button
+              as="a"
+              href={project.links.source}
+              variant="outline"
+              size="lg"
+              block
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source
+              <span className="sr-only"> for {project.title} (opens in a new tab)</span>
+            </Button>
+          )}
+        </div>
+      )}
     </section>
   )
 }
