@@ -13,16 +13,19 @@ const pages = renderPages(shell)
 const main = pages.find((page) => page.path === '/')!.html
 const study = caseStudies[0]
 const caseStudy = pages.find((page) => page.path === study.href)!.html
+const mapStudy = caseStudies[1]
+const mapSearch = pages.find((page) => page.path === mapStudy.href)!.html
 
 describe('the main page', () => {
   it('keeps the head index.html gives it', () => {
     expect(main).toContain(shell.slice(0, shell.indexOf('<div id="root">')))
   })
 
-  it('lists the case study first, linking to its page', () => {
+  it('lists the case studies first, linking to their pages', () => {
     const rows = [...main.matchAll(/<li class="[^"]*rowItem[^"]*" data-cat="([^"]*)"><a [^>]*href="([^"]*)"/g)]
     expect(rows[0].slice(1)).toEqual(['product', '/work/purchase-flow/'])
-    expect(rows[1][2]).toBe('#p-recipe-book')
+    expect(rows[1].slice(1)).toEqual(['product', '/work/map-search/'])
+    expect(rows[2][2]).toBe('#p-recipe-book')
   })
 
   it('puts the case studies in their own group, before the projects', () => {
@@ -51,7 +54,7 @@ describe('the main page', () => {
   })
 
   it('counts case studies apart from projects', () => {
-    expect(main).toContain('1 case study · 7 projects · 2024 to 2026')
+    expect(main).toContain('2 case studies · 7 projects · 2021 to 2026')
   })
 
   it('marks Overview as the current tab', () => {
@@ -87,7 +90,7 @@ describe('the case study page', () => {
   })
 
   it('links the diagram to the part each piece of work is told in', () => {
-    const { hiddenWork, visibleWork } = study.flow
+    const { hiddenWork, visibleWork } = study.flow!
     for (const { part } of [hiddenWork, visibleWork]) {
       expect(caseStudy).toMatch(
         new RegExp(`href="#part-${part}"[^>]*>${study.parts[part - 1].title}<`),
@@ -124,11 +127,90 @@ describe('the case study page', () => {
   })
 })
 
+describe('the map search page', () => {
+  const body = mapSearch.slice(mapSearch.indexOf('<main'), mapSearch.indexOf('</main>'))
+  const headings = [...body.matchAll(/<(h[1-4])[^>]*>([^<]*)<\/h[1-4]>/g)].map(
+    ([, level, text]) => `${level} ${text}`,
+  )
+
+  it('has its own title, description and address', () => {
+    const url = 'https://jonleibham.com/work/map-search/'
+    const title = 'Making a map of 1.5 million homes feel instant | Jon Leibham'
+    expect(mapSearch).toContain(`<title>${title}</title>`)
+    expect(mapSearch).toContain(`<link rel="canonical" href="${url}" />`)
+    expect(mapSearch).toContain(`<meta name="description" content="${mapStudy.intro[0]}" />`)
+    for (const [attribute, prefix] of [['property', 'og'], ['name', 'twitter']]) {
+      expect(mapSearch).toContain(`<meta ${attribute}="${prefix}:url" content="${url}" />`)
+      expect(mapSearch).toContain(`<meta ${attribute}="${prefix}:title" content="${title}" />`)
+    }
+  })
+
+  it('orders its headings by part, step and passage', () => {
+    expect(headings).toEqual([
+      'h1 Making a map of 1.5 million homes feel instant',
+      'h2 Make the map respond faster',
+      'h3 Load only what’s on screen',
+      'h4 The problem',
+      'h4 What changed',
+      'h3 Cancel old requests',
+      'h4 The problem',
+      'h4 What changed',
+      'h4 See the difference',
+      'h3 The trade-off',
+      'h3 The outcome',
+      'h2 Group the pins',
+      'h3 The problem',
+      'h3 What changed',
+      'h3 The trade-off',
+      'h3 The outcome',
+    ])
+  })
+
+  it('lists its parts, with links, in place of the flow diagram', () => {
+    const list = body.slice(body.indexOf('<nav'), body.indexOf('</nav>'))
+    expect(list).toContain('>Two pieces of work on the same map</p>')
+    expect([...list.matchAll(/href="([^"]*)"/g)].map((match) => match[1])).toEqual([
+      '#part-1',
+      '#part-2',
+    ])
+    expect(body).not.toContain('On screen ·')
+    expect(body).not.toContain('Behind the scenes')
+  })
+
+  it('describes its pictures in order', () => {
+    expect([...body.matchAll(/role="img" aria-label="([^"]*)"/g)].map((match) => match[1])).toEqual([
+      '250 large blocks, one for each home',
+      '250 tiny marks, one for each pin, with a large block behind 24 of them',
+      'Before: a map with homes on only part of it, while five requests are still running',
+      'After: the same map with homes all across it, and no requests running',
+      'A map crowded with overlapping price pins',
+      'The same map with nearby pins grouped into numbered circles',
+    ])
+  })
+
+  it('gives every map its own ground', () => {
+    const ids = [...body.matchAll(/<pattern id="([^"]*)"/g)].map((match) => match[1])
+    expect(ids).toHaveLength(4)
+    expect(new Set(ids).size).toBe(4)
+    for (const id of ids) expect(body).toContain(`fill="url(#${id})"`)
+  })
+
+  it('offers nothing to press and ships no script', () => {
+    expect(mapSearch).not.toMatch(/<script(?![^>]*ld\+json|[^>]*entry-client)/)
+    expect(body).not.toContain('<button')
+    expect(body).not.toContain('Try it')
+    expect(body).not.toContain('Drag to move')
+    expect(body).not.toContain('pins on screen')
+  })
+})
+
 describe('the artist picker media', () => {
   const publicFile = (src: string) => path.join(srcDir, '../public', src)
-  const picture = study.parts[0].picture
-  if (picture.kind !== 'media') throw new Error('the first part should show the artist picker')
-  const { before, after } = picture
+  const [part] = study.parts
+  if (!('picture' in part) || part.picture.kind !== 'media') {
+    throw new Error('the first part should show the artist picker')
+  }
+  const { before, after } = part.picture
 
   it('downloads the clip only when someone presses play', () => {
     const video = caseStudy.match(/<video[^>]*>/)![0]

@@ -78,6 +78,11 @@
   letter-spacing: -0.04em;
 }
 
+.longFigures {
+  font-size: min(37px, 9.4vw);
+  white-space: nowrap;
+}
+
 .from,
 .arrow {
   font-size: 0.68em;
@@ -90,6 +95,39 @@
 
 .flow {
   margin: 32px var(--gutter) 0;
+}
+
+.partList {
+  margin: 28px var(--gutter) 0;
+}
+
+.partLinks {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: var(--ground-raised);
+  font-weight: 700;
+}
+
+.partLink:hover {
+  background: var(--surface);
+}
+
+.partNumber {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--accent);
 }
 
 .part {
@@ -184,6 +222,105 @@
   margin-top: 28px;
 }
 
+.step,
+.closing {
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--hairline);
+}
+
+.stepHeading {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.step > .columns {
+  margin-top: 16px;
+}
+
+.pair {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.panel,
+.mapFigure {
+  min-width: 0;
+  margin: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: var(--radius-card-sm);
+  background: var(--ground-raised);
+}
+
+.panel > figcaption {
+  display: grid;
+  margin-bottom: 14px;
+}
+
+.count {
+  margin-top: 4px;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.countText {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.pictureIntro {
+  margin-top: 24px;
+}
+
+.pictureIntro + .pair {
+  margin-top: 20px;
+}
+
+.mapFigure > figcaption {
+  margin-bottom: 10px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-grapefruit-pink);
+}
+
+.note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-tertiary);
+}
+
 @media (min-width: 768px) {
   .head {
     padding-top: 30px;
@@ -212,12 +349,31 @@
     padding: 20px 0 22px;
   }
 
-  .figures {
+  .figures,
+  .longFigures {
     font-size: 64px;
   }
 
   .flow {
     margin-top: 36px;
+  }
+
+  .partList {
+    margin-top: 32px;
+  }
+
+  .partLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stepHeading {
+    font-size: 25px;
+  }
+
+  .step,
+  .closing {
+    margin-top: 36px;
+    padding-top: 28px;
   }
 
   .part {
@@ -234,7 +390,8 @@
   }
 
   .columns,
-  .media {
+  .media,
+  .pair {
     grid-template-columns: 1fr 1fr;
     gap: 40px;
   }

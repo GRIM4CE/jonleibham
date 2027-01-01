@@ -10,9 +10,10 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The story of one piece of team work: the result, a diagram of the whole flow,',
-          'then a part for each piece of work, with the problem, what changed, the trade-off',
-          'and the outcome.',
+          'The story of one piece of team work: the result, a diagram of the whole flow or a',
+          'list of the parts, then a part for each piece of work, with the problem, what',
+          'changed, the trade-off and the outcome. A part can hold steps that share one',
+          'trade-off and one outcome.',
           '',
           'Unlike a project, a case study is a separate static page with its own address,',
           'title and description, so a shared link shows its own name.',
@@ -50,5 +51,14 @@ export const Desktop: Story = {
 }
 
 export const Phone: Story = {
+  globals: { viewport: { value: 'phone' } },
+}
+
+export const MapSearch: Story = {
+  args: { study: caseStudies[1] },
+}
+
+export const MapSearchPhone: Story = {
+  args: { study: caseStudies[1] },
   globals: { viewport: { value: 'phone' } },
 }
