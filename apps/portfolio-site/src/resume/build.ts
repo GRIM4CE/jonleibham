@@ -45,7 +45,7 @@ export type Bullet = {
 
 export type Summary = {
   id: string
-  kind: 'opening' | 'hook' | 'result' | 'fit' | 'proof' | 'company' | 'role'
+  kind: 'opening' | 'hook' | 'result' | 'intro' | 'fit' | 'proof' | 'company' | 'role'
   groups: string[]
   text: string
   workId?: string
@@ -58,7 +58,7 @@ export type Summary = {
 
 export const SITE_URL = 'https://jonleibham.com/'
 export const RESUME_PATH = '/data/resume.json'
-export const SLOTS = ['title', 'frameworks', 'framework']
+export const SLOTS = ['title', 'frameworks', 'framework', 'technologies']
 
 export const WRONG_SPELLINGS: [RegExp, string][] = [
   [/\bVue\.js\b|\bVue\s?2\b|\bVue3\b/, 'Vue 3 for Vue 3, Vue for older work'],
@@ -275,6 +275,10 @@ export function readSummaries(
     if (row?.requires.length) summary.requires = row.requires
     if (row?.headline) summary.headline = true
     summaries.push(summary)
+  }
+
+  for (const [name, line] of labelledItems(section(text, 'First sentence, same on every resume'))) {
+    summaries.push({ id: slug(name), kind: 'intro', groups: [], text: line })
   }
 
   const fitSection = section(text, 'Fit phrases, chosen per posting')
