@@ -47,6 +47,26 @@ title: Summaries
 | kite-speed (headline) | All five | The posting names React | [[Bullet bank/Cards/Fast kite\\|Fast kite]] |
 | kite-colors | All five | Any | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
 
+## Fit phrases, chosen per posting
+
+- **wind:** reads the **wind** before every launch
+- **string:** ties strings that hold
+
+| Fit phrase | Answers |
+| --- | --- |
+| wind | weather sense |
+| string | knots, rigging |
+
+## Top results, one or two per resume
+
+- **fast-and-painted:** Made the kite **twice as fast** and painted **every kite**
+- **painted:** Painted **every kite**
+
+| Top result | Requires | Cards |
+| --- | --- | --- |
+| fast-and-painted | React, Vue 3 | [[Bullet bank/Cards/Fast kite\\|Fast kite]], [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+| painted | Nothing | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+
 ## Kite Co
 
 **Company sentence, same on every resume:** Makes kites for windy towns.
@@ -229,6 +249,10 @@ describe('building the resume', () => {
       { id: 'hook-scale', kind: 'hook', groups: ['Senior Frontend', 'Full-Stack'], text: '{title} who has flown kites over whole counties.' },
       { id: 'result-kite-speed', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Made the kite twice as fast.', bulletId: 'fast-kite', requires: ['React'], headline: true },
       { id: 'result-kite-colors', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Painted every kite.', bulletId: 'painted-kite' },
+      { id: 'fit-wind', kind: 'fit', groups: [], text: 'reads the **wind** before every launch', asks: ['weather sense'] },
+      { id: 'fit-string', kind: 'fit', groups: [], text: 'ties strings that hold', asks: ['knots', 'rigging'] },
+      { id: 'proof-fast-and-painted', kind: 'proof', groups: [], text: 'Made the kite **twice as fast** and painted **every kite**', bulletIds: ['fast-kite', 'painted-kite'], requires: ['React', 'Vue 3'] },
+      { id: 'proof-painted', kind: 'proof', groups: [], text: 'Painted **every kite**', bulletIds: ['painted-kite'] },
       { id: 'company-kite-co', kind: 'company', groups: ['Senior Frontend', 'Full-Stack'], workId: 'kite-co', text: 'Makes kites for windy towns.' },
       { id: 'role-kite-co-senior-frontend', kind: 'role', groups: ['Senior Frontend'], workId: 'kite-co', text: 'Hired to lead the kite frontend [across Vue 3 and React apps].' },
       { id: 'role-kite-co-full-stack', kind: 'role', groups: ['Full-Stack'], workId: 'kite-co', text: 'Hired to lead the kite frontend and backend.' },
@@ -409,6 +433,31 @@ describe('the checks', () => {
   it('fails on an unknown slot', () => {
     const base = bank({ summaries: summaries.replace('{frameworks}', '{salary}') })
     expect(problems(buildResume(base, meta), 2026)).toContain('opening-senior-frontend uses an unknown slot {salary}')
+  })
+
+  it('fails on a top result whose bullet is not published', () => {
+    const base = bank({ summaries: summaries.replace('Cards/Painted kite\\|Painted kite]] |\n| painted', 'Cards/Secret kite\\|Secret kite]] |\n| painted') })
+    expect(problems(buildResume(base, meta), 2026)).toContain(
+      'proof-fast-and-painted points at a bullet that is not published: secret-kite',
+    )
+  })
+
+  it('fails on a top result with no bullet and a fit phrase with no answer', () => {
+    const base = bank({
+      summaries: summaries.replace('| painted | Nothing |', '| other | Nothing |').replace('| string | knots, rigging |\n', ''),
+    })
+    const found = problems(buildResume(base, meta), 2026)
+    expect(found).toContain('proof-painted stands on no bullet')
+    expect(found).toContain('fit-string answers nothing')
+  })
+
+  it('fails on bold marks outside the new pieces, and on an unclosed one inside them', () => {
+    const outside = bank({ summaries: summaries.replace('Makes kites for windy towns.', 'Makes **kites** for windy towns.') })
+    expect(problems(buildResume(outside, meta), 2026)).toContain(
+      'company-kite-co has bold marks, which only fit phrases and top results may carry',
+    )
+    const unclosed = bank({ summaries: summaries.replace('reads the **wind** before', 'reads the **wind before') })
+    expect(problems(buildResume(unclosed, meta), 2026)).toContain('fit-wind has an unclosed bold mark')
   })
 
   it('lists any field outside the fixed list', () => {
