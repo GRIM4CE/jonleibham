@@ -10,6 +10,16 @@ and the README. This is the only place these rules are written.
 2. Never make an approved claim stronger.
 3. Keep out what "Private details" in `CLAUDE.md` lists.
 
+## Before a case study ticket
+
+The owner agrees to each of these before the ticket is drafted:
+
+- the separate pieces of work,
+- the problem in each,
+- what the owner did, and whether it was frontend or backend,
+- the trade-off,
+- the outcome.
+
 ## How they are checked
 
 - A ticket that adds or changes a claim names its source.
