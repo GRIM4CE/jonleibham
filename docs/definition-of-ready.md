@@ -42,11 +42,14 @@ ticket in Backlog.
    path exists. `none` is fine when nothing applies.
 8. **Claims.** A change to what this repository says about the owner's work
    names the approved source of each claim, as `docs/content-rules.md` asks.
-9. **Static site.** Anything interactive is done in CSS, with no JavaScript, no
-   inline `style` and no hook or event handler in a component
+9. **Static site.** The page's main content needs no JavaScript. Tabs, filters
+   and navigation are done in CSS, with no inline `style` and no hook or event
+   handler in a component. A script only adds to a page: the ticket names the
+   page, and says what it shows without the script
    ([0001](adr/0001-static-prerender-zero-javascript.md),
    [0003](adr/0003-css-only-state.md),
-   [0004](adr/0004-tone-classes-instead-of-inline-styles.md)).
+   [0004](adr/0004-tone-classes-instead-of-inline-styles.md),
+   [0023](adr/0023-page-scripts.md)).
 10. **Records.** A decision that is costly to undo names the record it needs in
     `docs/adr/`.
 11. **Storybook.** A ticket that changes a component or a story lists

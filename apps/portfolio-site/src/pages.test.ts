@@ -128,7 +128,8 @@ describe('the case study page', () => {
 })
 
 describe('the map search page', () => {
-  const body = mapSearch.slice(mapSearch.indexOf('<main'), mapSearch.indexOf('</main>'))
+  const main = mapSearch.slice(mapSearch.indexOf('<main'), mapSearch.indexOf('</main>'))
+  const body = main.replace(/<template>.*?<\/template>/gs, '')
   const headings = [...body.matchAll(/<(h[1-4])[^>]*>([^<]*)<\/h[1-4]>/g)].map(
     ([, level, text]) => `${level} ${text}`,
   )
@@ -195,12 +196,27 @@ describe('the map search page', () => {
     for (const id of ids) expect(body).toContain(`fill="url(#${id})"`)
   })
 
-  it('offers nothing to press and ships no script', () => {
-    expect(mapSearch).not.toMatch(/<script(?![^>]*ld\+json|[^>]*entry-client)/)
+  it('shows nothing to press until its script runs', () => {
     expect(body).not.toContain('<button')
     expect(body).not.toContain('Try it')
     expect(body).not.toContain('Drag to move')
     expect(body).not.toContain('pins on screen')
+  })
+})
+
+describe('page scripts', () => {
+  it('runs on the map search page and nowhere else', () => {
+    expect(pages.filter(({ script }) => script).map(({ path, script }) => [path, script])).toEqual([
+      ['/work/map-search/', 'mapSearch'],
+    ])
+  })
+
+  it('leaves every page with only the script the shell brings', () => {
+    for (const { html } of pages) {
+      expect(html.match(/<script(?![^>]*ld\+json)[^>]*>/g)).toEqual([
+        '<script type="module" src="/src/entry-client.tsx">',
+      ])
+    }
   })
 })
 

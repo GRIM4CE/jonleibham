@@ -18,7 +18,7 @@ npm-workspaces monorepo for Jon Leibham's personal projects.
 
 Built with React 19, TypeScript and Vite.
 
-**The shipped site is static HTML and CSS with no JavaScript.** React is a build-time templating tool here, not a runtime dependency — see *Static generation* below.
+**The shipped site is static HTML and CSS.** React is a build-time templating tool here, not a runtime dependency — see *Static generation* below. A page may ship one script that adds to it, never one that holds its main content — see *Page scripts*.
 
 ## Commands
 
@@ -156,7 +156,9 @@ The hash is derived from the path relative to the Vite root, so moving a file
 across that boundary changes it — harmless when markup and stylesheet come from
 the same build, fatal when they do not.
 
-**Static generation:** `npm run build` runs three passes. Vite's client build emits the stylesheet (its entry, `src/entry-client.tsx`, mounts the app in `npm run dev` but in production exists only so Vite walks the component tree for CSS, and is deleted afterwards). Vite's SSR build compiles `src/entry-server.tsx`. Then `scripts/prerender.mjs` calls `renderToStaticMarkup`, injects the markup into `dist/index.html`, strips the module script, deletes the orphaned JS chunks, and fails the build if any script tag, inline style attribute, or inline event handler survives.
+**Static generation:** `npm run build` runs three passes. Vite's client build emits the stylesheet (its entry, `src/entry-client.tsx`, mounts the app in `npm run dev` but in production exists only so Vite walks the component tree for CSS, and is deleted afterwards). Vite's SSR build compiles `src/entry-server.tsx`. Then `scripts/prerender.mjs` calls `renderToStaticMarkup`, injects the markup into `dist/index.html`, strips the module script, deletes the orphaned JS chunks, builds the script of any page that names one, and fails the build if a page has any other script, lacks the one it names, or has an inline style attribute or inline event handler.
+
+**Page scripts** (`docs/adr/0023-page-scripts.md`): `script: '<name>'` on an entry in `src/pages.ts` ships `src/scripts/<name>/index.ts` on that page. Only `/work/map-search/` has one. It is plain TypeScript with no library and no React. The page must read in full without it, its words and controls wait in a `<template>`, and it swaps them in only once everything is ready. Its tests are `*.browser.test.ts` and run in Chromium.
 
 Consequences to keep in mind when editing:
 
@@ -178,7 +180,7 @@ Consequences to keep in mind when editing:
 - `packages/design-system/src/tokens.css` — palette, role tokens, geometry, type, motion, element reset
 - `apps/portfolio-site/src/App.module.css` — the app shell and the `:target` routing rules
 - `packages/design-system/src/tones.module.css` — tone/surface classes that replace inline CSS-var styles
-- `apps/portfolio-site/scripts/prerender.mjs` — static HTML generation and the zero-JS assertions
+- `apps/portfolio-site/scripts/prerender.mjs` — static HTML generation, page scripts, and the script and inline-style checks
 - `apps/portfolio-site/index.html` — page shell: SEO meta, Open Graph, Twitter cards, favicon/PWA
 - `amplify.yml` — both Amplify applications, keyed by `appRoot`, with their very different CSPs
 

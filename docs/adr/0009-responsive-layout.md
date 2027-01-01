@@ -2,6 +2,8 @@
 
 Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): the
 Work index has no number column, and Home has no "Latest" card.
+Superseded in part by [0023](0023-page-scripts.md): a page may ship
+a script, though the layout still uses none.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

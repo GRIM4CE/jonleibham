@@ -1,6 +1,7 @@
 # 0011 — Tooling configuration: lint, typecheck and test splits
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0023](0023-page-scripts.md): the portfolio's
+page scripts are tested in Chromium.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

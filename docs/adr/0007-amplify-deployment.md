@@ -1,6 +1,7 @@
 # 0007 — Amplify deployment: installs, caching and headers
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0023](0023-page-scripts.md): the portfolio
+ships a script on one page, under the same policy.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

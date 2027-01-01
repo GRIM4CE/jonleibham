@@ -34,3 +34,4 @@ old one `Superseded by NNNN`. Do not rewrite history in place.
 | [0020](0020-case-study-diagrams.md) | One flow diagram and one before and after figure for case studies |
 | [0021](0021-work-screen-groups.md) | Case studies and projects are separate groups on Work, with no numbers |
 | [0022](0022-map-search-case-study.md) | A case study can list its parts, hold steps, and recreate another product |
+| [0023](0023-page-scripts.md) | A script may add to a page, never hold its main content |

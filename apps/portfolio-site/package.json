@@ -24,6 +24,8 @@
   },
   "devDependencies": {
     "@storybook/react-vite": "^11.0.7",
+    "@vitest/browser-playwright": "^5.0.5",
+    "playwright": "1.66.1",
     "vitest": "^5.1.2"
   }
 }

@@ -2,6 +2,8 @@
 
 Status: Accepted. Superseded in part by [0019](0019-case-study-pages.md): case
 studies are separate pages.
+Superseded in part by [0023](0023-page-scripts.md): a page may ship
+a script, though no screen depends on one.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

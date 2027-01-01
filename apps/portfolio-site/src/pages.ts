@@ -8,6 +8,11 @@ export interface Page {
   path: string
   element: ReactElement
   head?: PageHead
+  script?: string
+}
+
+const scripts: Record<string, string | undefined> = {
+  '/work/map-search/': 'mapSearch',
 }
 
 export const pages: Page[] = [
@@ -15,6 +20,7 @@ export const pages: Page[] = [
   ...caseStudies.map((study) => ({
     path: study.href,
     element: createElement(CaseStudyPage, { study }),
+    script: scripts[study.href],
     head: {
       path: study.href,
       title: `${study.title} | Jon Leibham`,

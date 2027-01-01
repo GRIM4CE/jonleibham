@@ -2,6 +2,8 @@
 
 Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): no
 row or screen is numbered, and the filter covers only the projects.
+Superseded in part by [0023](0023-page-scripts.md): a page may ship
+a script, though tabs and filters still use none.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

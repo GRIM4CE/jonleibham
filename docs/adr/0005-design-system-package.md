@@ -1,6 +1,7 @@
 # 0005 — Design-system package boundaries and component conventions
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0023](0023-page-scripts.md): the site may ship
+a script, though this package still ships none.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

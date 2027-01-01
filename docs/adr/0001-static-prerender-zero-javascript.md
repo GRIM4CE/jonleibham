@@ -1,6 +1,7 @@
 # 0001 — Prerender to static HTML and ship no JavaScript
 
-Status: Accepted
+Status: Accepted. Superseded in part by [0023](0023-page-scripts.md): a page may ship
+a script that adds to it, and `prerender.mjs` allows the one it names.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context
