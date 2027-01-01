@@ -47,6 +47,10 @@ title: Summaries
 | kite-speed (headline) | All five | The posting names React | [[Bullet bank/Cards/Fast kite\\|Fast kite]] |
 | kite-colors | All five | Any | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
 
+## First sentence, same on every resume
+
+- **intro:** {title} who flies kites, skilled in {technologies}.
+
 ## Fit phrases, chosen per posting
 
 - **wind:** reads the **wind** before every launch
@@ -249,6 +253,7 @@ describe('building the resume', () => {
       { id: 'hook-scale', kind: 'hook', groups: ['Senior Frontend', 'Full-Stack'], text: '{title} who has flown kites over whole counties.' },
       { id: 'result-kite-speed', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Made the kite twice as fast.', bulletId: 'fast-kite', requires: ['React'], headline: true },
       { id: 'result-kite-colors', kind: 'result', groups: ['Senior Frontend', 'Full-Stack'], text: 'Painted every kite.', bulletId: 'painted-kite' },
+      { id: 'intro', kind: 'intro', groups: [], text: '{title} who flies kites, skilled in {technologies}.' },
       { id: 'fit-wind', kind: 'fit', groups: [], text: 'reads the **wind** before every launch', asks: ['weather sense'] },
       { id: 'fit-string', kind: 'fit', groups: [], text: 'ties strings that hold', asks: ['knots', 'rigging'] },
       { id: 'proof-fast-and-painted', kind: 'proof', groups: [], text: 'Made the kite **twice as fast** and painted **every kite**', bulletIds: ['fast-kite', 'painted-kite'], requires: ['React', 'Vue 3'] },

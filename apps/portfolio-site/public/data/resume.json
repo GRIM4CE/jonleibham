@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "lastModified": "2027-01-01"
   },
   "basics": {
@@ -1390,6 +1390,12 @@
       "bulletId": "search-api-service"
     },
     {
+      "id": "intro",
+      "kind": "intro",
+      "groups": [],
+      "text": "{title} with 10+ years building customer-facing products, skilled in {technologies}."
+    },
+    {
       "id": "fit-product-and-design",
       "kind": "fit",
       "groups": [],
@@ -1546,7 +1552,7 @@
       "id": "proof-purchase-flow",
       "kind": "proof",
       "groups": [],
-      "text": "Led the frontend for a purchase flow rework that **doubled conversion from 3.5% to 7%** and raised **average order value 40%+**",
+      "text": "Led the frontend for a purchase flow rework that doubled conversion from 3.5% to 7% and raised average order value 40%+",
       "bulletIds": [
         "video-artist-feed",
         "pre-cart-add-ons"
@@ -1556,7 +1562,7 @@
       "id": "proof-refunds",
       "kind": "proof",
       "groups": [],
-      "text": "Cut **refund requests about 80%** with a direct chat between customers and artists",
+      "text": "Cut refund requests about 80% with a direct chat between customers and artists",
       "bulletIds": [
         "lyric-feedback-chat"
       ]
@@ -1565,7 +1571,7 @@
       "id": "proof-site-rebuild-and-speed",
       "kind": "proof",
       "groups": [],
-      "text": "Rebuilt a national site with **105M+ annual visits** in React as one of two developers and cut its page load from **2 seconds to half a second**",
+      "text": "Rebuilt a national site with 105M+ annual visits in **React** as one of two developers and cut its page load from 2 seconds to half a second",
       "bulletIds": [
         "react-migration",
         "page-speed"
@@ -1578,7 +1584,7 @@
       "id": "proof-site-rebuild-and-search",
       "kind": "proof",
       "groups": [],
-      "text": "Rebuilt a national site with **105M+ annual visits** in React as one of two developers, and was the **only engineer** on the Node.js service behind its search",
+      "text": "Rebuilt a national site with 105M+ annual visits in **React** as one of two developers, and was the only engineer on the **Node.js** service behind its search",
       "bulletIds": [
         "react-migration",
         "search-api-service"
@@ -1592,7 +1598,7 @@
       "id": "proof-graphql-and-search",
       "kind": "proof",
       "groups": [],
-      "text": "Built the **GraphQL layer joining 5+ backend services** and the Node.js search APIs that ended mismatched data between web, mobile and CRM",
+      "text": "Built the **GraphQL** layer joining 5+ backend services and the **Node.js** search APIs that ended mismatched data between web, mobile and CRM",
       "bulletIds": [
         "graphql-layer",
         "search-api-service"
@@ -1605,7 +1611,7 @@
       "id": "proof-app-merge-and-design-system",
       "kind": "proof",
       "groups": [],
-      "text": "Merged **8 apps into 4** with zero downtime and created the **design system** every product rebuild shipped on",
+      "text": "Merged 8 apps into 4 with zero downtime and created the **design system** every product rebuild shipped on",
       "bulletIds": [
         "app-consolidation",
         "design-system"
@@ -1615,7 +1621,7 @@
       "id": "proof-shared-design-system",
       "kind": "proof",
       "groups": [],
-      "text": "Built a design system adopted by **15+ engineers** across separate teams",
+      "text": "Built a **design system** adopted by 15+ engineers across separate teams",
       "bulletIds": [
         "shared-design-system"
       ]
@@ -1624,7 +1630,7 @@
       "id": "proof-error-volume",
       "kind": "proof",
       "groups": [],
-      "text": "Cut frontend **error volume 85%**, making alerts trustworthy again",
+      "text": "Cut frontend error volume 85%, making alerts trustworthy again",
       "bulletIds": [
         "frontend-error-noise-cut"
       ]
