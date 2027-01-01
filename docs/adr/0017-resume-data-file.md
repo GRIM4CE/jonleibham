@@ -29,7 +29,7 @@ site.
     Since 1.2.0 it also holds the pieces the top of a resume is put together
     from for each posting: one first sentence (`kind: intro`), fit phrases (`kind: fit`, with the `asks` each
     answers) and top results (`kind: proof`, with the `bulletIds` each stands
-    on). Only fit phrases and top results may mark words for bold, with `**`. The older
+    on, and `asks` where a marked keyword is not a technology). Only fit phrases and top results may mark words for bold, with `**`. The older
     kinds stay until the job-search app stops reading them.
   - `x-oneLine` marks an earlier role shown as a single line.
 - **Ids live on the cards.** Each card's `id` is written once into its notes

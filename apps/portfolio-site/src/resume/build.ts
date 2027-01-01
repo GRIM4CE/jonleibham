@@ -295,11 +295,15 @@ export function readSummaries(
 
   const proofSection = section(text, 'Top results, one or two per resume')
   const proofRows = new Map(
-    tableRows(proofSection).map(([name, requires, cards]) => [name, { requires, cards }]),
+    tableRows(proofSection).map(([name, requires, asks, cards]) => [
+      name,
+      { requires, asks, cards },
+    ]),
   )
   for (const [name, line] of labelledItems(proofSection)) {
     const row = proofRows.get(name)
     const requires = commaList(row?.requires)
+    const asks = commaList(row?.asks)
     const summary: Summary = {
       id: `proof-${slug(name)}`,
       kind: 'proof',
@@ -309,6 +313,7 @@ export function readSummaries(
         (card) => cardIds.get(card[1]) ?? slug(card[1]),
       ),
     }
+    if (asks.length) summary.asks = asks
     if (requires.length) summary.requires = requires
     summaries.push(summary)
   }
