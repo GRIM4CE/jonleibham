@@ -189,36 +189,7 @@ function StoryPicture({ picture, heading }: { picture: Picture; heading: Heading
     )
   }
 
-  if (picture.kind === 'maps') {
-    return (
-      <>
-        {picture.intro && (
-          <div className={styles.pictureIntro}>
-            <Passage title={picture.intro.title} text={[picture.intro.text]} heading={heading} />
-          </div>
-        )}
-        <div className={styles.pair}>
-          {picture.maps.map(({ caption, label, view, status }) => (
-            <figure key={caption} className={styles.mapFigure}>
-              <figcaption className={styles.label}>{caption}</figcaption>
-              <HomeMap view={view} label={label} />
-              {status && (
-                <p className={styles.status}>
-                  {status.text}
-                  <span className={styles.dots} aria-hidden="true">
-                    {Array.from({ length: status.requests }, (_, dot) => (
-                      <span key={dot} className={styles.dot} />
-                    ))}
-                  </span>
-                </p>
-              )}
-            </figure>
-          ))}
-        </div>
-        {picture.note && <p className={styles.note}>{picture.note}</p>}
-      </>
-    )
-  }
+  if (picture.kind === 'maps') return <MapPicture picture={picture} heading={heading} />
 
   const { before, after } = picture
   return (
@@ -249,6 +220,80 @@ function StoryPicture({ picture, heading }: { picture: Picture; heading: Heading
           playsInline
         />
       </figure>
+    </div>
+  )
+}
+
+interface MapPictureProps {
+  picture: Extract<Picture, { kind: 'maps' }>
+  heading: Heading
+}
+
+function MapPicture({ picture, heading }: MapPictureProps) {
+  return (
+    <div className={styles.mapPicture} data-map-picture={picture.action}>
+      {picture.intro && (
+        <div className={styles.pictureIntro} data-still-intro="">
+          <Passage title={picture.intro.title} text={[picture.intro.text]} heading={heading} />
+        </div>
+      )}
+      <div className={styles.pair} data-map-pair="">
+        {picture.maps.map(({ caption, label, liveLabel, view, status }) => (
+          <figure key={caption} className={styles.mapFigure}>
+            <figcaption className={styles.label}>{caption}</figcaption>
+            <div className={styles.mapFrame} data-map-frame={view.id}>
+              <HomeMap view={view} label={label} liveLabel={liveLabel} />
+            </div>
+            {status && (
+              <p className={styles.status} data-still-status="">
+                {status.text}
+                <span className={styles.dots} aria-hidden="true">
+                  {Array.from({ length: status.requests }, (_, dot) => (
+                    <span key={dot} className={styles.dot} />
+                  ))}
+                </span>
+              </p>
+            )}
+          </figure>
+        ))}
+      </div>
+      {picture.note && <p className={styles.note}>{picture.note}</p>}
+      <template>
+        <div className={styles.pictureIntro} data-live-intro="">
+          <Passage title={picture.live.title} text={[picture.live.text]} heading={heading} />
+          <div className={styles.controls}>
+            {picture.action === 'move' ? (
+              <Button type="button" data-move-fast="">
+                {picture.live.button}
+              </Button>
+            ) : (
+              <>
+                <Button type="button" className={styles.zoom} data-zoom-in="">
+                  {picture.live.zoomIn}
+                </Button>
+                <Button type="button" variant="outline" className={styles.zoom} data-zoom-out="">
+                  {picture.live.zoomOut}
+                </Button>
+              </>
+            )}
+            <span>{picture.live.aside}</span>
+          </div>
+          <span className="sr-only" aria-live="polite" aria-atomic="true" data-live-message="" />
+        </div>
+        <p className={`${styles.status} ${styles.liveStatus}`} data-live-status="">
+          <span data-live-text="" />
+          {picture.action === 'move' && (
+            <span className={styles.dots} aria-hidden="true" data-live-dots="">
+              <span className={styles.dot} data-live-dot="" />
+            </span>
+          )}
+        </p>
+        {picture.action === 'move' && (
+          <span className={styles.hint} aria-hidden="true" data-live-hint="">
+            {picture.live.hint}
+          </span>
+        )}
+      </template>
     </div>
   )
 }

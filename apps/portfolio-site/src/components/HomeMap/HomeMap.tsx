@@ -18,13 +18,20 @@ const streetNames = [
 export interface HomeMapProps {
   view: MapView
   label: string
+  liveLabel: string
 }
 
-export function HomeMap({ view, label }: HomeMapProps) {
+export function HomeMap({ view, label, liveLabel }: HomeMapProps) {
   const ground = `map-${view.id}`
 
   return (
-    <svg className={styles.map} role="img" aria-label={label}>
+    <svg
+      className={styles.map}
+      role="img"
+      aria-label={label}
+      data-map={view.id}
+      data-live-label={liveLabel}
+    >
       <g aria-hidden="true">
         <defs>
           <pattern
@@ -56,22 +63,27 @@ export function HomeMap({ view, label }: HomeMapProps) {
             ))}
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill={`url(#${ground})`} />
-        {view.pins.map(([left, top, text]) => (
-          <svg key={`${left} ${top}`} className={styles.place} x={`${left}%`} y={`${top}%`}>
-            {typeof text === 'number' ? (
+        <rect className={styles.ground} width="100%" height="100%" fill={`url(#${ground})`} />
+        <g data-pins="">
+          {view.pins.map(([left, top, text]) => (
+            <svg
+              key={`${left} ${top}`}
+              className={styles.place}
+              x={`${left}%`}
+              y={`${top}%`}
+              data-pin={typeof text === 'number' ? 'group' : 'price'}
+            >
               <g className={styles.pin}>
-                <circle r="13" />
-                <text className={styles.count}>{text}</text>
+                {typeof text === 'number' ? (
+                  <circle r="13" />
+                ) : (
+                  <rect x="-18" y="-9" width="36" height="18" rx="5" />
+                )}
+                <text className={typeof text === 'number' ? styles.count : undefined}>{text}</text>
               </g>
-            ) : (
-              <g className={styles.pin}>
-                <rect x="-18" y="-9" width="36" height="18" rx="5" />
-                <text>{text}</text>
-              </g>
-            )}
-          </svg>
-        ))}
+            </svg>
+          ))}
+        </g>
       </g>
     </svg>
   )

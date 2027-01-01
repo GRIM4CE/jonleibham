@@ -12,8 +12,15 @@ interface Media {
 interface MapSide {
   caption: string
   label: string
+  liveLabel: string
   view: MapView
   status?: { text: string; requests: number }
+}
+
+interface LiveMaps {
+  title: string
+  text: string
+  aside: string
 }
 
 interface BlocksSide {
@@ -27,12 +34,15 @@ export type Picture =
   | { kind: 'media'; before: Media; after: Media & { poster: string } }
   | { kind: 'diagram'; diagram: BeforeAfterProps }
   | { kind: 'blocks'; before: BlocksSide; after: BlocksSide }
-  | {
+  | ({
       kind: 'maps'
       intro?: { title: string; text: string }
       maps: [MapSide, MapSide]
       note?: string
-    }
+    } & (
+      | { action: 'move'; live: LiveMaps & { button: string; hint: string } }
+      | { action: 'zoom'; live: LiveMaps & { zoomIn: string; zoomOut: string } }
+    ))
 
 export interface Story {
   problem: string[]
@@ -262,15 +272,24 @@ export const caseStudies: CaseStudy[] = [
             ],
             picture: {
               kind: 'maps',
+              action: 'move',
               intro: {
                 title: 'See the difference',
                 text: 'Here is the same moment on both maps, just after five quick moves.',
+              },
+              live: {
+                title: 'Try it',
+                text: 'Move the map a few times in a row and watch the homes. Both maps move together, so you can compare.',
+                button: 'Move fast 5 times',
+                aside: 'or drag either map yourself',
+                hint: '↔ Drag to move',
               },
               maps: [
                 {
                   caption: 'Before: homes keep jumping',
                   label:
                     'Before: a map with homes on only part of it, while five requests are still running',
+                  liveLabel: 'Before map. Drag it or use the arrow keys.',
                   view: piledUpMap,
                   status: { text: '5 requests running', requests: 5 },
                 },
@@ -278,6 +297,7 @@ export const caseStudies: CaseStudy[] = [
                   caption: 'After: homes change once',
                   label:
                     'After: the same map with homes all across it, and no requests running',
+                  liveLabel: 'After map. Drag it or use the arrow keys.',
                   view: settledMap,
                   status: { text: 'The homes changed once', requests: 0 },
                 },
@@ -303,15 +323,25 @@ export const caseStudies: CaseStudy[] = [
         ],
         picture: {
           kind: 'maps',
+          action: 'zoom',
+          live: {
+            title: 'Try it',
+            text: 'Zoom in and out. Both maps zoom together.',
+            zoomIn: 'Zoom in',
+            zoomOut: 'Zoom out',
+            aside: 'and watch the groups open and close',
+          },
           maps: [
             {
               caption: 'Every pin',
               label: 'A map crowded with overlapping price pins',
+              liveLabel: 'A map with a price pin for every home',
               view: everyPinMap,
             },
             {
               caption: 'Grouped',
               label: 'The same map with nearby pins grouped into numbered circles',
+              liveLabel: 'The same map with nearby pins grouped into numbered circles',
               view: groupedMap,
             },
           ],

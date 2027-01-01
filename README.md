@@ -6,19 +6,21 @@ The site is for recruiters, hiring managers and engineers on an interview panel.
 
 ![The portfolio's Overview screen at desktop width](docs/images/home.png)
 
-## No JavaScript ships
+## Static pages, and one script
 
-React and TypeScript are used only at build time. The deployed site is HTML and CSS, with no script for the browser to run. The tabs, filters and the collapsible list are hidden radio buttons and checkboxes styled with CSS, and each screen is a URL hash shown with `:target`.
+React is used only at build time. The deployed site is HTML and CSS, and everything it has to say is there without a script. The tabs, filters and the collapsible list are hidden radio buttons and checkboxes styled with CSS, and each screen is a URL hash shown with `:target`.
+
+A script may add to a page, never hold its main content. One page has one: the [map search case study](https://jonleibham.com/work/map-search/), where it turns still maps into ones a reader can drag and zoom. It is plain TypeScript with no library, in [`src/scripts/`](apps/portfolio-site/src/scripts).
 
 `npm run build` runs three passes:
 
 1. Vite's client build writes the page shell and the stylesheet.
 2. Vite's server build compiles the app for rendering in Node.
-3. [`scripts/prerender.mjs`](apps/portfolio-site/scripts/prerender.mjs) renders every screen to static markup, puts it in the shell, and deletes the script tag and the JavaScript chunk it pointed to.
+3. [`scripts/prerender.mjs`](apps/portfolio-site/scripts/prerender.mjs) renders every screen to static markup, puts it in the shell, and deletes the script tag and the JavaScript chunk it pointed to. It builds the script of a page that names one and adds it to that page.
 
-Then the same script checks the finished page. The build fails if an executable `<script>` tag, an inline `style` attribute or an inline event handler is left. Under the site's Content Security Policy, inline styles and handlers would silently do nothing in production, so the build catches them before they ship. The shared component library has its own test, `modules.test.ts`, that rejects React hooks, event handlers and inline styles in its source.
+Then the same script checks the finished page. The build fails if a page has a script it does not name in [`pages.ts`](apps/portfolio-site/src/pages.ts), lacks the one it names, or has an inline `style` attribute or an inline event handler. Under the site's Content Security Policy, inline styles and handlers would silently do nothing in production, so the build catches them before they ship. The shared component library has its own test, `modules.test.ts`, that rejects React hooks, event handlers and inline styles in its source.
 
-Why, and what it costs: [0001](docs/adr/0001-static-prerender-zero-javascript.md), [0002](docs/adr/0002-target-routing-and-data-attribute-hooks.md), [0003](docs/adr/0003-css-only-state.md) and [0004](docs/adr/0004-tone-classes-instead-of-inline-styles.md).
+Why, and what it costs: [0001](docs/adr/0001-static-prerender-zero-javascript.md), [0002](docs/adr/0002-target-routing-and-data-attribute-hooks.md), [0003](docs/adr/0003-css-only-state.md), [0004](docs/adr/0004-tone-classes-instead-of-inline-styles.md) and [0023](docs/adr/0023-page-scripts.md).
 
 ## Workspaces
 
