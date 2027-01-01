@@ -66,10 +66,10 @@ title: Summaries
 - **fast-and-painted:** Made the kite **twice as fast** and painted **every kite**
 - **painted:** Painted **every kite**
 
-| Top result | Requires | Cards |
-| --- | --- | --- |
-| fast-and-painted | React, Vue 3 | [[Bullet bank/Cards/Fast kite\\|Fast kite]], [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
-| painted | Nothing | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+| Top result | Requires | Answers | Cards |
+| --- | --- | --- | --- |
+| fast-and-painted | React, Vue 3 | Nothing | [[Bullet bank/Cards/Fast kite\\|Fast kite]], [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+| painted | Nothing | paint sense | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
 
 ## Kite Co
 
@@ -257,7 +257,7 @@ describe('building the resume', () => {
       { id: 'fit-wind', kind: 'fit', groups: [], text: 'reads the **wind** before every launch', asks: ['weather sense'] },
       { id: 'fit-string', kind: 'fit', groups: [], text: 'ties strings that hold', asks: ['knots', 'rigging'] },
       { id: 'proof-fast-and-painted', kind: 'proof', groups: [], text: 'Made the kite **twice as fast** and painted **every kite**', bulletIds: ['fast-kite', 'painted-kite'], requires: ['React', 'Vue 3'] },
-      { id: 'proof-painted', kind: 'proof', groups: [], text: 'Painted **every kite**', bulletIds: ['painted-kite'] },
+      { id: 'proof-painted', kind: 'proof', groups: [], text: 'Painted **every kite**', bulletIds: ['painted-kite'], asks: ['paint sense'] },
       { id: 'company-kite-co', kind: 'company', groups: ['Senior Frontend', 'Full-Stack'], workId: 'kite-co', text: 'Makes kites for windy towns.' },
       { id: 'role-kite-co-senior-frontend', kind: 'role', groups: ['Senior Frontend'], workId: 'kite-co', text: 'Hired to lead the kite frontend [across Vue 3 and React apps].' },
       { id: 'role-kite-co-full-stack', kind: 'role', groups: ['Full-Stack'], workId: 'kite-co', text: 'Hired to lead the kite frontend and backend.' },

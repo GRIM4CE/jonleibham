@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "lastModified": "2027-01-01"
   },
   "basics": {
@@ -1615,6 +1615,9 @@
       "bulletIds": [
         "app-consolidation",
         "design-system"
+      ],
+      "asks": [
+        "design systems and component libraries"
       ]
     },
     {
@@ -1624,6 +1627,9 @@
       "text": "Built a **design system** adopted by 15+ engineers across separate teams",
       "bulletIds": [
         "shared-design-system"
+      ],
+      "asks": [
+        "design systems and component libraries"
       ]
     },
     {
