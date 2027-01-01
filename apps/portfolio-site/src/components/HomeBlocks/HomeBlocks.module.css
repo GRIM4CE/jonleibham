@@ -1,0 +1,30 @@
+.blocks {
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 3px;
+  height: 150px;
+}
+
+.blocks > i {
+  display: grid;
+  place-items: center;
+  border-radius: 2px;
+}
+
+.full > i,
+.split > i:nth-child(-n + 24) {
+  background: var(--tint);
+}
+
+.split > i::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #8f93c4;
+}
+
+.split > i:nth-child(-n + 24)::after {
+  background: var(--text-secondary);
+}

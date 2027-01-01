@@ -2,6 +2,8 @@
 
 Status: Accepted. Superseded in part by [0021](0021-work-screen-groups.md): no
 project is featured, the index is not numbered, and Home has no "Latest" card.
+Superseded in part by [0022](0022-map-search-case-study.md): a picture that recreates
+another product may use its colors, shadows and centered labels.
 Recorded: 2026-11-30, from comments that previously lived in the code
 
 ## Context

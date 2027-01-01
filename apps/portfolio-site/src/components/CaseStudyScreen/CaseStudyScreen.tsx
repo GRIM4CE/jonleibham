@@ -1,10 +1,11 @@
 import { BeforeAfter, Button, FlowDiagram, Icon } from '@jonleibham/design-system'
-import type { CaseStudy } from '../../data/caseStudies'
+import type { CaseStudy, Picture, Story } from '../../data/caseStudies'
+import { HomeBlocks } from '../HomeBlocks'
+import { HomeMap } from '../HomeMap'
 import styles from './CaseStudyScreen.module.css'
 
 export function CaseStudyScreen({ study }: { study: CaseStudy }) {
   const { flow, parts } = study
-  const { hiddenWork, visibleWork } = flow
 
   return (
     <section className={styles.screen} aria-label={study.title}>
@@ -36,7 +37,7 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
 
       <dl className={styles.result}>
         <dt className={styles.label}>{study.result.label}</dt>
-        <dd className={styles.figures}>
+        <dd className={`${styles.figures} ${study.result.to.length > 6 ? styles.longFigures : ''}`.trim()}>
           <span className={styles.from}>{study.result.from}</span>
           <span className={styles.arrow} aria-hidden="true">
             →
@@ -46,48 +47,41 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
         </dd>
       </dl>
 
-      <FlowDiagram
-        className={styles.flow}
-        title={flow.title}
-        steps={flow.steps}
-        hiddenWork={{
-          throughStep: hiddenWork.throughStep,
-          title: parts[hiddenWork.part - 1].title,
-          text: hiddenWork.text,
-          href: `#part-${hiddenWork.part}`,
-        }}
-        visibleWork={{
-          step: visibleWork.step,
-          title: parts[visibleWork.part - 1].title,
-          text: visibleWork.text,
-          href: `#part-${visibleWork.part}`,
-        }}
-      />
+      {flow ? <FlowOverview flow={flow} parts={parts} /> : <PartList study={study} />}
 
       {parts.map((part, index) => {
         const number = index + 1
+        const hasSteps = 'steps' in part
         return (
           <section key={part.title} id={`part-${number}`} className={styles.part}>
             <p className={styles.number}>
               {number} of {parts.length}
             </p>
             <h2 className={styles.heading}>{part.title}</h2>
-            {number === visibleWork.part && (
+            {number === flow?.visibleWork.part && (
               <p className={`${styles.where} ${styles.onScreen}`}>
-                On screen · step {visibleWork.step} of {flow.steps.length}
+                On screen · step {flow.visibleWork.step} of {flow.steps.length}
               </p>
             )}
-            {number === hiddenWork.part && (
+            {number === flow?.hiddenWork.part && (
               <p className={styles.where}>
-                Behind the scenes · steps 1 to {hiddenWork.throughStep} of {flow.steps.length}
+                Behind the scenes · steps 1 to {flow.hiddenWork.throughStep} of {flow.steps.length}
               </p>
             )}
-            <div className={styles.columns}>
-              <Passage title="The problem" text={part.problem} />
-              <Passage title="What changed" text={part.changed} />
-            </div>
-            <PartPicture picture={part.picture} />
-            <div className={styles.columns}>
+            {hasSteps ? (
+              <>
+                <p className={styles.text}>{part.intro}</p>
+                {part.steps.map((step) => (
+                  <div key={step.title} className={styles.step}>
+                    <h3 className={styles.stepHeading}>{step.title}</h3>
+                    <StoryPassages story={step} heading="h4" />
+                  </div>
+                ))}
+              </>
+            ) : (
+              <StoryPassages story={part} heading="h3" />
+            )}
+            <div className={`${styles.columns} ${hasSteps ? styles.closing : ''}`.trim()}>
               <Passage title="The trade-off" text={part.tradeOff} />
               <Passage title="The outcome" text={part.outcome} />
             </div>
@@ -98,10 +92,72 @@ export function CaseStudyScreen({ study }: { study: CaseStudy }) {
   )
 }
 
-function Passage({ title, text }: { title: string; text: string[] }) {
+function FlowOverview({ flow, parts }: { flow: NonNullable<CaseStudy['flow']>; parts: CaseStudy['parts'] }) {
+  const { hiddenWork, visibleWork } = flow
+  return (
+    <FlowDiagram
+      className={styles.flow}
+      title={flow.title}
+      steps={flow.steps}
+      hiddenWork={{
+        throughStep: hiddenWork.throughStep,
+        title: parts[hiddenWork.part - 1].title,
+        text: hiddenWork.text,
+        href: `#part-${hiddenWork.part}`,
+      }}
+      visibleWork={{
+        step: visibleWork.step,
+        title: parts[visibleWork.part - 1].title,
+        text: visibleWork.text,
+        href: `#part-${visibleWork.part}`,
+      }}
+    />
+  )
+}
+
+function PartList({ study }: { study: CaseStudy }) {
+  return (
+    <nav className={styles.partList} aria-labelledby="parts-title">
+      <p id="parts-title" className={styles.label}>
+        {study.partsTitle}
+      </p>
+      <ol className={styles.partLinks}>
+        {study.parts.map((part, index) => (
+          <li key={part.title}>
+            <a className={styles.partLink} href={`#part-${index + 1}`}>
+              <span className={styles.partNumber}>{index + 1}</span> {part.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+type Heading = 'h3' | 'h4'
+
+function StoryPassages({ story, heading }: { story: Story; heading: Heading }) {
+  return (
+    <>
+      <div className={styles.columns}>
+        <Passage title="The problem" text={story.problem} heading={heading} />
+        <Passage title="What changed" text={story.changed} heading={heading} />
+      </div>
+      <StoryPicture picture={story.picture} heading={heading} />
+    </>
+  )
+}
+
+interface PassageProps {
+  title: string
+  text: string[]
+  heading?: Heading
+}
+
+function Passage({ title, text, heading: Heading = 'h3' }: PassageProps) {
   return (
     <div>
-      <h3 className={styles.subheading}>{title}</h3>
+      <Heading className={styles.subheading}>{title}</Heading>
       {text.map((paragraph) => (
         <p key={paragraph} className={styles.text}>
           {paragraph}
@@ -111,9 +167,57 @@ function Passage({ title, text }: { title: string; text: string[] }) {
   )
 }
 
-function PartPicture({ picture }: { picture: CaseStudy['parts'][number]['picture'] }) {
+function StoryPicture({ picture, heading }: { picture: Picture; heading: Heading }) {
   if (picture.kind === 'diagram') {
     return <BeforeAfter className={styles.diagram} {...picture.diagram} />
+  }
+
+  if (picture.kind === 'blocks') {
+    return (
+      <div className={styles.pair}>
+        {(['before', 'after'] as const).map((side) => (
+          <figure key={side} className={styles.panel}>
+            <figcaption>
+              <span className={styles.label}>{picture[side].caption}</span>
+              <span className={styles.count}>{picture[side].count}</span>
+              <span className={styles.countText}>{picture[side].text}</span>
+            </figcaption>
+            <HomeBlocks data={side === 'before' ? 'full' : 'split'} label={picture[side].label} />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+
+  if (picture.kind === 'maps') {
+    return (
+      <>
+        {picture.intro && (
+          <div className={styles.pictureIntro}>
+            <Passage title={picture.intro.title} text={[picture.intro.text]} heading={heading} />
+          </div>
+        )}
+        <div className={styles.pair}>
+          {picture.maps.map(({ caption, label, view, status }) => (
+            <figure key={caption} className={styles.mapFigure}>
+              <figcaption className={styles.label}>{caption}</figcaption>
+              <HomeMap view={view} label={label} />
+              {status && (
+                <p className={styles.status}>
+                  {status.text}
+                  <span className={styles.dots} aria-hidden="true">
+                    {Array.from({ length: status.requests }, (_, dot) => (
+                      <span key={dot} className={styles.dot} />
+                    ))}
+                  </span>
+                </p>
+              )}
+            </figure>
+          ))}
+        </div>
+        {picture.note && <p className={styles.note}>{picture.note}</p>}
+      </>
+    )
   }
 
   const { before, after } = picture

@@ -1,4 +1,5 @@
 import type { BeforeAfterProps } from '@jonleibham/design-system'
+import { everyPinMap, groupedMap, piledUpMap, settledMap, type MapView } from './mapSearchMaps'
 import type { IndexItem } from './projects'
 
 interface Media {
@@ -8,33 +9,60 @@ interface Media {
   height: number
 }
 
-type Picture =
+interface MapSide {
+  caption: string
+  label: string
+  view: MapView
+  status?: { text: string; requests: number }
+}
+
+interface BlocksSide {
+  caption: string
+  label: string
+  count: string
+  text: string
+}
+
+export type Picture =
   | { kind: 'media'; before: Media; after: Media & { poster: string } }
   | { kind: 'diagram'; diagram: BeforeAfterProps }
+  | { kind: 'blocks'; before: BlocksSide; after: BlocksSide }
+  | {
+      kind: 'maps'
+      intro?: { title: string; text: string }
+      maps: [MapSide, MapSide]
+      note?: string
+    }
 
-interface CaseStudyPart {
-  title: string
+export interface Story {
   problem: string[]
   changed: string[]
   picture: Picture
-  tradeOff: string[]
-  outcome: string[]
 }
 
-export interface CaseStudy extends IndexItem {
+type CaseStudyPart = {
+  title: string
+  tradeOff: string[]
+  outcome: string[]
+} & (Story | { intro: string; steps: (Story & { title: string })[] })
+
+interface Flow {
+  title: string
+  steps: string[]
+  hiddenWork: { part: number; throughStep: number; text: string }
+  visibleWork: { part: number; step: number; text: string }
+}
+
+type Overview = { flow: Flow; partsTitle?: never } | { flow?: never; partsTitle: string }
+
+export type CaseStudy = IndexItem & {
   href: string
   kind: string
   client: string
   intro: string[]
   result: { label: string; from: string; to: string }
-  flow: {
-    title: string
-    steps: string[]
-    hiddenWork: { part: number; throughStep: number; text: string }
-    visibleWork: { part: number; step: number; text: string }
-  }
   parts: CaseStudyPart[]
-}
+} & Overview
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -172,6 +200,128 @@ export const caseStudies: CaseStudy[] = [
           'Support got fewer requests about broken songs, and conversion improved.',
           'Stories stay safe as the product changes, and customers can pick up where they left off on another device.',
           'The logic lives in one place instead of two.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'map-search',
+    href: '/work/map-search/',
+    kind: 'Case study',
+    title: 'Making a map of 1.5 million homes feel instant',
+    year: '2021',
+    client: 'RE/MAX',
+    blurb:
+      'I redesigned how a home search map loaded its data, cutting each update from 1.5s to under 400ms.',
+    stackLine: ['Google Maps', 'Vue', 'React'],
+    categories: ['product'],
+    accent: 'grape',
+    intro: [
+      'Home shoppers on the RE/MAX site mostly searched by moving a map. I redesigned how that map loaded its data, cutting each update from 1.5s to under 400ms.',
+      'I also built the listing cards and the grid beside the map, and later rebuilt the map search in React.',
+    ],
+    result: { label: 'Each map update', from: '1.5s', to: 'under 400ms' },
+    partsTitle: 'Two pieces of work on the same map',
+    parts: [
+      {
+        title: 'Make the map respond faster',
+        intro:
+          'I made two changes that worked together: each move loads less, and only the latest move counts.',
+        steps: [
+          {
+            title: 'Load only what’s on screen',
+            problem: [
+              'Each time someone moved the map, it asked for the full details of every home in view, up to 250 at once. New pins took a second or more to show up, so the map always felt a step behind.',
+            ],
+            changed: [
+              'A pin needs far less than a listing card, so I came up with a way to split the data and planned it with the backend team, who changed the API. Pins got only a price, a location and an ID. Cards beside the map got fuller details, for about 24 homes. Clicking a pin fetched the details for that one home.',
+            ],
+            picture: {
+              kind: 'blocks',
+              before: {
+                caption: 'Before',
+                count: '250',
+                text: 'homes loaded with full details, every move',
+                label: '250 large blocks, one for each home',
+              },
+              after: {
+                caption: 'After',
+                count: 'About 24',
+                text: 'homes loaded with fuller details, plus 250 tiny pins',
+                label: '250 tiny marks, one for each pin, with a large block behind 24 of them',
+              },
+            },
+          },
+          {
+            title: 'Cancel old requests',
+            problem: [
+              'Keep moving the map and the requests piled up. Ten could be running at once, eating up server resources and adding cost. The map also showed each answer as it came back, whichever was first, so the homes kept jumping until the last one landed. If an older answer landed last, the map could even be left showing the wrong homes.',
+            ],
+            changed: [
+              'I added a signal that cancels the earlier requests as soon as someone moves the map again. Now the homes change once.',
+            ],
+            picture: {
+              kind: 'maps',
+              intro: {
+                title: 'See the difference',
+                text: 'Here is the same moment on both maps, just after five quick moves.',
+              },
+              maps: [
+                {
+                  caption: 'Before: homes keep jumping',
+                  label:
+                    'Before: a map with homes on only part of it, while five requests are still running',
+                  view: piledUpMap,
+                  status: { text: '5 requests running', requests: 5 },
+                },
+                {
+                  caption: 'After: homes change once',
+                  label:
+                    'After: the same map with homes all across it, and no requests running',
+                  view: settledMap,
+                  status: { text: 'The homes changed once', requests: 0 },
+                },
+              ],
+              note: 'Recreated from memory, with made-up homes.',
+            },
+          },
+        ],
+        tradeOff: [
+          'Before, the details for every home were already loaded, so a card opened right away. With the split, clicking a pin made a small request first, which added a short wait.',
+          'I thought that was the right trade. Everyone who moves the map feels a slow map. Only someone interested in a home clicks its pin, and a short wait matters less to them.',
+        ],
+        outcome: [
+          'Together, the two changes cut each map update from 1.5s to under 400ms.',
+          'Shoppers could keep moving the map, and it kept up with them.',
+        ],
+      },
+      {
+        title: 'Group the pins',
+        problem: ['With more than 250 pins, the map looked chaotic.'],
+        changed: [
+          'A teammate and I grouped the ones that sat close together and changed what the map showed as people zoomed in.',
+        ],
+        picture: {
+          kind: 'maps',
+          maps: [
+            {
+              caption: 'Every pin',
+              label: 'A map crowded with overlapping price pins',
+              view: everyPinMap,
+            },
+            {
+              caption: 'Grouped',
+              label: 'The same map with nearby pins grouped into numbered circles',
+              view: groupedMap,
+            },
+          ],
+        },
+        tradeOff: [
+          'A circle shows how many homes are there, but not their prices. Shoppers had to zoom in to see those.',
+          'We thought a map people could read was worth the extra step.',
+        ],
+        outcome: [
+          'The map stayed readable with hundreds of homes in view, and prices appeared as people zoomed in.',
         ],
       },
     ],

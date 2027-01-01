@@ -11,4 +11,5 @@
 
 - [Portfolio](https://jonleibham.com/): work, career and contact.
 - [Rebuilding how people buy a song](https://jonleibham.com/work/purchase-flow/): a case study. Songfinch customers order a custom song from a real artist. I drove a rebuild of how they buy one, and it doubled conversion from 3.5% to 7%.
+- [Making a map of 1.5 million homes feel instant](https://jonleibham.com/work/map-search/): a case study. Home shoppers on the RE/MAX site mostly searched by moving a map. I redesigned how that map loaded its data, cutting each update from 1.5s to under 400ms.
 - [Storybook](https://storybook.jonleibham.com/): the design system's components.
