@@ -26,6 +26,11 @@ site.
     same bullets as plain sentences.
   - `x-summaries`: the opening lines, hooks, results, and each job's company
     and role sentences, with their groups and `{slots}`.
+    Since 1.2.0 it also holds the pieces the top of a resume is put together
+    from for each posting: fit phrases (`kind: fit`, with the `asks` each
+    answers) and top results (`kind: proof`, with the `bulletIds` each stands
+    on). Only these two kinds may mark words for bold, with `**`. The older
+    kinds stay until the job-search app stops reading them.
   - `x-oneLine` marks an earlier role shown as a single line.
 - **Ids live on the cards.** Each card's `id` is written once into its notes
   and never derived from its file name again, so a rename keeps the id the

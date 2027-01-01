@@ -45,11 +45,13 @@ export type Bullet = {
 
 export type Summary = {
   id: string
-  kind: 'opening' | 'hook' | 'result' | 'company' | 'role'
+  kind: 'opening' | 'hook' | 'result' | 'fit' | 'proof' | 'company' | 'role'
   groups: string[]
   text: string
   workId?: string
   bulletId?: string
+  bulletIds?: string[]
+  asks?: string[]
   requires?: string[]
   headline?: boolean
 }
@@ -124,6 +126,26 @@ function listItems(text: string): string[] {
 function labelled(item: string): [string, string] | undefined {
   const match = item.match(/^\*\*(.+?):\*\*\s*(.+)$/)
   return match ? [match[1].trim(), match[2].trim()] : undefined
+}
+
+function labelledItems(text: string): [string, string][] {
+  return listItems(text)
+    .map(labelled)
+    .filter((item) => item !== undefined)
+}
+
+function tableRows(text: string): string[][] {
+  return [...text.matchAll(/^\|(.+)\|$/gm)]
+    .map((row) => row[1].split(/(?<!\\)\|/).map((cell) => cell.trim()))
+    .filter((cells) => !cells.every((cell) => /^-+$/.test(cell)))
+    .slice(1)
+}
+
+function commaList(cell: string | undefined): string[] {
+  return (cell ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter((item) => item !== '' && item !== 'Nothing')
 }
 
 function asString(value: string | string[] | undefined): string | undefined {
@@ -252,6 +274,38 @@ export function readSummaries(
     if (bulletId) summary.bulletId = bulletId
     if (row?.requires.length) summary.requires = row.requires
     if (row?.headline) summary.headline = true
+    summaries.push(summary)
+  }
+
+  const fitSection = section(text, 'Fit phrases, chosen per posting')
+  const answers = new Map(tableRows(fitSection).map(([name, asks]) => [name, commaList(asks)]))
+  for (const [name, line] of labelledItems(fitSection)) {
+    summaries.push({
+      id: `fit-${slug(name)}`,
+      kind: 'fit',
+      groups: [],
+      text: line,
+      asks: answers.get(name) ?? [],
+    })
+  }
+
+  const proofSection = section(text, 'Top results, one or two per resume')
+  const proofRows = new Map(
+    tableRows(proofSection).map(([name, requires, cards]) => [name, { requires, cards }]),
+  )
+  for (const [name, line] of labelledItems(proofSection)) {
+    const row = proofRows.get(name)
+    const requires = commaList(row?.requires)
+    const summary: Summary = {
+      id: `proof-${slug(name)}`,
+      kind: 'proof',
+      groups: [],
+      text: line,
+      bulletIds: [...(row?.cards ?? '').matchAll(/\[\[Bullet bank\/Cards\/([^\\|\]]+)/g)].map(
+        (card) => cardIds.get(card[1]) ?? slug(card[1]),
+      ),
+    }
+    if (requires.length) summary.requires = requires
     summaries.push(summary)
   }
 
@@ -416,7 +470,18 @@ export const FIELDS: Record<string, string[]> = {
   'education[]': ['institution', 'area', 'studyType', 'x-location'],
   'skills[]': ['name', 'keywords'],
   'x-bullets[]': ['id', 'year', 'text', 'technology', 'skills', 'canLead', 'notWith'],
-  'x-summaries[]': ['id', 'kind', 'groups', 'text', 'workId', 'bulletId', 'requires', 'headline'],
+  'x-summaries[]': [
+    'id',
+    'kind',
+    'groups',
+    'text',
+    'workId',
+    'bulletId',
+    'bulletIds',
+    'asks',
+    'requires',
+    'headline',
+  ],
 }
 
 export function fieldPaths(value: unknown, path = ''): string[] {
@@ -499,6 +564,18 @@ export function problems(resume: Resume, currentYear: number): string[] {
     }
     if (summary.bulletId && !seen.has(summary.bulletId)) {
       found.push(`${summary.id} points at a bullet that is not published: ${summary.bulletId}`)
+    }
+    for (const id of summary.bulletIds ?? []) {
+      if (!seen.has(id)) found.push(`${summary.id} points at a bullet that is not published: ${id}`)
+    }
+    const pieced = summary.kind === 'fit' || summary.kind === 'proof'
+    if (summary.kind === 'fit' && !summary.asks?.length) found.push(`${summary.id} answers nothing`)
+    if (summary.kind === 'proof' && !summary.bulletIds?.length) found.push(`${summary.id} stands on no bullet`)
+    if (!pieced && summary.text.includes('**')) {
+      found.push(`${summary.id} has bold marks, which only fit phrases and top results may carry`)
+    }
+    if (pieced && (summary.text.match(/\*\*/g) ?? []).length % 2 !== 0) {
+      found.push(`${summary.id} has an unclosed bold mark`)
     }
   }
   for (const text of strings(resume)) {
