@@ -41,7 +41,7 @@ npm ci
 npx playwright install chromium
 ```
 
-The Storybook tests run in a real Chromium, which the second command downloads.
+The Storybook tests and some of the portfolio's run in a real Chromium, which the second command downloads.
 
 | Command | What it does |
 | --- | --- |
