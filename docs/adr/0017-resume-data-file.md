@@ -31,6 +31,13 @@ site.
     answers) and top results (`kind: proof`, with the `bulletIds` each stands
     on, and `asks` where a marked keyword is not a technology). Only fit phrases and top results may mark words for bold, with `**`. The older
     kinds stay until the job-search app stops reading them.
+    Since 1.3.0 a top result is read from its card, not from a list of its
+    own, so the wording sits beside the bullet it came from and is changed in
+    one place. Each stands on one bullet and its id is `proof-` plus that
+    bullet's id. `backup: true` marks a line to use only when the first picks
+    fall short, and `sameAsBullet: true` marks a line that is the bullet
+    itself, which a resume shows in one place only. The order of the entries
+    is strongest first and breaks ties.
   - `x-oneLine` marks an earlier role shown as a single line.
 - **Ids live on the cards.** Each card's `id` is written once into its notes
   and never derived from its file name again, so a rename keeps the id the
