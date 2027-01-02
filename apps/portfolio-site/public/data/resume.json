@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "meta": {
     "canonical": "https://jonleibham.com/data/resume.json",
-    "version": "1.2.2",
-    "lastModified": "2027-01-01"
+    "version": "1.3.0",
+    "lastModified": "2027-01-02"
   },
   "basics": {
     "name": "Jon Leibham",
@@ -41,7 +41,7 @@
         "Drove a purchase flow rebuild that doubled conversion from 3.5% to 7%, shaping the product plan, defining data contracts with backend engineers and building the swipeable video feed in Vue 3 where customers chose their artist.",
         "Proposed and led moving the purchase flow's state from localStorage to the Rails backend, protecting sales and support time by ending stale-data bugs that could erase personal stories some customers spent hours writing.",
         "Rebuilt the user experience of artist search and profiles, using introductory videos and reviews to show real artists, not AI, made each custom song, raising pick-to-order conversion on those pages from 45% to 52%.",
-        "Modernized a ten-year-old product by merging 8 apps on separate stacks into 4 on Vue 3, using feature flags to switch over with zero downtime and letting any engineer ship anywhere in the product.",
+        "Modernized a decade-old product with no downtime, consolidating 8 apps on different frameworks into a TypeScript monorepo of Vue 3 apps and replacing a shared Rails bundle with a separate build for each.",
         "Shaped product direction with customer data, steadily expanding tracking of how people chose artists in Segment and Amplitude and driving the investment in artist profiles as customers moved to them from recommendations.",
         "Created the design system in Vue 3 behind every product rebuild, replacing a patchwork of competing styles with one library of reusable components and design tokens for designers and engineers.",
         "Architected and built a landing-page platform from scratch as its only dedicated engineer using Nuxt 3 and Contentful, letting marketing publish its own pages and run server-side A/B tests.",
@@ -126,9 +126,10 @@
         {
           "id": "app-consolidation",
           "year": 2026,
-          "text": "Modernized a ten-year-old product by merging 8 apps on separate stacks into 4 [on Vue 3], using feature flags to switch over with zero downtime and letting any engineer ship anywhere in the product.",
+          "text": "Modernized a decade-old product with no downtime, consolidating 8 apps on different frameworks into a TypeScript monorepo of Vue 3 apps and replacing a shared Rails bundle with a separate build for each.",
           "technology": [
             "Vue 3",
+            "TypeScript",
             "Vue",
             "React",
             "Ruby on Rails"
@@ -1549,82 +1550,80 @@
       ]
     },
     {
-      "id": "proof-purchase-flow",
+      "id": "proof-video-artist-feed",
       "kind": "proof",
       "groups": [],
-      "text": "Led the frontend for a purchase flow rework that doubled conversion from 3.5% to 7% and raised average order value 40%+",
+      "text": "Led the frontend of a purchase flow rebuild that doubled conversion from 3.5% to 7%, replacing a grid of still photos with a swipeable video feed where customers met the artist they chose.",
       "bulletIds": [
-        "video-artist-feed",
+        "video-artist-feed"
+      ]
+    },
+    {
+      "id": "proof-pre-cart-add-ons",
+      "kind": "proof",
+      "groups": [],
+      "text": "Built a guided add-on flow ahead of the cart that put rarely found extras in front of every buyer, raising average order value 40%+.",
+      "bulletIds": [
         "pre-cart-add-ons"
       ]
     },
     {
-      "id": "proof-refunds",
+      "id": "proof-lyric-feedback-chat",
       "kind": "proof",
       "groups": [],
-      "text": "Cut refund requests about 80% with a direct chat between customers and artists",
+      "text": "Replaced a hard-to-find feedback tool with a direct chat between customers and artists, taking the company out of the middle and leading to about 80% fewer refund requests.",
       "bulletIds": [
         "lyric-feedback-chat"
       ]
     },
     {
-      "id": "proof-site-rebuild-and-speed",
+      "id": "proof-react-migration",
       "kind": "proof",
       "groups": [],
-      "text": "Rebuilt a national site with 105M+ annual visits in **React** as one of two developers and cut its page load from 2 seconds to half a second",
+      "text": "Led the move of remax.com, a site with 105M+ annual visits, to React and Next.js as its main developer, rebuilding its server-side rendering and server-side API calls to put newly merged U.S. and Canadian teams on one stack.",
       "bulletIds": [
-        "react-migration",
-        "page-speed"
+        "react-migration"
       ],
       "requires": [
         "React"
       ]
     },
     {
-      "id": "proof-site-rebuild-and-search",
+      "id": "proof-page-speed",
       "kind": "proof",
       "groups": [],
-      "text": "Rebuilt a national site with 105M+ annual visits in **React** as one of two developers, and was the only engineer on the **Node.js** service behind its search",
+      "text": "Traced slow pages on a site with 1.7M daily page views to a CMS query and rewrote it to load only what each page needed, cutting page load from 2 seconds to half a second.",
       "bulletIds": [
-        "react-migration",
-        "search-api-service"
-      ],
-      "requires": [
-        "React",
-        "Node.js"
+        "page-speed"
       ]
     },
     {
-      "id": "proof-graphql-and-search",
+      "id": "proof-app-consolidation",
       "kind": "proof",
       "groups": [],
-      "text": "Built the **GraphQL** layer joining 5+ backend services and the **Node.js** search APIs that ended mismatched data between web, mobile and CRM",
+      "text": "Modernized a decade-old product with no downtime, consolidating 8 apps on different frameworks into a TypeScript monorepo of Vue 3 apps and replacing a shared Rails bundle with a separate build for each.",
       "bulletIds": [
-        "graphql-layer",
-        "search-api-service"
+        "app-consolidation"
+      ],
+      "sameAsBullet": true
+    },
+    {
+      "id": "proof-graphql-layer",
+      "kind": "proof",
+      "groups": [],
+      "text": "Designed and built a federated Apollo GraphQL backend for frontend that joined 5+ services into one source of listing data for three teams, keeping their apps in sync and MLS compliant.",
+      "bulletIds": [
+        "graphql-layer"
       ],
       "requires": [
         "GraphQL"
       ]
     },
     {
-      "id": "proof-app-merge-and-design-system",
-      "kind": "proof",
-      "groups": [],
-      "text": "Merged 8 apps into 4 with zero downtime and created the **design system** every product rebuild shipped on",
-      "bulletIds": [
-        "app-consolidation",
-        "design-system"
-      ],
-      "asks": [
-        "design systems and component libraries"
-      ]
-    },
-    {
       "id": "proof-shared-design-system",
       "kind": "proof",
       "groups": [],
-      "text": "Built a **design system** adopted by 15+ engineers across separate teams",
+      "text": "Pitched and built a shared design system and led its adoption by 15+ engineers across separate teams, later letting a new commercial app ship as a theme with no rework. Originally built in Vue, then rebuilt in React.",
       "bulletIds": [
         "shared-design-system"
       ],
@@ -1633,13 +1632,42 @@
       ]
     },
     {
-      "id": "proof-error-volume",
+      "id": "proof-ai-coding-workflows",
       "kind": "proof",
       "groups": [],
-      "text": "Cut frontend error volume 85%, making alerts trustworthy again",
+      "text": "Built project standards into custom lint rules, CLAUDE.md instructions and shared Claude Code skills, reducing legacy patterns and hallucinations in generated code and making AI reliable enough for other engineers to build features with.",
+      "bulletIds": [
+        "ai-coding-workflows"
+      ],
+      "asks": [
+        "ai-assisted development"
+      ],
+      "sameAsBullet": true
+    },
+    {
+      "id": "proof-frontend-error-noise-cut",
+      "kind": "proof",
+      "groups": [],
+      "text": "Initiated an overhaul of frontend observability in Sentry, giving each app its own error stream, validating the loudest errors and filtering out noise, cutting error volume 85% and making alerts trustworthy again.",
       "bulletIds": [
         "frontend-error-noise-cut"
-      ]
+      ],
+      "backup": true,
+      "sameAsBullet": true
+    },
+    {
+      "id": "proof-search-api-service",
+      "kind": "proof",
+      "groups": [],
+      "text": "Took over a NestJS API service on Node.js as its sole engineer, writing the agent, team and office search APIs that replaced each app's own Elasticsearch queries, ending the mismatched data between web, mobile and CRM.",
+      "bulletIds": [
+        "search-api-service"
+      ],
+      "requires": [
+        "Node.js"
+      ],
+      "backup": true,
+      "sameAsBullet": true
     },
     {
       "id": "company-songfinch",

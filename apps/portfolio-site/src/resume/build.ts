@@ -2,6 +2,14 @@ import { profile } from '../data/profile.ts'
 
 export type Frontmatter = Record<string, string | string[]>
 
+export type TopLine = {
+  text: string
+  backup: boolean
+  sameAsBullet: boolean
+  requires: string[]
+  asks: string[]
+}
+
 export type Card = {
   title: string
   id: string
@@ -12,6 +20,7 @@ export type Card = {
   skills: string[]
   notWith: string[]
   text: string
+  topLine?: TopLine
 }
 
 export type Job = {
@@ -54,6 +63,8 @@ export type Summary = {
   asks?: string[]
   requires?: string[]
   headline?: boolean
+  backup?: boolean
+  sameAsBullet?: boolean
 }
 
 export const SITE_URL = 'https://jonleibham.com/'
@@ -156,16 +167,45 @@ function asList(value: string | string[] | undefined): string[] {
   return Array.isArray(value) ? value : []
 }
 
-export function readCard(title: string, text: string): Card {
-  const fm = parseFrontmatter(text)
-  const wording = section(text, 'Wording')
+function firstParagraph(text: string): string | undefined {
+  return text
     .split('\n')
     .map((line) => line.trim())
     .find(Boolean)
+}
+
+function readTopLine(title: string, text: string, fm: Frontmatter, wording: string): TopLine | undefined {
+  const mark = asString(fm.top_line)
+  if (mark === undefined) return undefined
+  if (mark !== 'yes' && mark !== 'backup') {
+    throw new Error(`${title} has a top_line that is neither yes nor backup: ${mark}`)
+  }
+  const source = asString(fm.top_wording)
+  if (source !== undefined && source !== 'bullet') {
+    throw new Error(`${title} has a top_wording that is not bullet: ${source}`)
+  }
+  const own = firstParagraph(section(text, 'Top line')) ?? ''
+  const line = source === 'bullet' ? plain(wording) : own
+  if (line === '' || /^[-*]/.test(line)) {
+    throw new Error(`${title} is marked as a top line but has no wording for it`)
+  }
+  return {
+    text: line,
+    backup: mark === 'backup',
+    sameAsBullet: source === 'bullet',
+    requires: asList(fm.top_requires),
+    asks: asList(fm.top_asks),
+  }
+}
+
+export function readCard(title: string, text: string): Card {
+  const fm = parseFrontmatter(text)
+  const wording = firstParagraph(section(text, 'Wording'))
   const year = asString(fm.year)
   if (fm.not_with !== undefined && !Array.isArray(fm.not_with)) {
     throw new Error(`${title} has a not_with that is not a list`)
   }
+  const topLine = readTopLine(title, text, fm, wording ?? '')
   return {
     title,
     id: asString(fm.id) ?? '',
@@ -176,6 +216,7 @@ export function readCard(title: string, text: string): Card {
     skills: asList(fm.skills),
     notWith: asList(fm.not_with),
     text: wording ?? '',
+    ...(topLine === undefined ? {} : { topLine }),
   }
 }
 
@@ -236,9 +277,10 @@ export function readEarlier(text: string) {
 
 export function readSummaries(
   text: string,
-  cardIds: Map<string, string>,
+  cards: Map<string, Card>,
   workIds: Map<string, string>,
 ): Summary[] {
+  const cardIds = new Map([...cards.values()].map((card) => [card.title, card.id]))
   const openings = listItems(section(text, 'Opening lines, one per group'))
     .map(labelled)
     .filter((item) => item !== undefined)
@@ -293,28 +335,30 @@ export function readSummaries(
     })
   }
 
-  const proofSection = section(text, 'Top results, one or two per resume')
-  const proofRows = new Map(
-    tableRows(proofSection).map(([name, requires, asks, cards]) => [
-      name,
-      { requires, asks, cards },
-    ]),
+  const ranked = listItems(section(text, 'Top lines, strongest first')).map(
+    (item) => item.match(/\[\[Bullet bank\/Cards\/([^\\|\]]+)/)?.[1] ?? item,
   )
-  for (const [name, line] of labelledItems(proofSection)) {
-    const row = proofRows.get(name)
-    const requires = commaList(row?.requires)
-    const asks = commaList(row?.asks)
+  for (const card of cards.values()) {
+    if (card.topLine && !ranked.includes(card.title)) {
+      throw new Error(`${card.title} has a top line but is not in the order list`)
+    }
+  }
+  for (const title of ranked) {
+    const card = cards.get(title)
+    if (!card) throw new Error(`The order list names a card that does not exist: ${title}`)
+    const line = card.topLine
+    if (!line) throw new Error(`The order list names a card with no top line: ${title}`)
     const summary: Summary = {
-      id: `proof-${slug(name)}`,
+      id: `proof-${card.id}`,
       kind: 'proof',
       groups: [],
-      text: line,
-      bulletIds: [...(row?.cards ?? '').matchAll(/\[\[Bullet bank\/Cards\/([^\\|\]]+)/g)].map(
-        (card) => cardIds.get(card[1]) ?? slug(card[1]),
-      ),
+      text: line.text,
+      bulletIds: [card.id],
     }
-    if (asks.length) summary.asks = asks
-    if (requires.length) summary.requires = requires
+    if (line.asks.length) summary.asks = line.asks
+    if (line.requires.length) summary.requires = line.requires
+    if (line.backup) summary.backup = true
+    if (line.sameAsBullet) summary.sameAsBullet = true
     summaries.push(summary)
   }
 
@@ -415,7 +459,6 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
     .filter((job) => job.employer)
     .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? ''))
   const workIds = new Map(employed.map((job) => [job.employer ?? '', slug(job.employer ?? '')]))
-  const cardIds = new Map([...cards.values()].map((card) => [card.title, card.id]))
   const pairs = readPairs([...cards.values()])
   const notWith = (card: Card) => pairs.get(card.id) ?? []
 
@@ -452,7 +495,7 @@ export function buildResume(bank: Bank, meta: { version: string; lastModified: s
     projects,
     education: readEducation(bank.education),
     skills: readSkills(bank.skills),
-    'x-summaries': readSummaries(bank.summaries, cardIds, workIds),
+    'x-summaries': readSummaries(bank.summaries, cards, workIds),
   }
 }
 
@@ -490,6 +533,8 @@ export const FIELDS: Record<string, string[]> = {
     'asks',
     'requires',
     'headline',
+    'backup',
+    'sameAsBullet',
   ],
 }
 

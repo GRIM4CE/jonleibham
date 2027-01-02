@@ -13,8 +13,9 @@ import {
   type Resume,
 } from './build.ts'
 
-function card(fields: string, wording: string) {
-  return `---\ntitle: x\n${fields}\n---\n\n# x\n\n## Wording\n\n${wording}\n\n## My part\n\nPrivate story.\n`
+function card(fields: string, wording: string, topLine?: string) {
+  const top = topLine === undefined ? '' : `## Top line\n\n${topLine}\n\n- Private reason.\n\n`
+  return `---\ntitle: x\n${fields}\n---\n\n# x\n\n## Wording\n\n${wording}\n\n${top}## My part\n\nPrivate story.\n`
 }
 
 function job(fields: string, cards: string[]) {
@@ -61,15 +62,12 @@ title: Summaries
 | wind | weather sense |
 | string | knots, rigging |
 
-## Top results, one or two per resume
+## Top lines, strongest first
 
-- **fast-and-painted:** Made the kite **twice as fast** and painted **every kite**
-- **painted:** Painted **every kite**
+The wording is on each card.
 
-| Top result | Requires | Answers | Cards |
-| --- | --- | --- | --- |
-| fast-and-painted | React, Vue 3 | Nothing | [[Bullet bank/Cards/Fast kite\\|Fast kite]], [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
-| painted | Nothing | paint sense | [[Bullet bank/Cards/Painted kite\\|Painted kite]] |
+- [[Bullet bank/Cards/Fast kite|Fast kite]]
+- [[Bullet bank/Cards/Painted kite|Painted kite]]
 
 ## Kite Co
 
@@ -91,15 +89,17 @@ function bank(overrides: Partial<Bank> = {}): Bank {
       {
         name: 'Fast kite',
         text: card(
-          'id: fast-kite\nyear: 2025\ntechnology: [React, Vue 3]\nskills: [aerodynamics]\ncan_lead: yes\npublish: yes\nverified: no',
+          'id: fast-kite\nyear: 2025\ntechnology: [React, Vue 3]\nskills: [aerodynamics]\ncan_lead: yes\npublish: yes\ntop_line: yes\ntop_requires: [React, Vue 3]\nverified: no',
           'Made the kite twice as fast [in React | in Vue 3], winning the [county] fair.',
+          'Made the kite **twice as fast** by trimming its tail. It won the county fair.',
         ),
       },
       {
         name: 'Painted kite',
         text: card(
-          'id: painted-kite\ntechnology: [Sass/SCSS]\nskills: []\ncan_lead: no\npublish: yes',
+          'id: painted-kite\ntechnology: [Sass/SCSS]\nskills: []\ncan_lead: no\npublish: yes\ntop_line: backup\ntop_wording: bullet\ntop_asks: [paint sense]',
           'Painted every kite.',
+          'The same line as Wording.',
         ),
       },
       {
@@ -256,8 +256,8 @@ describe('building the resume', () => {
       { id: 'intro', kind: 'intro', groups: [], text: '{title} who flies kites, skilled in {technologies}.' },
       { id: 'fit-wind', kind: 'fit', groups: [], text: 'reads the **wind** before every launch', asks: ['weather sense'] },
       { id: 'fit-string', kind: 'fit', groups: [], text: 'ties strings that hold', asks: ['knots', 'rigging'] },
-      { id: 'proof-fast-and-painted', kind: 'proof', groups: [], text: 'Made the kite **twice as fast** and painted **every kite**', bulletIds: ['fast-kite', 'painted-kite'], requires: ['React', 'Vue 3'] },
-      { id: 'proof-painted', kind: 'proof', groups: [], text: 'Painted **every kite**', bulletIds: ['painted-kite'], asks: ['paint sense'] },
+      { id: 'proof-fast-kite', kind: 'proof', groups: [], text: 'Made the kite **twice as fast** by trimming its tail. It won the county fair.', bulletIds: ['fast-kite'], requires: ['React', 'Vue 3'] },
+      { id: 'proof-painted-kite', kind: 'proof', groups: [], text: 'Painted every kite.', bulletIds: ['painted-kite'], asks: ['paint sense'], backup: true, sameAsBullet: true },
       { id: 'company-kite-co', kind: 'company', groups: ['Senior Frontend', 'Full-Stack'], workId: 'kite-co', text: 'Makes kites for windy towns.' },
       { id: 'role-kite-co-senior-frontend', kind: 'role', groups: ['Senior Frontend'], workId: 'kite-co', text: 'Hired to lead the kite frontend [across Vue 3 and React apps].' },
       { id: 'role-kite-co-full-stack', kind: 'role', groups: ['Full-Stack'], workId: 'kite-co', text: 'Hired to lead the kite frontend and backend.' },
@@ -440,20 +440,56 @@ describe('the checks', () => {
     expect(problems(buildResume(base, meta), 2026)).toContain('opening-senior-frontend uses an unknown slot {salary}')
   })
 
-  it('fails on a top result whose bullet is not published', () => {
-    const base = bank({ summaries: summaries.replace('Cards/Painted kite\\|Painted kite]] |\n| painted', 'Cards/Secret kite\\|Secret kite]] |\n| painted') })
+  it('fails on a top line whose bullet is not published', () => {
+    const base = bank({ summaries: summaries.replace('- [[Bullet bank/Cards/Painted kite|Painted kite]]', '- [[Bullet bank/Cards/Painted kite|Painted kite]]\n- [[Bullet bank/Cards/Secret kite|Secret kite]]') })
+    base.cards = base.cards.map((entry) =>
+      entry.name === 'Secret kite' ? { ...entry, text: entry.text.replace('publish: hold', 'publish: hold\ntop_line: yes\ntop_wording: bullet') } : entry,
+    )
     expect(problems(buildResume(base, meta), 2026)).toContain(
-      'proof-fast-and-painted points at a bullet that is not published: secret-kite',
+      'proof-secret-kite points at a bullet that is not published: secret-kite',
     )
   })
 
-  it('fails on a top result with no bullet and a fit phrase with no answer', () => {
-    const base = bank({
-      summaries: summaries.replace('| painted | Nothing |', '| other | Nothing |').replace('| string | knots, rigging |\n', ''),
+  it('fails on a fit phrase with no answer', () => {
+    const base = bank({ summaries: summaries.replace('| string | knots, rigging |\n', '') })
+    expect(problems(buildResume(base, meta), 2026)).toContain('fit-string answers nothing')
+  })
+
+  it('refuses a top line that the order list and its card do not agree on', () => {
+    const unlisted = bank({ summaries: summaries.replace('- [[Bullet bank/Cards/Painted kite|Painted kite]]\n', '') })
+    expect(() => buildResume(unlisted, meta)).toThrow('Painted kite has a top line but is not in the order list')
+    const unmarked = bank({ summaries: summaries.replace('- [[Bullet bank/Cards/Painted kite|Painted kite]]', '- [[Bullet bank/Cards/Painted kite|Painted kite]]\n- [[Bullet bank/Cards/Garden kite|Garden kite]]') })
+    expect(() => buildResume(unmarked, meta)).toThrow('The order list names a card with no top line: Garden kite')
+    const missing = bank({ summaries: summaries.replace('Cards/Painted kite|Painted kite]]', 'Cards/Lost kite|Lost kite]]') })
+    expect(() => buildResume(missing, meta)).toThrow('Painted kite has a top line but is not in the order list')
+  })
+
+  it('refuses a top line mark it cannot read', () => {
+    const fields = 'id: odd-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes'
+    expect(() => readCard('Odd kite', card(`${fields}\ntop_line: maybe`, 'Did it.', 'Did it well.'))).toThrow(
+      'Odd kite has a top_line that is neither yes nor backup: maybe',
+    )
+    expect(() => readCard('Odd kite', card(`${fields}\ntop_line: yes\ntop_wording: summary`, 'Did it.'))).toThrow(
+      'Odd kite has a top_wording that is not bullet: summary',
+    )
+    expect(() => readCard('Odd kite', card(`${fields}\ntop_line: yes`, 'Did it.', '*No wording yet.*'))).toThrow(
+      'Odd kite is marked as a top line but has no wording for it',
+    )
+    expect(() => readCard('Odd kite', card(`${fields}\ntop_line: yes`, 'Did it.'))).toThrow(
+      'Odd kite is marked as a top line but has no wording for it',
+    )
+    expect(readCard('Odd kite', card(fields, 'Did it.', 'Did it well.')).topLine).toBeUndefined()
+  })
+
+  it('writes a bullet used as a top line as a plain sentence', () => {
+    const fields = 'id: odd-kite\ntechnology: []\nskills: []\ncan_lead: no\npublish: yes\ntop_line: yes\ntop_wording: bullet'
+    expect(readCard('Odd kite', card(fields, 'Flew it [in React | in Vue 3] over the [county] fair.', 'The same line as Wording.')).topLine).toEqual({
+      text: 'Flew it in React over the county fair.',
+      backup: false,
+      sameAsBullet: true,
+      requires: [],
+      asks: [],
     })
-    const found = problems(buildResume(base, meta), 2026)
-    expect(found).toContain('proof-painted stands on no bullet')
-    expect(found).toContain('fit-string answers nothing')
   })
 
   it('fails on bold marks outside the new pieces, and on an unclosed one inside them', () => {
